@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人間初心者基礎講座 受講サイト</title>
+<meta name="claude:search" content="謎解き作品用の、怪しいオンライン講座の受講サイトです。拾ったIDとパスワードでログインし、途中まで受講されたアカウントの続きから、本人確認・人間のうそ・人間の建前の3つの講義を解いて修了証を受け取ります。青空を背景にした自己啓発系の講座の広告風の見た目です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#2B3A8C;--red:#F03A2E;--ink:#1B2033;--line:#D5D9E6;--ok:#109A3C;--mute:#5B6480}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 'Noto Sans JP',sans-serif;background:linear-gradient(rgba(60,150,230,.38),rgba(60,150,230,.38)),url(sky.png) center/cover fixed #2F7BE0;overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #FFD400;outline-offset:2px}
+.scr{display:none}.scr.on{display:grid;gap:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:19px;font-weight:900;color:var(--navy)}
+header span{font-size:14px;color:var(--mute)}
+header .who{margin-left:auto;font-size:13px;color:var(--mute)}
+.mark{width:26px;height:30px;flex:none}
+main{max-width:600px;margin:0 auto;padding:32px 16px 64px}
+h1{margin:0;font-size:clamp(28px,7vw,42px);line-height:1.15;font-weight:900;color:#fff;-webkit-text-stroke:6px var(--navy);paint-order:stroke fill;text-align:center}
+.lead{margin:0;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(10,30,80,.3);overflow:hidden}
+.hd{background:var(--navy);color:#fff;padding:14px 18px}
+.hd p{margin:0;font-size:14px}.hd strong{display:block;font-size:21px;font-weight:900;line-height:1.35}
+.pad{padding:16px 18px}
+.go{min-height:48px;padding:0 28px;border:0;border-radius:6px;background:var(--navy);color:#fff;font-weight:900;font-size:17px}
+.go.red{background:var(--red);border-radius:999px}
+.ghost{min-height:44px;padding:0 18px;border:2px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font-weight:700}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:6px;background:#FFECEA;color:#A3170F;font-weight:700;font-size:15px;display:none}
+.msg.show{display:block}
+.sample{margin:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+</style>
+<header>
+<svg class="mark" viewBox="-6 -6 112 118" aria-hidden="true"><path d="M0 0 L50 24 L100 0 L100 74 L50 106 L0 74 Z" fill="#fff" stroke="#2B3A8C" stroke-width="6" stroke-linejoin="round"/><path d="M0 0 L50 24 L50 106 L0 74 Z" fill="#FFD400"/><path d="M50 24 L100 0 L100 74 L50 106 Z" fill="#109A3C"/></svg>
+<b>人間初心者基礎講座</b><span>公式サイト</span><span class="who" id="who"></span>
+</header>
+<!-- トップ（公式サイト） -->
+<style>
+#s-top{gap:0}
+.hero{padding:48px 16px 56px;text-align:center;display:grid;gap:18px;justify-items:center}
+.band{display:inline-block;background:#fff;color:var(--navy);font-weight:900;font-size:clamp(18px,4.6vw,26px);padding:8px 22px;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.hero h1{font-size:clamp(40px,11vw,84px);line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--red);-webkit-text-stroke:8px #fff}
+.hero .lead{font-size:clamp(16px,4vw,20px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:72px;padding:0 48px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:clamp(24px,6.5vw,34px);font-weight:900;box-shadow:0 8px 0 #A3170F,0 14px 30px rgba(0,0,0,.3);letter-spacing:.06em}
+.cta:active{transform:translateY(4px);box-shadow:0 4px 0 #A3170F}
+.sec{background:#fff;padding:44px 16px}
+.sec:nth-of-type(odd){background:#F2F5FC}
+.in{max-width:960px;margin:0 auto}
+.sec h2{margin:0 0 22px;text-align:center;font-size:clamp(24px,6vw,34px);font-weight:900;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.st{background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px 10px;text-align:center}
+.st small{display:block;font-weight:700;color:var(--mute);font-size:14px}
+.st b{display:block;font-size:clamp(34px,9vw,44px);line-height:1.1;color:var(--red);font-weight:900}
+.st b i{font-style:normal;font-size:.45em;color:var(--ink);margin-left:2px}
+.cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cu{border-radius:10px;background:var(--navy);color:#fff;padding:18px}
+.cu small{font-weight:700;color:#FFD400}.cu b{display:block;font-size:22px}.cu p{margin:6px 0 0;font-size:15px;opacity:.9}
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.vo{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.vo img{width:72px;height:72px;border-radius:14px;object-fit:contain;border:2px solid var(--line);background:#fff}
+.vo p{margin:0;font-size:15px}.vo small{color:var(--mute);font-size:13px}
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.faq summary{cursor:pointer;font-weight:900}
+.faq p{margin:8px 0 0}
+.end{background:var(--navy);color:#fff;text-align:center;padding:44px 16px;display:grid;gap:18px;justify-items:center}
+.end p{margin:0;font-weight:700}
+footer{background:#141A3A;color:#C5CBE0;text-align:center;font-size:13px;padding:18px}
+</style>
+<section class="scr on" id="s-top">
+<div class="hero">
+<span class="band">未経験でも簡単に人間になれます</span>
+<h1><em>人間初心者</em><br>基礎講座</h1>
+<p class="lead">オンライン開講｜ご自宅から受講OK</p>
+<button class="cta" data-go="s-login">受講はこちら</button>
+</div>
+<div class="sec"><div class="in">
+<h2>数字で見る講座</h2>
+<div class="stats">
+<div class="st"><small>開講</small><b>2019<i>年</i></b></div>
+<div class="st"><small>受講者満足度</small><b>98<i>%</i></b></div>
+<div class="st"><small>1期あたりの定員</small><b>30<i>名</i></b></div>
+<div class="st"><small>講義数</small><b>3<i>講</i></b></div>
+<div class="st"><small>これまでの卒業生</small><b>1204<i>名</i></b></div>
+<div class="st"><small>人間になれた割合</small><b>100<i>%</i></b></div>
+</div>
+</div></div>
+<div class="sec"><div class="in">
+<h2>カリキュラム</h2>
+<div class="cur">
+<div class="cu"><small>受講1</small><b>人間の手続き</b><p>本人確認など、人間社会の基本的な手続きを学びます。</p></div>
+<div class="cu"><small>受講2</small><b>人間のうそ</b><p>人間だけがつく「うそ」を見抜く力を身につけます。</p></div>
+<div class="cu"><small>受講3</small><b>人間の建前</b><p>修了テストとして、人間の建前の裏にある本音を読み解きます。</p></div>
+</div>
+</div></div>
+<div class="sec"><div class="in">
+<h2>受講者の声</h2>
+<div class="voice">
+<div class="vo"><img src="full_mouse.jpg" alt=""><div><p>天井裏からでも受講できて、とても便利でした。</p><small>Nさん（第12期修了）</small></div></div>
+<div class="vo"><img src="full_ghost.jpg" alt=""><div><p>壁をすり抜けずに、ドアから入れるようになりました。</p><small>Oさん（第15期修了）</small></div></div>
+<div class="vo"><img src="full_reindeer.jpg" alt=""><div><p>12月以外は時間があるので、じっくり学べました。</p><small>Tさん（第9期修了）</small></div></div>
+</div>
+</div></div>
+<div class="sec"><div class="in">
+<h2>よくあるご質問</h2>
+<div class="faq">
+<details><summary>Q. しっぽがあっても受講できますか？</summary><p>A. はい。受講中はしまっておいてください。</p></details>
+<details><summary>Q. 人間でも受講できますか？</summary><p>A. 本講座は、人間以外の方を対象としております。</p></details>
+<details><summary>Q. パスワードを忘れました。</summary><p>A. 申し訳ございませんが、再発行は承っておりません。</p></details>
+</div>
+</div></div>
+<div class="end"><p>あなたも今日から、ふつうの人間に。</p><button class="cta" data-go="s-login">受講はこちら</button></div>
+<footer>© 人間初心者基礎講座 事務局</footer>
+</section>
+
+<main>
+
+<!-- 謎1 ログイン -->
+<style>
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-weight:700;font-size:15px}
+.f input{min-height:48px;padding:0 14px;border:2px solid #8A93AE;border-radius:6px;font-size:18px}
+.robot{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#F7F8FB;margin-bottom:16px}
+.cb{width:40px;height:40px;flex:none;border:3px solid #8A93AE;border-radius:6px;background:#fff;display:grid;place-items:center;padding:0}
+.cb svg{width:28px;height:28px;display:none}
+.cb.spin{border-color:var(--navy);border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite}
+.cb.done{border-color:var(--ok)}.cb.done svg{display:block}
+@keyframes r{to{transform:rotate(360deg)}}
+.robot span{font-size:18px;font-weight:700;flex:1}
+.robot small{font-size:11px;color:var(--mute);text-align:center;line-height:1.3}
+</style>
+<section class="scr" id="s-login">
+<h1>受講者ログイン</h1>
+<p class="lead">オンライン開講｜ご自宅から受講OK</p>
+<div class="box"><div class="pad">
+<div class="f"><label for="uid">受講者ID</label><input id="uid" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="f"><label for="pw">パスワード</label><input id="pw" type="password" autocomplete="off"></div>
+<div class="robot"><button class="cb" id="cb" aria-labelledby="cbl" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#109A3C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="cbl">私は人間ではありません</span><small>受講資格<br>確認システム</small></div>
+<button class="go" id="login" style="width:100%">ログイン</button>
+<p class="msg" id="m-login" role="alert"></p>
+</div></div>
+<div style="text-align:center"><button class="ghost" data-go="s-top" style="background:rgba(255,255,255,.92)">← 公式サイトに戻る</button></div>
+<div class="hints" style="margin-top:0">
+<details><summary>ヒント1</summary><p>拾ったチラシの裏のメモに、ログインの手がかりが書いてあります。IDはそのまま入力できますが、パスワードは「NOT」という文字ではありません。</p></details>
+<details><summary>ヒント2</summary><p>「N」「O」「T」は、人の名前です。公式サイトのどこかに、この3人が登場しています。</p></details>
+<details><summary>ヒント3</summary><p>公式サイトの「受講者の声」を見てみましょう。Nさん・Oさん・Tさんが、それぞれ第何期の修了生かを、この順番で並べた数字がパスワードです。</p></details>
+</div>
+</section>
+
+<!-- マイページ -->
+<style>
+.course{display:grid;gap:10px}
+.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:8px}
+.c b{font-size:17px}.c small{grid-column:1;color:var(--mute);font-size:13px}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:#E3E6EE;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.c .go{min-height:44px;padding:0 16px;font-size:15px}
+.c .go[disabled]{background:#B8BED0;cursor:not-allowed}
+.note{margin-top:4px;padding:14px 16px;border-radius:8px;background:#FFF9D6;border:1px solid #EADF9A;font-size:15px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.note img{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;border:2px solid #EADF9A}
+.note p{margin:0}.note .t{font-weight:900;margin-bottom:6px}
+</style>
+<section class="scr" id="s-my">
+<h1>おかえりなさい</h1>
+<p class="lead" id="hello"></p>
+<div class="box"><div class="hd"><p>マイページ</p><strong>受講状況</strong></div><div class="pad">
+<div class="course" id="course"></div>
+<div class="note" id="memo"></div>
+</div></div>
+</section>
+
+<!-- 謎2 受講1 本人確認 -->
+<style>
+.terms{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#F7F8FB;font-size:15px;margin-bottom:12px}
+.terms h2{margin:0 0 8px;font-size:16px;text-align:center}
+.terms p{margin:0 0 2px;font-weight:700;color:var(--navy)}
+.terms div{margin:0 0 12px}.terms ol{margin:4px 0 0;padding-left:1.6em}
+.ids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
+.id{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 8px;align-content:start;text-align:left;padding:0 0 10px;border:2px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;color:var(--ink);font-size:12px;line-height:1.45}
+.id b{grid-column:1/-1;padding:6px 8px;color:#fff;font-size:14px;font-weight:900}
+.id .ph{grid-row:span 3;margin-left:8px;width:64px;height:76px;border-radius:3px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.id .ph img{width:100%;height:100%;object-fit:cover}
+.id .ph.no{background:#E3E6EE;color:#6B7390;font-size:11px;font-weight:700;letter-spacing:.05em;text-align:center;line-height:1.2}.id span{padding-right:8px}
+.id[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy)}
+</style>
+<section class="scr" id="s-l1">
+<h1>受講1 人間の手続き</h1>
+<p class="lead">前回の続きから再開します（進捗 40%）</p>
+<div class="box"><div class="hd"><p>確認課題</p><strong>本人確認書類の提出</strong></div><div class="pad">
+<div class="terms" tabindex="0" aria-label="受講規約">
+<h2>受講規約（抜粋）</h2>
+<p>第2条（本人確認）</p>
+<div>受講にあたり、本人確認書類を1点ご提出ください。提出できる書類は、次の条件をすべて満たすものに限ります。<ol><li>顔写真が付いていること</li><li>顔写真で、かぶり物をしていないこと</li><li>有効期限が2030年以降であること</li><li>人間の機関が発行したものでないこと</li><li>氏名が記載されていること</li></ol></div>
+</div>
+<strong>第2条の条件を満たす書類を、1点選んで提出してください。</strong>
+<div class="ids" id="ids"></div>
+<button class="go" id="l1go">提出する</button>
+<p class="msg" id="m-l1" role="alert"></p>
+</div></div>
+<div style="text-align:center"><button class="ghost" data-go="s-my" style="background:rgba(255,255,255,.92)">← マイページに戻る</button></div>
+</section>
+
+<!-- 謎3 受講2 人間のうそ -->
+<style>
+.says{display:grid;gap:10px;margin:14px 0}
+.say{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.say img{width:72px;height:72px;border-radius:14px;object-fit:contain;border:2px solid var(--line);background:#fff}
+.bub{padding:10px 14px;border-radius:12px;background:#F3F5FB;border:1px solid var(--line)}
+.bub small{display:block;font-weight:700;color:var(--mute);font-size:13px}
+.bub b{font-size:17px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pick button{min-height:52px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:900;color:var(--ink)}
+.pick button:hover{border-color:var(--navy)}
+.slide{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#F7F8FB}
+.slide p{margin:0 0 4px;font-size:15px}
+.hints{margin-top:16px;display:grid;gap:8px}
+.hints details{border:1px solid var(--line);border-radius:8px;background:#F7F8FB;padding:10px 14px}
+.hints summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.hints p{margin:8px 0 0}
+</style>
+<section class="scr" id="s-l2">
+<h1>受講2 人間のうそ</h1>
+<p class="lead">この中に、人間が1人まぎれこんでいます</p>
+<div class="box"><div class="hd"><p>確認テスト</p><strong>人間を見つけてください</strong></div><div class="pad">
+<div class="slide">
+<p>動物は、うそをつきません。<b>うそをつくのは、人間だけ</b>です。</p>
+<p>5人のうち4人は本当のことを言っています。うそをついているのは1人だけです。</p>
+</div>
+<div class="says" id="says"></div>
+<strong>この中で、人間は誰でしょう？</strong>
+<div class="pick" id="pick"></div>
+<p class="msg" id="m-l2" role="alert"></p>
+<div class="hints">
+<details><summary>ヒント1</summary><p>1人ずつ「この人がうそつき（人間）だったら」と仮定して、ほかの4人の発言がすべて本当になるか確かめてみましょう。</p></details>
+<details><summary>ヒント2</summary><p>ワン次郎の発言は「マモが人間なら本当、そうでなければうそ」という意味になります。</p></details>
+<details><summary>ヒント3</summary><p>タツは、ワン次郎が本当のことを言っていると証言しています。ワン次郎が正直者なら……？</p></details>
+</div>
+</div></div>
+<div style="text-align:center"><button class="ghost" data-go="s-my" style="background:rgba(255,255,255,.92)">← マイページに戻る</button></div>
+</section>
+
+<!-- 謎4 受講3 人間の建前 -->
+<style>
+.coach{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}
+.coach img{width:64px;height:64px;border-radius:12px;object-fit:contain;border:2px solid var(--line);background:#fff}
+.coach p{margin:0;padding:10px 12px;border-radius:10px;background:#FFF6D6;font-size:15px;font-weight:700}
+.prog{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.prog i{width:34px;height:8px;border-radius:4px;background:#E3E6EE}
+.prog i.d{background:var(--navy)}
+.scene{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;padding:16px;border-radius:12px;background:#EEF4FB;border:1px solid #C9D9EE}
+.scene img{width:90px;height:90px;border-radius:16px;object-fit:contain;border:2px solid #C9D9EE;background:#fff}
+.scene small{display:block;font-weight:700;color:var(--mute);font-size:13px;margin-bottom:6px}
+.scene .line{margin:0;padding:12px 16px;border-radius:14px;background:#fff;font-size:clamp(19px,5vw,24px);font-weight:900;display:inline-block;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.opts{display:grid;gap:8px;margin:14px 0 0}
+.opts button{min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;text-align:left;font-weight:700;font-size:16px;color:var(--ink)}
+.opts button.ok{border-color:var(--ok);background:#E8F7EC}
+.opts button.ng{border-color:var(--red);background:#FFECEA}
+.opts button[disabled]{cursor:default}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:700}
+.fb.show{display:block}.fb.ok{background:#E8F7EC;color:#0E6A2B}.fb.ng{background:#FFECEA;color:#A3170F}
+.gnext{margin-top:12px;display:none}.gnext.show{display:inline-flex;align-items:center}
+.ends{display:none;text-align:center;padding:10px 0}
+.ends.show{display:block}
+.ends .score{font-size:clamp(40px,12vw,64px);font-weight:900;color:var(--red);line-height:1.1}
+.ends .rank{font-size:22px;font-weight:900;margin:6px 0 12px}
+.ends .ini{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.ends .ini span{width:52px;height:52px;border-radius:8px;background:var(--navy);color:#fff;font-size:28px;font-weight:900;display:grid;place-items:center}
+.ends .punch{margin:12px 0;font-size:18px;font-weight:900}
+</style>
+<section class="scr" id="s-l3">
+<h1>受講3 人間の建前</h1>
+<p class="lead">人間は、思っていることをそのまま言いません</p>
+<div class="box"><div class="hd"><p>修了テスト</p><strong>建前の裏にある「本音」を選んでください</strong></div><div class="pad">
+<div class="coach"><img src="full_rooster.jpg" alt=""><p>講師のコケ山です。人間の言葉には「建前」があります。全問正解で修了です！</p></div>
+<div id="game">
+<div class="prog" id="gprog"></div>
+<div class="scene"><img id="spk" src="full_horse.jpg" alt=""><div><small id="gwho"></small><p class="line" id="gline"></p></div></div>
+<div class="opts" id="gopts"></div>
+<div class="fb" id="gfb" aria-live="polite"></div>
+<button class="go gnext" id="gnext">次へ</button>
+</div>
+<div class="ends" id="gends">
+<p style="margin:0;font-weight:700">本音の正解数</p>
+<div class="score" id="gscore"></div>
+<div class="rank" id="grank"></div>
+<p style="margin:0">正解の本音の、最初の文字を並べると……</p>
+<div class="ini" id="gini"></div>
+<p class="punch" id="gpunch"></p>
+<button class="go" id="gretry">もう一度挑戦する</button>
+<button class="go red" id="gdone">修了証を受け取る</button>
+</div>
+</div></div>
+<div style="text-align:center"><button class="ghost" data-go="s-my" style="background:rgba(255,255,255,.92)">← マイページに戻る</button></div>
+</section>
+
+<!-- 修了証 -->
+<style>
+.cert{background:#FFFDF6;border:10px double #B8963E;border-radius:6px;padding:28px 22px;text-align:center;box-shadow:0 10px 30px rgba(10,30,80,.35)}
+.cert h2{margin:0;font-size:clamp(32px,9vw,46px);letter-spacing:.3em;font-weight:900}
+.cert .nm{margin:18px 0 0;font-size:18px;font-weight:700}
+.cert .body{margin:16px auto 0;max-width:420px;text-align:left;font-size:16px}
+.cert .sig{margin:16px 0 0;text-align:right;font-weight:700}
+</style>
+<section class="scr" id="s-cert">
+<div class="cert">
+<h2>修了証</h2>
+<p class="nm">受講者ID human0605 様</p>
+<p class="body">あなたは、人間初心者基礎講座の全課程を修了したことをここに証します。今後は人間として、ふつうの暮らしをお楽しみください。</p>
+<p class="sig">人間初心者基礎講座 事務局</p>
+</div>
+<div style="text-align:center"><button class="go red" id="toArrest">次へ</button></div>
+</section>
+
+<!-- 逮捕 -->
+<div class="alarm" id="alarm" aria-hidden="true">
+<div class="tape"><span>警告　警告　警告　警告　警告　警告　警告　警告　警告　警告　警告　警告</span></div>
+<b>警告</b>
+<div class="tape r"><span>不正アクセスを検知　不正アクセスを検知　不正アクセスを検知　不正アクセスを検知</span></div>
+</div>
+
+<style>
+#s-arrest .warn{background:#fff;border:4px solid var(--red);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(80,0,0,.35)}
+#s-arrest .wh{background:var(--red);color:#fff;text-align:center;padding:14px;font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:.1em}
+#s-arrest .wb{padding:18px 20px}
+#s-arrest .wb p{margin:0 0 12px}
+#s-arrest ol{margin:0 0 14px;padding-left:1.4em;font-weight:700}
+#s-arrest ol li{margin-bottom:6px}
+#s-arrest .big{font-size:clamp(22px,6vw,28px);font-weight:900;color:var(--red);text-align:center;margin:18px 0 6px}
+#s-arrest .sig{text-align:right;font-weight:700;margin:0}
+#s-arrest .warn{animation:wb 1s steps(2) infinite}
+@keyframes wb{50%{border-color:#FFD400}}
+.alarm{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;justify-content:center;gap:24px;background:#C8102E;animation:fl .35s steps(2) infinite;pointer-events:none}
+.alarm.on{display:flex}
+@keyframes fl{50%{background:#5A0010}}
+.tape{overflow:hidden;white-space:nowrap;padding:10px 0;font-size:clamp(28px,8vw,48px);font-weight:900;color:#111;background:repeating-linear-gradient(-45deg,#FFD400 0 28px,#111 28px 56px)}
+.tape span{display:inline-block;padding:4px 18px;background:#FFD400;animation:mv 2.2s linear infinite}
+.tape.r span{animation-direction:reverse}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.alarm b{text-align:center;color:#fff;font-size:clamp(56px,18vw,120px);letter-spacing:.15em;text-shadow:0 0 24px rgba(255,255,255,.6);animation:sh .12s infinite}
+@keyframes sh{25%{transform:translate(-4px,2px)}75%{transform:translate(4px,-2px)}}
+</style>
+<section class="scr" id="s-arrest">
+<div class="warn">
+<div class="wh">警告</div>
+<div class="wb">
+<p>受講者ID human0605 をご利用中の方へ。</p>
+<p>受講記録を確認したところ、あなたについて次の事実が判明しました。</p>
+<ol>
+<li>他人の受講者IDとパスワードを使い、無断でログインした</li>
+<li>人間であるにもかかわらず、「私は人間ではありません」と申告した</li>
+<li>人間であるにもかかわらず、人間初心者基礎講座を最後まで受講した</li>
+</ol>
+<p class="big">あなたを逮捕します。</p>
+<p class="sig">人間初心者基礎講座 事務局</p>
+</div>
+</div>
+<p style="margin:0;text-align:center;font-size:clamp(40px,12vw,64px);font-weight:900;letter-spacing:.2em;color:#fff;-webkit-text-stroke:6px #1B2033;paint-order:stroke fill">END</p>
+<div style="text-align:center"><button class="ghost" id="again" style="background:rgba(255,255,255,.9)">最初からやり直す</button></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const show=(id)=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'smooth'})};
+const say=(id,t)=>{const m=$(id);m.textContent=t;m.classList.add('show')};
+const hush=id=>$(id).classList.remove('show');
+const prog={l1:40,l2:0,l3:0};
+
+// 謎1 ログイン
+const cb=$('cb');
+cb.addEventListener('click',()=>{if(cb.classList.contains('spin')||cb.classList.contains('done'))return;
+ cb.classList.add('spin');setTimeout(()=>{cb.classList.remove('spin');cb.classList.add('done');cb.setAttribute('aria-pressed','true');hush('m-login')},700)});
+const nz=s=>s.trim().normalize('NFKC').toLowerCase();
+$('login').addEventListener('click',()=>{
+ if(/^n\W*o\W*t$/i.test(nz($('pw').value)))return say('m-login','パスワードは数字のみです。');
+ if(nz($('uid').value)!=='human0605'||nz($('pw').value).replace(/[^0-9]/g,'')!=='12159')return say('m-login','受講者IDまたはパスワードが正しくありません。');
+ if(!cb.classList.contains('done'))return say('m-login','「私は人間ではありません」にチェックしてください。');
+ hush('m-login');$('who').textContent='human0605 さん';$('hello').textContent='human0605 さん、前回の続きから受講できます';renderMy();show('s-my')});
+['uid','pw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('login').click()}));
+
+// マイページ
+const memos={
+ l1:'前回は、本人確認の途中で止まっていますね。人間の機関が発行した書類は受け付けられませんよ。続きから再開しましょう。',
+ l2:'受講1、おつかれさまでした。次は「人間のうそ」です。このクラスに人間がまぎれこんでいる、といううわさがあります……。',
+ l3:'いよいよ修了テストです。人間の建前を見抜けたら、修了ですよ。',
+ done:'全課程の修了、おめでとうございます。'
+};
+function renderMy(){
+ const L=[['l1','受講1 人間の手続き'],['l2','受講2 人間のうそ'],['l3','受講3 人間の建前（修了テスト）']];
+ let open=true;
+ $('course').innerHTML=L.map(([k,n])=>{const p=prog[k],can=open&&p<100;if(p<100)open=false;
+  const lab=p>=100?'修了':p>0?'続きから再開':'受講する';
+  return `<div class="c"><b>${n}</b><button class="go" data-k="${k}" ${can?'':'disabled'}>${p>=100?'修了済':lab}</button><small>${p>=100?'修了':p>0?'途中まで受講済み':'未受講'}</small><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+ const next=L.find(([k])=>prog[k]<100);
+ $('memo').innerHTML=`<img src="full_rooster.jpg" alt=""><div><p class="t">講師 コケ山からのコメント</p><p>${memos[next?next[0]:'done']}</p></div>`;
+}
+$('course').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;show('s-'+b.dataset.k)});
+const finish=k=>{prog[k]=100;renderMy();show('s-my')};
+
+// 謎2 本人確認
+const ph=k=>`<img src="${k}.jpg" alt="">`;
+const docs=[
+ {n:'運転免許証',c:'#2E7D4F',ph:ph('vampire'),nm:'吸血 鬼一',ex:'2031年3月31日まで',by:'公安委員会',human:1},
+ {n:'冬眠許可証',c:'#6B4E9A',ph:ph('snake'),nm:'（空欄）',ex:'2032年4月30日まで',by:'全国冬眠管理協会'},
+ {n:'古代王国 通行証',c:'#B08A3E',ph:ph('mummy'),nm:'ラー・ホテプ',ex:'紀元前1250年まで',by:'古代王国 墓所管理局'},
+ {n:'仮装協会 会員証',c:'#D2691E',ph:ph('pumpkin'),nm:'ジャック',ex:'2033年10月31日まで',by:'ハロウィン仮装協会',mask:1},
+ {n:'パスポート',c:'#5A5F6E',ph:'NO<br>IMAGE',no:1,nm:'ハヤテ',ex:'2035年1月31日まで',by:'どうぶつ出入国管理局'},
+ {n:'住民カード',c:'#A8632A',ph:ph('cat'),nm:'とら吉',ex:'2031年12月31日まで',by:'路地裏町内会',ok:1}
+];
+$('ids').innerHTML=docs.map((d,i)=>`<button class="id" data-i="${i}" aria-pressed="false"><b style="background:${d.c}">${d.n}</b><div class="ph${d.no?' no':''}">${d.ph}</div><span>氏名：${d.nm}</span><span>有効期限：${d.ex}</span><span>発行：${d.by}</span></button>`).join('');
+let pick=-1;
+$('ids').addEventListener('click',e=>{const b=e.target.closest('.id');if(!b)return;
+ $('ids').querySelectorAll('.id').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick=+b.dataset.i;hush('m-l1')});
+$('l1go').addEventListener('click',()=>{
+ if(pick<0)return say('m-l1','提出する書類を1点選んでください。');
+ const d=docs[pick];
+ if(d.human)return say('m-l1','人間の機関が発行した書類は、受け付けておりません。');
+ if(d.mask)return say('m-l1','かぶり物をした顔写真は、受け付けておりません。');
+ if(!d.ok)return say('m-l1','この書類は受付条件を満たしていません。規約第2条をご確認ください。');
+ hush('m-l1');finish('l1')});
+
+// 謎3 人間のうそ
+const P=[
+ {k:'N',n:'トラ之助',img:'full_tiger.jpg',t:'ぴょん子は、人間じゃないよ。'},
+ {k:'O',n:'マモ',img:'full_marmot.jpg',t:'人間は、トラ之助かワン次郎のどちらかだよ。'},
+ {k:'T',n:'ぴょん子',img:'full_rabbit.jpg',t:'わたしは、人間じゃないよ。'},
+ {k:'D',n:'ワン次郎',img:'full_dog.jpg',t:'マモは、うそをついているよ。'},
+ {k:'E',n:'タツ',img:'full_dragon.jpg',t:'ワン次郎は、本当のことを言っているよ。'}
+];
+$('says').innerHTML=P.map(p=>`<div class="say"><img src="${p.img}" alt=""><div class="bub"><small>${p.n}</small><b>「${p.t}」</b></div></div>`).join('');
+$('pick').innerHTML=P.map(p=>`<button data-k="${p.k}">${p.n}</button>`).join('');
+const why={N:'トラ之助が人間（うそつき）だとすると、トラ之助の「ぴょん子は人間じゃない」はうそになるはずですが、本当になってしまいます。',T:'ぴょん子が人間だとすると、トラ之助の「ぴょん子は人間じゃない」がうそになり、うそつきが2人になってしまいます。',D:'ワン次郎が人間だとすると、タツの「ワン次郎は本当のことを言っている」がうそになり、うそつきが2人になってしまいます。',E:'タツが人間だとすると、タツの「ワン次郎は本当のことを言っている」はうそになるはずですが、本当になってしまいます。'};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k==='O'){hush('m-l2');return finish('l2')}
+ say('m-l2','ちがうようです。'+why[b.dataset.k])});
+
+// 謎4 人間の建前
+const Q=[
+ {img:'full_horse.jpg',who:'職場の先輩・ウマ田さんが、帰りぎわに',line:'「今度ごはん行こうね〜」',o:[['ほんとうに こんど ごはんに いく','そのまま受け取ってはいけません。人間の「今度」は、だいたい来ません。'],['おなかが すいている','空腹の話ではありません。'],['ばくぜんと いっただけ','そのとおり。人間の「今度行こうね」は、あいさつのようなものです。']],a:2},
+ {img:'full_cow.jpg',who:'取引先のモー部長が、会議の最後に',line:'「前向きに検討します」',o:[['まえむきに かんがえてくれる','残念ながら、そこまで前向きではありません。'],['れんらくは もう こない','そのとおり。「検討します」は、人間界ではかなりの確率で「やりません」です。'],['あした すぐに はじめる','そんなにすぐには始まりません。']],a:1},
+ {img:'full_boar.jpg',who:'お土産を渡そうとしたら、お隣のイノさんが',line:'「お気持ちだけで十分です」',o:[['きもちが とても うれしい','うれしいのは本当かもしれませんが、本音は別にあります。'],['おなかが いっぱい','おなかの話ではありません。'],['ばつが わるいので ことわりたい','そのとおり。やんわり断るときの決まり文句です。']],a:2},
+ {img:'full_monkey.jpg',who:'自分の話を聞いた同僚のサル渡さんが',line:'「へぇ〜、すごいですね〜」',o:[['れいぎで いっているだけ','そのとおり。語尾がのびている「すごいですね〜」は、だいたい興味がありません。'],['ほんとうに かんどうしている','残念ながら、そこまで感動していません。'],['もっと はなしを ききたい','残念ながら、もう十分なようです。']],a:0}
+];
+let qi=0,score=0,ini=[];
+const drawQ=()=>{const q=Q[qi];
+ $('gprog').innerHTML=Q.map((_,i)=>`<i class="${i<qi?'d':''}"></i>`).join('');
+ $('gwho').textContent=q.who;$('gline').textContent=q.line;$('spk').src=q.img;
+ $('gopts').innerHTML=q.o.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');
+ $('gfb').className='fb';$('gnext').className='go gnext';$('gnext').textContent=qi<Q.length-1?'次へ':'結果を見る'};
+$('gopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ const q=Q[qi],i=+b.dataset.i,ok=i===q.a;
+ $('gopts').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok');else if(j===i)x.classList.add('ng')});
+ if(ok)score++;ini.push(q.o[q.a][0][0]);
+ $('gfb').textContent=(ok?'正解！ ':'ざんねん… ')+q.o[i][1]+(ok?'':' 正解は「'+q.o[q.a][0]+'」です。');
+ $('gfb').className='fb show '+(ok?'ok':'ng');$('gnext').className='go gnext show'});
+$('gnext').addEventListener('click',()=>{qi++;if(qi<Q.length)return drawQ();
+ $('game').style.display='none';$('gends').classList.add('show');
+ const all=score===Q.length;
+ $('gscore').textContent=score+' / '+Q.length;
+ $('grank').textContent=all?'建前マスター':score>=2?'建前見習い':'正直すぎる動物';
+ $('gini').innerHTML=ini.map(c=>`<span>${c}</span>`).join('');
+ $('gpunch').textContent=all?'「ばればれ」……建前の裏まで完璧に読めるなんて。バレバレですよ。まるで人間みたいですね。':'全問正解で修了です。もう一度挑戦してみましょう。';
+ $('gretry').style.display=all?'none':'';$('gdone').style.display=all?'':'none'});
+$('gretry').addEventListener('click',()=>{qi=0;score=0;ini=[];$('gends').classList.remove('show');$('game').style.display='';drawQ()});
+$('gdone').addEventListener('click',()=>{prog.l3=100;show('s-cert')});
+drawQ();
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('toArrest').addEventListener('click',()=>{const a=$('alarm');a.classList.add('on');document.body.style.overflow='hidden';
+ setTimeout(()=>{a.classList.remove('on');document.body.style.overflow='';show('s-arrest')},2600)});
+$('again').addEventListener('click',()=>location.reload());
+}
+</script>
+</body>
+</html>
