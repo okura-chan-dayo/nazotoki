@@ -1,1 +1,145 @@
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>宇宙旅行ご招待キャンペーン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p{margin:0}
+a{color:#f3c843}a:hover{color:#ffe08a}
+select,textarea,button{font:inherit}
+select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #f3c843;outline-offset:2px}
+</style>
+<script>window.DC_PERSIST = "uchu-campaign";</script>
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: #0f1a45; color: #fff; font-family: 'Zen Kaku Gothic New', sans-serif; min-height: 100vh">
+<header style="max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<p style="font-family: 'Dela Gothic One', sans-serif; font-size: 18px">宇宙旅行ご招待キャンペーン</p>
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 700">
+<a href="#tour">ツアー概要</a><a href="#collab">コラボ紹介</a><a href="#furusato">地球ふるさと便</a><a href="#apply">応募する</a>
+</nav>
+</header>
+<section style="position: relative; overflow: hidden; background: #2a2a7a; aspect-ratio: 16 / 9; max-height: 720px; min-height: 480px; width: 100%">
+<img src="../assets/b88ba182ccbe34fc19b3d5fe659182a6.jpg" alt="地球ふるさと便の制服を着た宇宙警察の3人が、宇宙港で段ボール箱を運んでいる" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,26,69,0.88) 0%, rgba(15,26,69,0.6) 30%, rgba(15,26,69,0) 52%)"></div>
+<div style="position: relative; width: min(380px, 36%); min-width: 280px; height: 100%; padding: 40px 0 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 14px; font-weight: 700; color: #f3c843">アニメ『宇宙警察』×地球ふるさと便</p>
+<h1 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.3; text-shadow: 0 2px 12px rgba(10,14,50,0.6)">地球の素敵な皆様、<br>宇宙へご招待</h1>
+<p style="font-size: 16px; line-height: 1.8; text-shadow: 0 1px 8px rgba(10,14,50,0.7)">抽選で1名様を、3泊4日の宇宙旅行にご招待！ アニメ『宇宙警察』のPVで発表中の合言葉を入力して、ご応募ください。</p>
+<a href="#apply" style="align-self: flex-start; background: #e8452c; color: #fff; text-decoration: none; font-weight: 900; padding: 13px 20px; font-size: 15px">キャンペーンに応募する</a>
+</div>
+</section>
+<section id="tour" style="background: #fff; color: #0f1a45">
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">ツアー概要</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+<div style="border-top: 4px solid #0f1a45; padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 13px; font-weight: 700; color: #5d6587">{{f.label}}</p>
+<p style="font-size: 22px; font-weight: 900">{{f.value}}</p>
+<p style="font-size: 14px; line-height: 1.7">{{f.note}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section id="collab" style="background: #11112a">
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; font-weight: 700; color: #f3c843">コラボ紹介</p>
+<h2 style="margin: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 16px; font-weight: 900">TVアニメ第2期</span><img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="width: min(320px, 80%); height: auto; display: block"><img src="../assets/791cc2953ee7f04f425cbea151a223cd.png" alt="〜地球支部、出動せよ〜" style="width: min(320px, 80%); height: auto; display: block"></h2>
+<p style="font-size: 16px; line-height: 1.8">宇宙の悪を追う「宇宙警察」地球支部の活躍を描く大人気アニメ。本キャンペーンは、地球ふるさと便とのコラボ企画として実施しています。</p>
+<p style="font-size: 13px; color: #b9bcd9; line-height: 1.8">原作・制作：宇宙警察製作委員会　／　監修：宇宙警察 地球支部　霧島 奏多</p>
+<a href="../anime/" style="font-weight: 700; font-size: 15px">アニメ公式サイトへ</a>
+</div>
+<div style="flex: 1 1 420px; display: flex; justify-content: center; align-items: center">
+<img src="../assets/5daed2e428f6a7ae37c76ae153ce49d0.jpg" alt="アニメ『宇宙警察』のキービジュアル。夜の東京のビルの屋上に立つ地球支部の3人" style="width: 100%; max-width: 600px; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 3px solid #f3c843">
+</div>
+</div>
+</section>
+<section id="furusato" style="background: #fff; color: #0f1a45">
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<img src="../assets/ef065fcb2354d24f5462d4d732837f81.jpg" alt="緑の制服のスタッフが、宇宙船の貨物室へ地球の名産品の箱を積み込んでいる" style="flex: 1 1 460px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="../assets/9a2780c7fc5e52aeded2189501013f24.png" alt="地球ふるさと便のマーク" style="width: 64px; height: 64px; display: block; flex: none">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<p style="font-size: 13px; font-weight: 700; color: #1a7d4f">主催企業のご紹介</p>
+<h2 style="margin: 0; font-size: 30px; font-weight: 900">株式会社 地球ふるさと便</h2>
+</div>
+</div>
+<p style="font-size: 16px; line-height: 1.8">地球のすばらしい名産品を、宇宙のご家庭へ。私たちは、地球で選び抜いた「ふるさとの味」を、鮮度を保ったまま宇宙の各地へお届けしている運送会社です。</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 6px">
+<div style="border-top: 3px solid #1a7d4f; padding-top: 8px"><p style="font-size: 12px; color: #5d6587; font-weight: 700">お届け先</p><p style="font-size: 18px; font-weight: 900">宇宙 128星</p></div>
+<div style="border-top: 3px solid #1a7d4f; padding-top: 8px"><p style="font-size: 12px; color: #5d6587; font-weight: 700">取扱品目</p><p style="font-size: 18px; font-weight: 900">地球の名産品</p></div>
+<div style="border-top: 3px solid #1a7d4f; padding-top: 8px"><p style="font-size: 12px; color: #5d6587; font-weight: 700">こだわり</p><p style="font-size: 18px; font-weight: 900">産地直送・要冷蔵</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="apply" style="background: #f4f1e8; color: #1c1a17">
+<div style="max-width: 720px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 18px">
+<p style="font-size: 13px; font-weight: 700; color: #e8452c">応募受付中｜2026年11月1日〜12月15日</p>
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">キャンペーンに応募する</h2>
+<p style="font-size: 16px; line-height: 1.9">合言葉は、アニメ『宇宙警察』公式サイトのキャンペーンPVで発表中！<br>合言葉を入力して、ご応募ください。抽選で1名様を宇宙旅行にご招待します。</p>
+<sc-if value="{{notYet}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="word" style="position: absolute; width: 1px; height: 1px; overflow: hidden">合言葉</label>
+<input id="word" type="text" value="{{word}}" onInput="{{setWord}}" placeholder="合言葉を入力" style="flex: 1 1 260px; font-size: 16px; padding: 12px 14px; border: 2px solid #1c1a17; background: #fff; min-height: 48px; box-sizing: border-box">
+<button type="button" onClick="{{apply}}" style="background: #e8452c; color: #fff; border: 0; font-weight: 900; font-size: 16px; padding: 0 32px; min-height: 48px; cursor: pointer">応募する</button>
+</div>
+<sc-if value="{{wrong}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; font-weight: 700; color: #b3261e">合言葉が違います。PVをもう一度確認してください。</p></sc-if>
+</sc-if>
+<sc-if value="{{applied}}" hint-placeholder-val="{{ false }}">
+<div style="background: #fff; border: 2px solid #1c1a17; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 20px; font-weight: 900">ご応募ありがとうございました！</p>
+<p style="font-size: 16px; line-height: 1.9">抽選の結果は、当選通知の発送をもってかえさせていただきます。</p>
+<p style="font-size: 16px; line-height: 1.9; font-weight: 700; color: #e8452c">……当選通知が届きました。封筒Aを開けてください。</p>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center">
+</div>
+</div>
+</section>
+<footer style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; font-size: 13px; color: #b9bcd9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+<p>主催：株式会社 地球ふるさと便　協賛：株式会社ウサミ</p>
+<p>© 宇宙旅行ご招待キャンペーン事務局</p>
+</footer>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const norm = (t) => (t || '').normalize('NFKC').replace(/[\s、。！？!?「」・ー]/g, '').replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const apply = () => {
+const t = norm(s.word);
+const ok = t.includes('ふるさとへかえろう') || t.includes('ふるさとへ帰ろう') || t.includes('故郷へ帰ろう');
+this.setState(ok ? { applied: true, wrong: false } : { wrong: true });
+};
+return {
+word: s.word || '', wrong: !!s.wrong, applied: !!s.applied, notYet: !s.applied,
+setWord: (e) => this.setState({ word: e.target.value }),
+apply,
+reset: () => this.setState({ word: '', wrong: false, applied: false }),
+facts: [
+{ label: '行き先', value: 'ふるさと星', note: '宇宙の皆さまが心待ちにしています' },
+{ label: '期間', value: '3泊4日', note: '2027年2月14日 ご出発' },
+{ label: '当選者', value: '1名様', note: '厳正なる抽選のうえ決定します' },
+{ label: '費用', value: '無料', note: '往復の宇宙船・宿泊・お食事つき' }
+]
+};
+}
+}
+dcStart(Component);
+</script>
+</body>
+</html>
