@@ -1,1 +1,108 @@
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ヒント</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p{margin:0}
+button{font:inherit}
+button:focus-visible{outline:3px solid #6b5cd6;outline-offset:2px}
+</style>
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: #f6f4fb; color: #2a2540; font-family: 'Zen Maru Gothic', sans-serif; min-height: 100vh">
+<header style="background: #2a2540; color: #ffffff; padding: 28px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 13px; font-weight: 700; color: #c8bff5">宇宙旅行ご招待キャンペーン</p>
+<h1 style="margin: 0; font-size: 28px; font-weight: 900">ヒント</h1>
+<p style="font-size: 13px; color: #d9d4f0">困ったときは、ヒント1から順番に開いてください。</p>
+</header>
+<main style="max-width: 680px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="7">
+<section style="background: #ffffff; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(42, 37, 64, 0.1)">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<p style="font-size: 13px; font-weight: 900; color: #6b5cd6; flex: none">{{q.no}}</p>
+<h2 style="margin: 0; font-size: 18px; font-weight: 900; line-height: 1.5">{{q.title}}</h2>
+</div>
+<p style="font-size: 13px; color: #6d6788">{{q.where}}</p>
+<sc-for list="{{q.shown}}" as="h" hint-placeholder-count="2"><p style="font-size: 15px; line-height: 1.8; background: #f1eefc; border-radius: 10px; padding: 10px 14px"><b style="color: #6b5cd6">{{h.label}}</b>　{{h.text}}</p></sc-for>
+<sc-if value="{{q.s3}}" hint-placeholder-val="{{ false }}"><p style="font-size: 15px; line-height: 1.8; background: #fff3d6; border-radius: 10px; padding: 10px 14px"><b style="color: #b07a00">答え</b>　{{q.ans}}</p></sc-if>
+<sc-if value="{{q.more}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{q.next}}" style="align-self: flex-start; background: {{q.btnBg}}; color: #ffffff; border: 0; border-radius: 999px; font-weight: 900; font-size: 14px; padding: 0 20px; min-height: 44px; cursor: pointer">{{q.label}}</button>
+</sc-if>
+</section>
+</sc-for>
+<p style="text-align: center; font-size: 11px; color: #8a84a3; margin-top: 8px">※この作品はフィクションです。登場する作品・人物・団体はすべて架空です。</p>
+</main>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const lv = s.lv || {};
+const Q = [
+{ id: 'pv', title: 'キャンペーンの合言葉', where: 'チラシ → キャンペーンサイトで応募', hints: [
+'チラシに「合言葉は、アニメ『宇宙警察』公式サイトのPVで発表中」と書いてあります。',
+'アニメ公式サイトのキャンペーン欄にあるPVを、最後まで見てみましょう。'],
+ans: 'ふるさとへかえろう' },
+{ id: 'test', title: '封筒A　基礎テスト', where: '五十嵐さんの窓口に送る答え', hints: [
+'問題の答えを、それぞれひらがなでマスに入れてみましょう。',
+'色のついたマスは、各答えの1文字目です。1から順に読みます。'],
+ans: 'おみやげ（おにぎり・みかん・やまびこ・げた の1文字目）' },
+{ id: 'guide', title: '封筒B　しおりの気になるところ', where: '五十嵐さんの窓口に送る答え', hints: [
+'「ご旅程」と「ご搭乗便」を見比べてみましょう。',
+'行きの便のことは書いてありますが……。'],
+ans: '帰りの便がない' },
+{ id: 'blog', title: '封筒C　写真の持ち主の名前', where: '五十嵐さんの窓口に送る答え', hints: [
+'写真に写っているマミーズのぬいぐるみについて、アニメ公式サイトのお知らせを見てみましょう。',
+'お知らせ「マミーズのぬいぐるみ（全6種）増産決定！」に、ファンの写真を集めたギャラリーがあります。',
+'ギャラリーの中から、手元の写真と同じ場所で撮られた写真を探しましょう。猫の毛色、棚の色、カーテンや植物に注目です。',
+'手元の写真とまったく同じ写真ではありません。同じ部屋・同じ猫が写っている投稿を探して、その投稿者の名前を送りましょう。'],
+ans: 'あずき（五十嵐さんが「あずき日記」を見つけてくれます）' },
+{ id: 'pw', title: 'あずき日記の鍵付き記事のパスワード', where: '「いちばん好きな人の大切な日」', hints: [
+'あずきさんの「いちばん好きな人」は、ブログの「推しのイラスト描いてみた」の記事で分かります。描かれているのは誰でしょう？ アニメ公式サイトのキャラクター紹介と見比べてみましょう。',
+'あずきさんの推しはシオン。ブログの「2期制作発表イベント」の記事に、シオンが生まれたときの話が書いてあります。',
+'双子の妹・シエルの誕生日は、アニメ公式サイトのお知らせにある誕生日記念ミニゲームをクリアすると分かります。シオンは、シエルより数分早く、日付が変わる前に生まれました。',
+'シオンの誕生日を「月2けた＋日2けた」の4けたの数字で入力します。'],
+ans: '1109（シエルの誕生日は11月10日。シオンはその数分前、日付が変わる前に生まれたので11月9日）' },
+{ id: 'msg', title: 'あずきさんが伝えたかったこと', where: '五十嵐さんの窓口に送る答え', hints: [
+'2月7日の記事では6体そろっていたマミーズが、鍵付き記事の写真では3体だけ。「この3人だけ」を連れてきたことに意味がありそうです。',
+'マミーズの名前は、アニメ公式サイトのお知らせ「マミーズのぬいぐるみ（全6種）増産決定！」に載っています。',
+'写真の3体は、左から赤い包帯・薄い灰色の包帯・濃い灰色の包帯の子です。お知らせの写真と名前を見比べましょう。',
+'3体の名前の頭文字（いちばん最初の文字）を、左から順に読みます。'],
+ans: 'にげて（ニタ・ゲラ・テヘ）' },
+{ id: 'who', title: '誰に連絡すればいい？', where: '五十嵐さんの窓口に送る答え', hints: [
+'会社とは関係なく、こういう事件で動いてくれそうな人がいます。アニメ公式サイトをよく見てみましょう。',
+'アニメ公式サイトのお知らせ一覧の下にある「捜査協力のお願い」を見てみましょう。',
+'あずきさんを探していて、連絡先として名前が出ている人の名字を入力します。'],
+ans: 'きりしま（宇宙警察 地球支部　霧島 奏多）' }
+];
+return {
+qs: Q.map((q, i) => {
+const n = lv[q.id] || 0;
+const total = q.hints.length;
+return {
+no: 'Q' + (i + 1), title: q.title, where: q.where + '｜ヒント' + total + 'つ', ans: q.ans,
+shown: q.hints.slice(0, Math.min(n, total)).map((t, k) => ({ label: 'ヒント' + (k + 1), text: t })),
+s3: n > total, more: n <= total,
+label: n < total ? 'ヒント' + (n + 1) + 'を見る' : '答えを見る',
+btnBg: n >= total ? '#c98a00' : '#6b5cd6',
+next: () => this.setState({ lv: Object.assign({}, lv, { [q.id]: n + 1 }) })
+};
+}),
+reset: () => this.setState({ lv: {} })
+};
+}
+}
+dcStart(Component);
+</script>
+</body>
+</html>
