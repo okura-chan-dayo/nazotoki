@@ -101,7 +101,7 @@ tissue: { cat: '社会', date: '2025.12.20', stamp: '2025年12月20日 17:45', t
 'ティッシュには「人間初心者基礎講座」の受講案内とQRコードがあり、自宅からオンラインで受講できるという。講座を開いている団体は分かっていない。'] }
 };
 const a = A[cur];
-const open = (k) => () => this.setState({ cur: k });
+const open = (k) => () => { this.setState({ cur: k }); setTimeout(() => window.scrollTo(0, 0), 0); };
 const item = (k) => ({ ...A[k], on: k === cur, open: open(k) });
 const rel = ['missing', 'anime', 'campaign', 'souvenir'].map(item);
 const hot = ['job', 'tissue'].map(item);
