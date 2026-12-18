@@ -1,1 +1,114 @@
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>当選者さま連絡窓口｜株式会社ウサミ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p{margin:0}
+input,button{font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid #2f5bd3;outline-offset:2px}
+</style>
+<script>window.DC_PERSIST = "uchu-contact";</script>
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: #eef1f7; color: #1c2233; font-family: 'Zen Kaku Gothic New', sans-serif; height: 100vh; display: flex; flex-direction: column">
+<header style="background: #ffffff; border-bottom: 1px solid #d9deea; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex: 0 0 auto">
+<div style="width: 44px; height: 44px; border-radius: 50%; background: #e6ecfb; display: flex; align-items: center; justify-content: center; flex: 0 0 auto">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 3 C6 3 5.5 7 7 12 C4.5 14 4.5 20 9 22 C11 23 15 23 17 22 C21.5 20 21.5 14 19 12 C20.5 7 20 3 18 3 C16 3 15 7 15 10.5 C13.8 10.2 12.2 10.2 11 10.5 C11 7 10 3 8 3 Z" fill="#2f5bd3"/></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<p style="font-size: 16px; font-weight: 900">五十嵐 京子</p>
+<p style="font-size: 12px; color: #5d6680">株式会社ウサミ｜宇宙旅行ご招待キャンペーン 当選者さま連絡窓口</p>
+</div>
+</header>
+<main aria-live="polite" style="flex: 1 1 auto; overflow-y: auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px">
+<p style="align-self: center; font-size: 12px; color: #5d6680; background: #dfe4ef; padding: 4px 12px; border-radius: 999px">このチャットは担当者のみが確認しています</p>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; justify-content: {{m.justify}}">
+<div style="max-width: 82%; padding: 10px 14px; border-radius: {{m.radius}}; background: {{m.bg}}; color: {{m.fg}}; box-shadow: 0 1px 2px rgba(20, 30, 60, 0.08); display: flex; flex-direction: column; gap: 10px">
+<p style="white-space: pre-wrap; font-size: 15px; line-height: 1.75">{{m.text}}</p>
+<sc-if value="{{m.hasLink}}" hint-placeholder-val="{{ false }}"><a href="../blog/" target="_blank" rel="noopener" style="align-self: flex-start; background: #fbe9ea; color: #8b2e3b; border: 1px solid #e2b3ae; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 900; text-decoration: none">{{m.link}} →</a></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<p style="align-self: center; font-size: 13px; font-weight: 700; color: #2f5bd3; background: #ffffff; border: 1px solid #c9d4f2; padding: 8px 16px; border-radius: 999px; margin-top: 6px">封筒Dを開けてください</p>
+</sc-if>
+</main>
+<div style="background: #ffffff; border-top: 1px solid #d9deea; padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto">
+<div style="display: flex; gap: 8px">
+<label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden">メッセージ</label>
+<input id="msg" type="text" value="{{msg}}" onInput="{{setMsg}}" placeholder="{{ph}}" style="flex: 1 1 auto; min-width: 0; font-size: 16px; padding: 10px 14px; border: 1px solid #b9c2d8; border-radius: 999px; min-height: 44px; box-sizing: border-box; background: #f7f8fb">
+<button type="button" onClick="{{send}}" style="flex: 0 0 auto; background: #2f5bd3; color: #ffffff; border: 0; border-radius: 999px; font-weight: 900; font-size: 15px; padding: 0 20px; min-height: 44px; cursor: pointer">送信</button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+</div>
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const stage = s.stage || 0;
+const I = (text, link) => ({ who: 'i', text, link: link || '' });
+const U = (text) => ({ who: 'u', text });
+const steps = [
+[I('宇宙旅行ご招待キャンペーン、当選者さま連絡窓口です。\n協賛企業・株式会社ウサミの五十嵐が担当いたします。'), I('ご当選の確定には、同封の基礎テストへのご回答が必要です。\n色のついたマスを順に読んだことばを、こちらに入力してください。')],
+[I('ご回答ありがとうございます。合格です！\n正式に、あなたが今回の当選者に決まりました。'), I('地球ふるさと便さまより、旅のしおりをお預かりしています。\n封筒Bをお開けください。'), I('しおりをご覧になって、気になることがあればご連絡ください。')],
+[I('……本当ですね。\nウサミがいただいている資料では、往復のツアーになっています。帰りの便がないのは、どう考えてもおかしいです。'), I('実は、去年も同じキャンペーンがあって、当選した方と連絡が取れなくなっているんです。\nその方のご家族に会って、お話を伺ってきました。'), I('ご本人はブログを書いていたそうなのですが、ご家族も名前やアドレスは分からないそうで……。\n代わりに、写真をお借りしてきました。封筒Cでお送りします。'), I('写真の持ち主の方のお名前が分かったら教えてください。ネットで使っている名前でもかまいません。')],
+[I('「あずき」さん……。調べてみたら、ありました！\n「あずき日記」というブログです。', 'あずき日記を開く'), I('ブログは出発の前日で止まっています。でも、そのあと一度だけ、鍵のかかった記事が更新されていました。\nご家族によると、パスワードはいつも「いちばん好きな人の大切な日」にしていたそうです。'), I('記事を開けたら、あずきさんが伝えたかったことを教えてください。')],
+[I('「にげて」……。\nあずきさんは、このツアーのことを知っていたんですね。'), I('このまま会社に報告しても、もみ消されてしまうかもしれません。\n信頼できる人に、助けを求めたいです。\n誰に連絡すればいいと思いますか？')],
+[I('宇宙警察 地球支部の、霧島さん……！\nアニメの監修をされている方ですよね。あずきさんの捜査協力のお願いも出していました。'), I('すぐに連絡してみます。\n少しだけ、時間をください。'), I('結果は、お手紙でお知らせします。\n封筒Dを開けてください。')]
+];
+const wrongs = [
+'申し訳ありません、答えが違うようです。',
+'ご確認ありがとうございます。\nその点は大丈夫そうです。ほかに気になるところはありませんか？',
+'すみません、その名前では見つかりませんでした……。',
+'すみません、それだけだと分からないです……。',
+'その方だと、会社の人に知られてしまうかもしれません……。'
+];
+const norm = (t) => (t || '').normalize('NFKC').replace(/[\s、。！？!?.,「」『』・ー〜~]/g, '').replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const ok = [
+(t) => t.includes('おみやげ') || t.includes('お土産') || t.includes('土産'),
+(t) => (t.includes('かえり') || t.includes('帰り') || t.includes('帰')) && (t.includes('びん') || t.includes('便')),
+(t) => t.includes('あずき') || t.includes('小豆'),
+(t) => t.includes('にげて') || t.includes('逃げて') || t.includes('にげろ') || t.includes('逃げろ'),
+(t) => t.includes('きりしま') || t.includes('霧島')
+];
+let log = s.log;
+if (!log) log = steps[0].slice();
+const send = () => {
+const raw = (s.msg || '').trim();
+if (!raw || stage >= 5) return;
+const t = norm(raw);
+const next = log.concat([U(raw)]);
+if (ok[stage](t)) this.setState({ stage: stage + 1, log: next.concat(steps[stage + 1]), msg: '' });
+else this.setState({ log: next.concat([I(wrongs[stage])]), msg: '' });
+};
+const phs = ['基礎テストの答えを入力', '気になるところを入力', '写真の持ち主の名前', 'あずきさんが伝えたかったこと', '連絡する相手の名前', 'やり取りは終了しました'];
+return {
+msgs: log.map((m) => m.who === 'u'
+? { text: m.text, justify: 'flex-end', bg: '#2f5bd3', fg: '#ffffff', radius: '18px 18px 4px 18px', hasLink: false, link: '' }
+: { text: m.text, justify: 'flex-start', bg: '#ffffff', fg: '#1c2233', radius: '18px 18px 18px 4px', hasLink: !!m.link, link: m.link || '' }),
+msg: s.msg || '',
+ph: phs[stage],
+done: stage >= 5,
+setMsg: (e) => this.setState({ msg: e.target.value }),
+send,
+reset: () => this.setState({ stage: 0, log: null, msg: '' })
+};
+}
+}
+dcStart(Component);
+</script>
+</body>
+</html>
