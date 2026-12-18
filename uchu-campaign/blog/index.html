@@ -1,1 +1,114 @@
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>あずき日記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p{margin:0}
+a{color:#8b2e3b}a:hover{color:#6a1f2b}
+input,button{font:inherit}
+</style>
+<script>window.DC_PERSIST = "uchu-blog";</script>
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: #f8efea; color: #3a2a2c; font-family: 'M PLUS Rounded 1c', sans-serif; min-height: 100vh">
+<header style="background: #e2b3ae; padding: 36px 24px 30px">
+<div style="max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><path d="M14 40 C10 22 30 8 46 14 C62 20 64 42 52 54 C40 66 18 58 14 40 Z" fill="#8b2e3b"/><circle cx="30" cy="34" r="8" fill="#f0d5d2"/><circle cx="46" cy="40" r="8" fill="#f0d5d2"/></svg>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1">あずき日記</h1>
+<p style="font-size: 15px">ゆるっと会社員の、ゆるっとした毎日</p>
+</div>
+</div>
+</header>
+<div style="max-width: 1080px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><article style="background: #fff; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 14px; border: 2px solid #8b2e3b">
+<p style="font-size: 13px; color: #7d6a6c">2026.02.17</p>
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">次に当選した人へ</h2>
+<img src="../assets/0c5abf0ab482fc9477ea3925730c47d6.jpg" alt="黒いリュックから顔だけをのぞかせるマミーズのぬいぐるみ3体" style="width: 100%; max-width: 520px; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 10px">
+<p style="font-size: 17px; line-height: 1.9; font-weight: 700">ごめんね。私には、これしか伝えられない。</p>
+</article></sc-if>
+<sc-if value="{{locked}}" hint-placeholder-val="{{ true }}"><article style="background: #fff; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 14px; border: 2px dashed #d6b8b6">
+<p style="font-size: 13px; color: #7d6a6c">2026.02.17</p>
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="3" fill="#3a2a2c"/><path d="M9 12 V9 a5 5 0 0 1 10 0 V12" fill="none" stroke="#3a2a2c" stroke-width="3"/></svg>
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">この記事はパスワードで保護されています</h2>
+</div>
+<p style="font-size: 15px; line-height: 1.8">閲覧するには、以下にパスワードを入力してください。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="pw" style="position: absolute; width: 1px; height: 1px; overflow: hidden">パスワード</label>
+<input id="pw" type="password" value="{{pw}}" onInput="{{setPw}}" inputmode="numeric" placeholder="パスワード" style="font-size: 16px; padding: 10px 14px; border: 2px solid #3a2a2c; border-radius: 10px; flex: 1 1 200px; min-height: 46px; box-sizing: border-box">
+<button type="button" onClick="{{tryPw}}" style="cursor: pointer; background: #8b2e3b; color: #fff; border: 0; border-radius: 10px; font-weight: 800; font-size: 16px; padding: 10px 24px; min-height: 46px">入力</button>
+</div>
+<sc-if value="{{wrong}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; color: #b3261e; font-weight: 700">パスワードが違います。</p></sc-if>
+</article></sc-if>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="4">
+<article style="background: #fff; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; color: #7d6a6c">{{p.date}}</p>
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">{{p.title}}</h2>
+<p style="font-size: 16px; line-height: 1.9; white-space: pre-line">{{p.body}}</p>
+<sc-if value="{{p.img}}" hint-placeholder-val="{{ true }}"><img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; max-width: 400px; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px"></sc-if>
+</article>
+</sc-for>
+</main>
+<aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #fff; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+<img src="../assets/fd7abb6f943f08707f93cff6c6fb53b8.jpg" alt="あずきのアイコン。星のチャームをつけた長毛のサビ猫" style="width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; border: 3px solid #f0d5d2">
+<p style="font-size: 18px; font-weight: 800">あずき</p>
+<p style="font-size: 14px; line-height: 1.8">都内で働く会社員。アニメ『宇宙警察』が大好き。休日は宇宙食の食べ比べ。</p>
+</div>
+<div style="background: #fff; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 15px; font-weight: 800">カテゴリー</p>
+<p style="font-size: 14px; line-height: 1.9">宇宙旅行（5）<br>推し活（15）<br>宇宙食（8）<br>日常（31）</p>
+</div>
+<div style="background: #fff; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 15px; font-weight: 800">最近の記事</p>
+<p style="font-size: 14px; line-height: 1.9">明日、出発します！<br>マミーズ、ついに6体コンプ！！<br>旅のしおりが届いた<br>推しのイラスト描いてみた<br>持ち物リスト、作ってみた<br>2期制作発表イベント行ってきた！<br>宇宙旅行に当選しました！！</p>
+</div>
+</aside>
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const pw = st.pw || '';
+return {
+pw, open: !!st.open, locked: !st.open, wrong: !!st.wrong,
+setPw: (e) => this.setState({ pw: e.target.value, wrong: false }),
+tryPw: () => this.setState(pw.replace(/\s/g, '') === '1109' ? { open: true, wrong: false } : { wrong: true }),
+relock: () => this.setState({ open: false, pw: '', wrong: false }),
+secret: [
+'この記事を読んでいるのは、たぶん今年の当選者の人だと思います。',
+'宇宙旅行には、行かないでください。',
+'出発の日、ふるさと宇宙港で身体測定を待っていたら、担当の佐々木さんが奥で電話しているのが聞こえました。「今回の1名、品質は問題ありません。予定どおり、3日目の引き渡し式で出荷します」。',
+'怖くなって、トイレに行くふりをして、そのまま逃げました。',
+'今は家にも帰れずに隠れています。ふるさと便の人に見つからないように、この記事には鍵をかけました。',
+'しおりに帰りの便が書いていないのは、最初から帰ってこない予定だからです。お願いだから、行かないで。'
+],
+posts: [
+{ img: '../assets/614d8dbcc42906366e1368e012e47ef1.jpg', alt: '着替えと歯ブラシを詰めたスーツケース', date: '2026.02.13', title: '明日、出発します！', body: 'いよいよ明日！着がえも4日分つめて、準備ばっちり。\nしおりに帰りの便のことが書いてないんだけど、現地で案内してくれるらしい。たぶん大丈夫！\n帰ってきたら写真たくさん載せます。' },
+{ img: '../assets/765a96a4d94c5bbd7b048aea15779c57.jpg', alt: '棚に並んだマミーズのぬいぐるみ6体を見上げる猫', date: '2026.02.07', title: 'マミーズ、ついに6体コンプ！！', body: '「宇宙警察」のポップアップショップ最終日に行ったら、マミーズのぬいぐるみが再入荷してた！ついに6体そろった〜！！\n制作発表イベントのときは即完売で、1体も買えなかったからほんとにうれしい。\n部屋に並べておいたら、猫がずっと見張ってる（笑）' },
+{ img: '../assets/8ac8b6503686f1ad8ce01d371d7edea8.jpg', alt: '旅のしおりのにおいを嗅ぐ猫', date: '2026.01.28', title: '旅のしおりが届いた', body: 'かわいいしおりが届いた〜。3日目の「お引き渡し式」ってなんだろう？' },
+{ img: '../assets/344a94c06cb332e1cd865098fac0d5a2.jpg', alt: 'スケッチブックに色鉛筆で描いた、黒髪で赤い目のキャラクターのイラスト', date: '2026.01.24', title: '推しのイラスト描いてみた', body: 'イベントの余韻がすごくて、久しぶりに推し様を描いてみた！\nあの余裕の笑み、むずかしい……。マミーズも一緒に描きたかったけど、今日はここまで。\n2期、早く見たいな〜。' },
+{ img: '../assets/0b66099be86aa0140be1c23a9d30525e.jpg', alt: 'カフェのテーブルの上のメモ用紙とペンとカフェラテ', date: '2026.01.20', title: '持ち物リスト、作ってみた', body: 'カフェで宇宙旅行の持ち物リスト作り。着がえは4日分。\n宇宙ってパジャマいるのかな？ しおりが届いたら確認しよう。' },
+{ img: '../assets/d2111d3a4cb18de011c7e1d8004e3c4b.jpg', alt: 'イベント会場のスクリーンに映る宇宙警察のキービジュアルとロゴ', date: '2026.01.17', title: '「宇宙警察」2期制作発表イベント行ってきた！', body: '2期決定おめでとう〜！！ 制作発表イベント、キャストさんたちのトークを生で聞けて、もう泣いた。\nシオン役の声優さんが「シオンは、妹のシエルより、ほんの数分早く生まれたんだ。日付が変わる前にね」って話してて、双子なのに誕生日がちがうの、尊すぎる…\n2期は秋から放送だって。それまでに宇宙旅行から帰ってきて、ちゃんとリアタイしなきゃ（笑）\n会場に地球ふるさと便のブースがあって、当選したことを話したら、スタッフさんがすごく喜んでくれた。' },
+{ img: '../assets/5255837dd01e8c68c7261ced9fa9850a.jpg', alt: '手に持った白い封筒', date: '2026.01.12', title: '宇宙旅行に当選しました！！', body: '応募したの忘れてたら、当選通知が届いた！地球ふるさと便、ありがとう！\n宇宙旅行なんて、夢みたい。宇宙のお土産、いっぱい買ってこよう！' }
+]
+};
+}
+}
+dcStart(Component);
+</script>
+</body>
+</html>
