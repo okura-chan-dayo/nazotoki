@@ -1,1 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>アニメ『宇宙警察』公式サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p{margin:0}
+a{color:#ffd23f}a:hover{color:#ffe68a}
+</style>
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: #0a0b1e; color: #f2f3ff; font-family: 'Zen Kaku Gothic New', sans-serif; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="height: 40px; width: auto; display: block">
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 700">
+<a href="#chara">キャラクター</a><a href="#campaign">キャンペーン</a><a href="#news">お知らせ</a>
+</nav>
+</header>
 
+<section style="position: relative; overflow: hidden; background: #0b1030; aspect-ratio: 16 / 9; max-height: 760px; min-height: 480px; width: 100%">
+<img src="../assets/5daed2e428f6a7ae37c76ae153ce49d0.jpg" alt="夜の東京を見下ろすビルの屋上に立つ宇宙警察 地球支部の3人" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,10,32,0.85) 0%, rgba(8,10,32,0.55) 30%, rgba(8,10,32,0) 55%)"></div>
+<div style="position: relative; max-width: 1160px; height: 100%; margin: 0 auto; padding: 48px 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 16px; font-weight: 900; color: #ffd23f">TVアニメ第2期　好評放送中</p>
+<h1 style="margin: 0"><img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="width: min(440px, 80%); height: auto; display: block"></h1>
+<img src="../assets/791cc2953ee7f04f425cbea151a223cd.png" alt="〜地球支部、出動せよ〜" style="width: min(440px, 80%); height: auto; display: block; margin-top: -8px">
+<p style="font-size: 17px; line-height: 1.8; max-width: 400px">宇宙の悪は、地球にも潜んでいる。人知れず地球を守る「宇宙警察 地球支部」の3人が、いま動き出す。</p>
+</div>
+</section>
+<section id="chara" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px">キャラクター</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="3">
+<div style="background: #161940; display: flex; flex-direction: column">
+<img src="{{c.img}}" alt="{{c.name}}のイラスト" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; display: block; background: {{c.bg}}">
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 13px; font-weight: 700; color: #ffd23f">{{c.role}}</p>
+<p style="font-size: 24px; font-weight: 900">{{c.name}}</p>
+<p style="font-size: 14px; line-height: 1.7">{{c.text}}</p>
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 8px; font-size: 14px; border-top: 1px solid #2f3473; padding-top: 10px">
+<p style="color: #a9acd6">誕生日</p><p style="font-weight: 700">{{c.birthday}}</p>
+<p style="color: #a9acd6">決め台詞</p><p style="font-weight: 700">{{c.line}}</p>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="background: #1c0b1f; border: 1px solid #5a1f3a; display: flex; flex-direction: column; margin-top: 12px">
+<img src="../assets/653ee28929fc91676169639a0a08e69e.jpg" alt="夜の路地裏に立つ宇宙人の双子シオンとシエルと、まわりに集まるミイラの手下たち" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<div style="padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
+<p style="font-size: 13px; font-weight: 700; color: #ff5a6e">敵｜地球に潜む悪の組織</p>
+<p style="font-size: 26px; font-weight: 900">宇宙密輸団 ブラックカーゴ</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{villains}}" as="v" hint-placeholder-count="3">
+<div style="border-top: 2px solid #5a1f3a; padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 12px; font-weight: 700; color: #ff5a6e">{{v.role}}</p>
+<p style="font-size: 22px; font-weight: 900">{{v.name}}</p>
+<p style="font-size: 14px; line-height: 1.7; color: #d8c7d6">{{v.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+<section id="campaign" style="background: #f2f3ff; color: #0a0b1e">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px">キャンペーン</h2>
+<p style="font-size: 16px; line-height: 1.8">アニメ『宇宙警察』×地球ふるさと便「宇宙旅行ご招待キャンペーン」を実施中！抽選で1名様を、3泊4日の宇宙旅行にご招待します。</p>
+<a href="../campaign/" style="font-weight: 700; color: #1f2a6e">キャンペーンサイトはこちら</a>
+</div>
+<div style="flex: 1 1 320px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 14px; font-size: 14px; align-content: start">
+<p style="grid-column: 1 / -1; font-size: 18px; font-weight: 900; margin-bottom: 4px">スタッフ</p>
+<p style="color: #5a5e86; font-weight: 700">原作</p><p>宇宙警察製作委員会</p>
+<p style="color: #5a5e86; font-weight: 700">監督</p><p>大河原 ひかる</p>
+<p style="color: #5a5e86; font-weight: 700">脚本</p><p>七瀬 遥</p>
+<p style="color: #5a5e86; font-weight: 700">監修</p><p>宇宙警察 地球支部　霧島 奏多</p>
+<p style="color: #5a5e86; font-weight: 700">協力</p><p>株式会社 地球ふるさと便</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<figure style="margin: 0; flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
+<video src="../assets/e784448c3b998e38b3bb126e8392e99b.mp4" poster="../assets/82f9b739b52a9609d3b534feb0edd36f.jpg" controls="" playsinline="" preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; display: block; background: #0a0b1e; border-radius: 6px"></video>
+<figcaption style="font-size: 13px; font-weight: 700; color: #5a5e86">キャンペーンPV</figcaption>
+</figure>
+<figure style="margin: 0; flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
+<img src="../assets/b88ba182ccbe34fc19b3d5fe659182a6.jpg" alt="地球ふるさと便のジャケットを着て荷物を運ぶレイ、ジン、ガルドのコラボビジュアル" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 6px">
+<figcaption style="font-size: 13px; font-weight: 700; color: #5a5e86">コラボビジュアル</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="news" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px">お知らせ</h2>
+<sc-if value="{{listMode}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="6">
+<div role="link" tabindex="0" onClick="{{n.open}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; border-bottom: 1px solid #2f3473; padding: 12px 0; font-size: 15px; cursor: pointer">
+<img src="{{n.img}}" alt="" style="width: 120px; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px">
+<p style="color: #a9acd6; width: 100px">{{n.date}}</p><p style="flex: 1 1 300px; text-decoration: underline; text-decoration-color: #4a4f8f; text-underline-offset: 4px">{{n.title}}</p>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{detailMode}}" hint-placeholder-val="{{ false }}">
+<article style="background: #161940; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="color: #a9acd6; font-size: 14px">{{cur.date}}</p>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.5">{{cur.title}}</h3>
+<div style="border-top: 1px solid #2f3473"></div>
+<sc-if value="{{cur.hasImg}}" hint-placeholder-val="{{ true }}">
+<img src="{{cur.img}}" alt="" style="width: 100%; max-width: {{cur.imgMax}}; aspect-ratio: {{cur.ratio}}; object-fit: cover; display: block; border-radius: 4px">
+</sc-if>
+<sc-if value="{{cur.hasVideo}}" hint-placeholder-val="{{ false }}">
+<video src="{{cur.video}}" poster="{{cur.poster}}" controls="" playsinline="" preload="metadata" style="width: 100%; max-width: 760px; aspect-ratio: 16 / 9; display: block; background: #0a0b1e; border-radius: 4px"></video>
+</sc-if>
+<sc-for list="{{cur.body}}" as="b" hint-placeholder-count="2">
+<p style="font-size: 15px; line-height: 1.9; color: #d6d8f2">{{b}}</p>
+</sc-for>
+<sc-if value="{{cur.isGame}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 760px; background: #0f1236; border: 1px solid #2f3473; border-left: 4px solid #ffd23f; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 20px 22px">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #ffd23f">SPECIAL CONTENTS</p>
+<p style="font-size: 19px; font-weight: 900; line-height: 1.4">シエル誕生日記念ミニゲーム<br>「誕生日記念撮影作戦」</p>
+<div style="border-top: 1px solid #2f3473; margin-top: 4px"></div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 13px; line-height: 1.6; color: #d6d8f2">
+<span style="color: #a9acd6">公開日</span><span>2026年11月1日</span>
+<span style="color: #a9acd6">対応環境</span><span>スマートフォン／PC（ブラウザ）</span>
+<span style="color: #a9acd6">料金</span><span>無料</span>
+</div>
+</div>
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="flex: none; background: #ffd23f; color: #0a0b1e; font-weight: 900; font-size: 15px; padding: 14px 28px; border-radius: 4px; text-decoration: none; letter-spacing: 0.04em">ゲームをプレイする</a>
+</div>
+</sc-if>
+<sc-if value="{{cur.hasLink}}" hint-placeholder-val="{{ true }}">
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="align-self: flex-start; background: #ffd23f; color: #0a0b1e; font-weight: 900; font-size: 15px; padding: 12px 20px; border-radius: 4px; text-decoration: none">{{cur.link}}</a>
+</sc-if>
+<sc-if value="{{cur.hasScenes}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #2f3473; padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 18px; font-weight: 900; color: #ffd23f">ティザーポスター</p>
+<img src="{{cur.poster}}" alt="劇場版 宇宙警察 闇夜の来訪者 ティザーポスター" style="width: 100%; max-width: 360px; height: auto; display: block; border-radius: 4px">
+<p style="font-size: 18px; font-weight: 900; color: #ffd23f; margin-top: 8px">場面カット</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px">
+<sc-for list="{{cur.scenes}}" as="sc" hint-placeholder-count="4">
+<img src="{{sc.img}}" alt="{{sc.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px">
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{cur.hasGallery}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #2f3473; padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 18px; font-weight: 900; color: #ffd23f">#マミーズとわたし　写真投稿キャンペーン</p>
+<p style="font-size: 14px; line-height: 1.8; color: #d6d8f2">ポップアップショップ開催時（2026年2月）に募集した、みなさんとマミーズの写真を紹介します！</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
+<sc-for list="{{cur.gallery}}" as="g" hint-placeholder-count="6">
+<figure style="margin: 0; background: #0f1230; border: 1px solid #2f3473; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="{{g.img}}" alt="{{g.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+<p style="font-size: 13px; font-weight: 900; color: #ffffff">{{g.name}}</p>
+<p style="font-size: 13px; line-height: 1.7; color: #c3c6e6">{{g.text}}</p>
+</figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<button type="button" onClick="{{back}}" style="align-self: flex-start; margin-top: 8px; background: none; border: 1px solid #5a5e86; color: #d6d8f2; font-size: 14px; padding: 10px 16px; cursor: pointer; min-height: 44px">← お知らせ一覧へ戻る</button>
+</article>
+</sc-if>
+<div style="background: #161940; padding: 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
+<p style="font-size: 14px; font-weight: 900">【捜査協力のお願い】目撃情報を募集しています</p>
+<p style="font-size: 14px; line-height: 1.8; color: #d6d8f2">2026年2月14日以降、連絡が取れなくなっている方を探しています。都内在住の会社員の女性で、宇宙旅行ご招待キャンペーンの当選者です。ふるさと宇宙港 第3ゲート付近で見かけた方は、地球支部 霧島までご連絡ください。</p>
+<p style="font-size: 12px; color: #a9acd6">※本件は作品内の設定ではありません。</p>
+</div>
+</section>
+<footer style="border-top: 1px solid #2f3473; padding: 24px; text-align: center; font-size: 13px; color: #a9acd6">© 宇宙警察製作委員会</footer>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const N = [
+{ date: '2026.12.10', title: 'マミーズのぬいぐるみ（全6種）増産決定！', img: '../assets/68b33f492fa8a82cbe718e9cf59efbcf.jpg', body: ['第2期制作発表イベントとポップアップショップで販売し、いずれも完売した「マミーズ」のぬいぐるみの増産が決定しました。', 'ブラックカーゴの手下6体が、それぞれ手のひらサイズに。包帯の色も表情も1体ずつちがいます。', 'ラインナップ（写真左から）：ガオ／ムス／ゲラ／ニタ／ナム／テヘ', '全員そろえて、路地裏の夜を再現しよう。', 'ポップアップショップで開催した「#マミーズとわたし」写真投稿キャンペーンの写真も、下で紹介しています。'], gallery: [
+{ name: 'そらまめ', img: '../assets/657a05af7ca9a6fdf539d95a3d479381.jpg', alt: '白い棚に並んだマミーズのぬいぐるみ6体', text: '窓ぎわの棚に6体そろえて記念撮影！ ニタがいちばんお気に入りです。朝日が当たると、みんな気持ちよさそう。' },
+{ name: 'つきみだんご', img: '../assets/b6e5d9b9442390444f3cc4f6079c9471.jpg', alt: '木の机の上のマミーズのぬいぐるみ3体', text: 'イベントで買えなかったので、増産うれしいです！ まずは3体お迎えしました。残りも絶対そろえる！' },
+{ name: 'あずき', img: '../assets/953995cf9a85ce760952b93b120b9de9.jpg', alt: 'マミーズのぬいぐるみ6体の真ん中で丸くなって眠る猫', text: 'ポップアップショップの最終日に、ついに6体そろいました！ 見張り役のうちの子は、真ん中で寝ちゃいました（笑）' },
+{ name: 'ぽてと', img: '../assets/24cad487a4cf4c82719f9f76141e5bad.jpg', alt: '床に並んだマミーズのぬいぐるみと柴犬', text: 'うちのワンコとマミーズ。テヘのにおいが気になるみたい。仲良くしてくれるかな？' },
+{ name: 'ミント', img: '../assets/719783fe86a2b9e0c202e924702f3254.jpg', alt: '木の棚に並んだマミーズのぬいぐるみを見上げる白い猫', text: '棚に並べたら、部屋が一気に路地裏に。うちの猫もじっと見ています。' },
+{ name: 'くろまめ', img: '../assets/a408e76105ec3a521940bbb8f9974db7.jpg', alt: 'ベッドの上に並んだマミーズのぬいぐるみとショッピングバッグ', text: 'テヘの舌がかわいすぎる。全員連れて帰ってきました！' }
+], hasGallery: true, hasLink: false, link: '' },
+{ date: '2026.12.01', title: 'Blu-ray 第1巻 発売のお知らせ', img: '../assets/a0afab996964d3e1a7a7353a07afdfdf.jpg', body: ['TVアニメ『宇宙警察』第2期 Blu-ray 第1巻が発売されました。第1話〜第4話を収録。', '初回特典は、レイ・ジン・ガルド・シオン・シエルの描き下ろしミニキャラ アクリルスタンド5種セットです。'], hasLink: false, link: '' },
+{ date: '2026.11.01', title: '11月はシエルの誕生月！ 記念イラストとミニゲームを公開しました', img: '../assets/33dc1f5d7dfa01c7dc2411696ab38fc5.jpg', body: ['今月は、ブラックカーゴの首領・シエルの誕生日がある月です。', '記念イラストと、マミーズたちがシエルの誕生日をお祝いする準備をするミニゲームを公開しました。', '双子の兄・シオンと一緒に、お祝いしよう！'], hasLink: false, link: '', isGame: true, url: '../game/' },
+{ date: '2026.11.01', title: '宇宙旅行ご招待キャンペーン 応募受付開始', img: '../assets/a71905e33eee35f16fbb24780cc9d7fb.jpg', body: ['地球ふるさと便とのコラボ企画「宇宙旅行ご招待キャンペーン」の応募受付を開始しました。', '抽選で1名様を、3泊4日の宇宙旅行にご招待します。応募に必要な合言葉は、本サイトのキャンペーンPVで発表中です。'], hasLink: true, link: 'キャンペーンサイトはこちら', url: '../campaign/' },
+
+{ date: '2026.10.15', title: '『劇場版 宇宙警察 闇夜の来訪者』2027年春 公開決定！', img: '../assets/56d7c2ff6add971a48025c72fac986eb.jpg', poster: '../assets/2abe81501d49c4607e195ae15b73ba05.jpg', body: ['TVアニメ『宇宙警察』の劇場版の制作が決定しました。タイトルは『劇場版 宇宙警察 闇夜の来訪者』。2027年春、全国の劇場で公開です。', '夜空を裂いて降りそそぐ赤い光。東京の街にあふれ出すマミーズ。そして、ついに姿を現すブラックカーゴの首領・シオンとシエル。銀河最大の危機に、地球支部の3人が立ち向かう！', '本日公開のティザービジュアル、ティザーポスター、場面カットをお届けします。続報をお楽しみに。'], hasLink: false, link: '', hasScenes: true, scenes: [{ img: '../assets/143684b2332dffd5e994fc0231678ac6.jpg', alt: '赤い光が降りそそぐ夜の東京' }, { img: '../assets/4c1d0d04243234ea6f166d172083f9d7.jpg', alt: '夜の東京を見下ろすビルの屋上に立つシオンとシエル' }, { img: '../assets/3a9665695edad4d2df393d6208cb9b03.jpg', alt: '夜の街を駆けるマミーズたち' }, { img: '../assets/5f5c0d738050961b6971ef615ac88bdc.jpg', alt: '戦うレイ、ジン、ガルド' }, { img: '../assets/2890a094c77d7add95e7c20b3dbc7473.jpg', alt: '向かい合う地球支部の3人とシオン、シエル' }, { img: '../assets/04a4ff946b46bae557305bb8627ad48b.jpg', alt: '巨大な光の渦の下で手を伸ばすレイと、地球支部の仲間たち' }] },
+{ date: '2026.01.15', title: '「ほしぞら新聞デジタル」で第2期の放送決定が紹介されました', img: '../assets/0a9954b2d0a3d82dbe5735b25a455b84.jpg', body: ['TVアニメ『宇宙警察』第2期の放送決定が、「ほしぞら新聞デジタル」で紹介されました。', '制作発表イベントの様子や、キャストのコメントも掲載されています。ぜひご覧ください。'], hasLink: true, link: 'ほしぞら新聞デジタルの記事はこちら', url: '../news/#anime' }
+];
+const T = { date: '2027.02.13', title: '【特別映像】捜査協力のお礼', hasImg: false, hasVideo: true, video: '../assets/e1cb6fa50626a5f9e8813d008b664d01.mp4', poster: '../assets/1da04d1ebe03caa99b9bb82a2b44b532.jpg', body: ['先日お願いしていた捜査協力について、情報をお寄せいただいたみなさま、ありがとうございました。おかげさまで、探していた方は無事に見つかりました。', '感謝の気持ちを込めて、地球支部の3人から特別映像をお届けします。'], hasLink: false, link: '' };
+const viaHash = (typeof location !== 'undefined') && /thanks/.test((location.hash || '') + (location.search || ''));
+const thanksMode = !s.thanksClosed && (s.forceThanks || viaHash) ? true : false;
+if (thanksMode && !this._thxScrolled && typeof document !== 'undefined') { this._thxScrolled = true; setTimeout(() => { const el = document.getElementById('news'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); }
+const cur = thanksMode ? Object.assign({ hasGallery: false, gallery: [], ratio: '16 / 9', imgMax: '760px', hasScenes: false, scenes: [] }, T) : ((typeof s.open === 'number') ? Object.assign({ hasGallery: false, gallery: [], hasImg: true, hasVideo: false, isGame: false, url: '#', ratio: '16 / 9', imgMax: '760px', hasScenes: false, scenes: [] }, N[s.open]) : null);
+return {
+chars: [
+{ role: '主人公｜地球支部 新人捜査官', name: '星宮 レイ', img: '../assets/7dc0623ec3d0b0be9242191ec74b5913.png', text: 'まっすぐで無鉄砲。地球生まれの新人捜査官。', birthday: '3月12日', line: '地球のルールで逮捕する！', bg: '#ff4d3a', hairColor: '#2b1a12', hair: 'M104 92 Q104 40 150 40 Q196 40 196 92 Q180 62 150 62 Q120 62 104 92 Z' },
+{ role: '地球支部 狙撃担当', name: '月城 ジン', img: '../assets/917d138496472cabae85e0a0898d00bf.png', text: 'クールで無口。甘いものに目がない。', birthday: '7月7日', line: '確保。……おやつの時間だ。', bg: '#4fb6e8', hairColor: '#cfd6ff', hair: 'M100 100 Q96 36 150 38 Q206 36 200 100 L186 72 L170 86 L150 64 L130 86 L114 72 Z' },
+{ role: '地球支部 隊長', name: 'ガルド', img: '../assets/6725f6faae85006ca8ec9056b8839c3f.png', text: '宇宙出身のベテラン。地球の銭湯を愛している。', birthday: '11月26日（いい風呂）', line: '地球は、わしらが守る。', bg: '#ffd23f', hairColor: '#7a4bd6', hair: 'M106 70 Q150 20 194 70 L194 84 L106 84 Z' }
+],
+villains: [
+{ role: '首領｜双子の兄', name: 'シオン', text: '人間そっくりの姿で地球に潜む宇宙人。いつも余裕の笑みを浮かべている。', birthday: '非公開' },
+{ role: '首領｜双子の妹', name: 'シエル', text: '兄と息の合った作戦で地球支部を翻弄する。欲しいものは必ず手に入れる。', birthday: '11月' },
+{ role: '手下', name: 'マミーズ', text: '包帯ぐるぐるの手下たち。数が多くていたずら好き。赤い目が暗がりで光る。', birthday: 'みんなバラバラ' }
+],
+news: N.map((n, i) => Object.assign({}, n, { open: () => this.setState({ open: i }) })),
+cur: cur,
+listMode: cur === null ? true : false,
+detailMode: cur === null ? false : true,
+previewThanks: () => { this._thxScrolled = false; this.setState({ forceThanks: true, thanksClosed: false, open: null }); },
+back: () => this.setState({ open: null, thanksClosed: true, forceThanks: false })
+};
+}
+}
+dcStart(Component);
+</script>
+</body>
+</html>
