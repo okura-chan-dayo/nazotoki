@@ -44,7 +44,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 </section>
 <section id="chara" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px">キャラクター</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
 <sc-for list="{{chars}}" as="c" hint-placeholder-count="3">
 <div style="background: #161940; display: flex; flex-direction: column">
 <img src="{{c.img}}" alt="{{c.name}}のイラスト" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; display: block; background: {{c.bg}}">
@@ -67,7 +67,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <p style="font-size: 13px; font-weight: 700; color: #ff5a6e">敵｜地球に潜む悪の組織</p>
 <p style="font-size: 26px; font-weight: 900">宇宙密輸団 ブラックカーゴ</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
 <sc-for list="{{villains}}" as="v" hint-placeholder-count="3">
 <div style="border-top: 2px solid #5a1f3a; padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
 <p style="font-size: 12px; font-weight: 700; color: #ff5a6e">{{v.role}}</p>
@@ -155,7 +155,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <p style="font-size: 18px; font-weight: 900; color: #ffd23f">ティザーポスター</p>
 <img src="{{cur.poster}}" alt="劇場版 宇宙警察 闇夜の来訪者 ティザーポスター" style="width: 100%; max-width: 360px; height: auto; display: block; border-radius: 4px">
 <p style="font-size: 18px; font-weight: 900; color: #ffd23f; margin-top: 8px">場面カット</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{cur.scenes}}" as="sc" hint-placeholder-count="4">
 <img src="{{sc.img}}" alt="{{sc.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px">
 </sc-for>
@@ -166,7 +166,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <div style="border-top: 1px solid #2f3473; padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
 <p style="font-size: 18px; font-weight: 900; color: #ffd23f">#マミーズとわたし　写真投稿キャンペーン</p>
 <p style="font-size: 14px; line-height: 1.8; color: #d6d8f2">ポップアップショップ開催時（2026年2月）に募集した、みなさんとマミーズの写真を紹介します！</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px">
 <sc-for list="{{cur.gallery}}" as="g" hint-placeholder-count="6">
 <figure style="margin: 0; background: #0f1230; border: 1px solid #2f3473; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
 <img src="{{g.img}}" alt="{{g.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
@@ -227,12 +227,12 @@ villains: [
 { role: '首領｜双子の妹', name: 'シエル', text: '兄と息の合った作戦で地球支部を翻弄する。欲しいものは必ず手に入れる。', birthday: '11月' },
 { role: '手下', name: 'マミーズ', text: '包帯ぐるぐるの手下たち。数が多くていたずら好き。赤い目が暗がりで光る。', birthday: 'みんなバラバラ' }
 ],
-news: N.map((n, i) => Object.assign({}, n, { open: () => this.setState({ open: i }) })),
+news: N.map((n, i) => Object.assign({}, n, { open: () => { this.setState({ open: i }); setTimeout(() => { const el = document.getElementById('news'); if (el) el.scrollIntoView({ block: 'start' }); }, 0); } })),
 cur: cur,
 listMode: cur === null ? true : false,
 detailMode: cur === null ? false : true,
 previewThanks: () => { this._thxScrolled = false; this.setState({ forceThanks: true, thanksClosed: false, open: null }); },
-back: () => this.setState({ open: null, thanksClosed: true, forceThanks: false })
+back: () => { this.setState({ open: null, thanksClosed: true, forceThanks: false }); setTimeout(() => { const el = document.getElementById('news'); if (el) el.scrollIntoView({ block: 'start' }); }, 0); }
 };
 }
 }
