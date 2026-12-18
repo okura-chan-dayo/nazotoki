@@ -113,7 +113,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <sc-if value="{{listMode}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{news}}" as="n" hint-placeholder-count="6">
 <div role="link" tabindex="0" onClick="{{n.open}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; border-bottom: 1px solid #2f3473; padding: 12px 0; font-size: 15px; cursor: pointer">
-<img src="{{n.img}}" alt="" style="width: 120px; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px">
+<img src="{{n.img}}" alt="" style="width: 120px; height: auto; display: block; border-radius: 4px">
 <p style="color: #a9acd6; width: 100px">{{n.date}}</p><p style="flex: 1 1 300px; text-decoration: underline; text-decoration-color: #4a4f8f; text-underline-offset: 4px">{{n.title}}</p>
 </div>
 </sc-for>
@@ -124,7 +124,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <h3 style="margin: 0; font-size: 22px; line-height: 1.5">{{cur.title}}</h3>
 <div style="border-top: 1px solid #2f3473"></div>
 <sc-if value="{{cur.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{cur.img}}" alt="" style="width: 100%; max-width: {{cur.imgMax}}; aspect-ratio: {{cur.ratio}}; object-fit: cover; display: block; border-radius: 4px">
+<img src="{{cur.img}}" alt="" style="width: 100%; max-width: {{cur.imgMax}}; height: auto; display: block; border-radius: 4px">
 </sc-if>
 <sc-if value="{{cur.hasVideo}}" hint-placeholder-val="{{ false }}">
 <video src="{{cur.video}}" poster="{{cur.poster}}" controls="" playsinline="" preload="metadata" style="width: 100%; max-width: 760px; aspect-ratio: 16 / 9; display: block; background: #0a0b1e; border-radius: 4px"></video>
@@ -157,7 +157,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <p style="font-size: 18px; font-weight: 900; color: #ffd23f; margin-top: 8px">場面カット</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{cur.scenes}}" as="sc" hint-placeholder-count="4">
-<img src="{{sc.img}}" alt="{{sc.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px">
+<img src="{{sc.img}}" alt="{{sc.alt}}" style="width: 100%; height: auto; display: block; border-radius: 4px">
 </sc-for>
 </div>
 </div>
@@ -169,7 +169,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px">
 <sc-for list="{{cur.gallery}}" as="g" hint-placeholder-count="6">
 <figure style="margin: 0; background: #0f1230; border: 1px solid #2f3473; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
-<img src="{{g.img}}" alt="{{g.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<img src="{{g.img}}" alt="{{g.alt}}" style="width: 100%; height: auto; display: block">
 <figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
 <p style="font-size: 13px; font-weight: 900; color: #ffffff">{{g.name}}</p>
 <p style="font-size: 13px; line-height: 1.7; color: #c3c6e6">{{g.text}}</p>
