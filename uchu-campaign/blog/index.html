@@ -12,6 +12,11 @@ body{margin:0}
 p{margin:0}
 a{color:#8b2e3b}a:hover{color:#6a1f2b}
 input,button{font:inherit}
+@media (max-width: 700px) {
+  .side { display: contents !important; }
+  .side > * { order: 1; width: 100%; box-sizing: border-box; }
+  .side > .prof { order: -1; }
+}
 </style>
 <script>window.DC_PERSIST = "uchu-blog";</script>
 <script src="../dc-lite.js"></script>
@@ -46,7 +51,7 @@ input,button{font:inherit}
 <p style="font-size: 15px; line-height: 1.8">閲覧するには、以下にパスワードを入力してください。</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <label for="pw" style="position: absolute; width: 1px; height: 1px; overflow: hidden">パスワード</label>
-<input id="pw" type="password" value="{{pw}}" onInput="{{setPw}}" inputmode="numeric" placeholder="パスワード" style="font-size: 16px; padding: 10px 14px; border: 2px solid #3a2a2c; border-radius: 10px; flex: 1 1 200px; min-height: 46px; box-sizing: border-box">
+<input id="pw" type="password" value="{{pw}}" onInput="{{setPw}}" inputmode="numeric" placeholder="パスワード" style="font-size: 16px; padding: 10px 14px; border: 2px solid #3a2a2c; border-radius: 10px; flex: 1 1 160px; min-width: 0; width: 100%; min-height: 46px; box-sizing: border-box">
 <button type="button" onClick="{{tryPw}}" style="cursor: pointer; background: #8b2e3b; color: #fff; border: 0; border-radius: 10px; font-weight: 800; font-size: 16px; padding: 10px 24px; min-height: 46px">入力</button>
 </div>
 <sc-if value="{{wrong}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; color: #b3261e; font-weight: 700">パスワードが違います。</p></sc-if>
@@ -60,8 +65,8 @@ input,button{font:inherit}
 </article>
 </sc-for>
 </main>
-<aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
-<div style="background: #fff; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+<aside class="side" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
+<div class="prof" style="background: #fff; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
 <img src="../assets/fd7abb6f943f08707f93cff6c6fb53b8.jpg" alt="あずきのアイコン。星のチャームをつけた長毛のサビ猫" style="width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; border: 3px solid #f0d5d2">
 <p style="font-size: 18px; font-weight: 800">あずき</p>
 <p style="font-size: 14px; line-height: 1.8">都内で働く会社員。アニメ『宇宙警察』が大好き。休日は宇宙食の食べ比べ。</p>
