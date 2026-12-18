@@ -42,7 +42,7 @@
       if (m && evalExpr(m[1], scope)) renderNodes(n.childNodes, scope, out, key);
       return;
     }
-    const el = document.createElement(tag);
+    const el = n.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(n.namespaceURI, n.tagName) : document.createElement(tag);
     for (const a of Array.from(n.attributes)) {
       const name = a.name;
       if (name.startsWith('hint-')) continue;
