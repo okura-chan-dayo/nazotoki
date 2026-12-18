@@ -13,6 +13,13 @@ p{margin:0}
 a{color:#f3c843}a:hover{color:#ffe08a}
 select,textarea,button{font:inherit}
 select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #f3c843;outline-offset:2px}
+
+@media (max-width: 900px) {
+  .hero { background: inherit !important; aspect-ratio: auto !important; min-height: 0 !important; max-height: none !important; }
+  .hero-img { position: relative !important; inset: auto !important; display: block; height: auto !important; aspect-ratio: 16 / 9; }
+  .hero-grad { display: none; }
+  .hero-text { width: 100% !important; min-width: 0 !important; height: auto !important; padding: 28px 20px 36px !important; }
+}
 </style>
 <script>window.DC_PERSIST = "uchu-campaign";</script>
 <script src="../dc-lite.js"></script>
@@ -27,10 +34,10 @@ select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px sol
 <a href="#tour">ツアー概要</a><a href="#collab">コラボ紹介</a><a href="#furusato">地球ふるさと便</a><a href="#apply">応募する</a>
 </nav>
 </header>
-<section style="position: relative; overflow: hidden; background: #2a2a7a; aspect-ratio: 16 / 9; max-height: 720px; min-height: 480px; width: 100%">
-<img src="../assets/b88ba182ccbe34fc19b3d5fe659182a6.jpg" alt="地球ふるさと便の制服を着た宇宙警察の3人が、宇宙港で段ボール箱を運んでいる" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center">
-<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,26,69,0.88) 0%, rgba(15,26,69,0.6) 30%, rgba(15,26,69,0) 52%)"></div>
-<div style="position: relative; width: min(380px, 36%); min-width: 280px; height: 100%; padding: 40px 0 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<section class="hero" style="position: relative; overflow: hidden; background: #2a2a7a; aspect-ratio: 16 / 9; max-height: 720px; min-height: 480px; width: 100%">
+<img class="hero-img" src="../assets/b88ba182ccbe34fc19b3d5fe659182a6.jpg" alt="地球ふるさと便の制服を着た宇宙警察の3人が、宇宙港で段ボール箱を運んでいる" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center">
+<div class="hero-grad" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,26,69,0.88) 0%, rgba(15,26,69,0.6) 30%, rgba(15,26,69,0) 52%)"></div>
+<div class="hero-text" style="position: relative; width: min(380px, 36%); min-width: 280px; height: 100%; padding: 40px 0 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 16px">
 <p style="font-size: 14px; font-weight: 700; color: #f3c843">アニメ『宇宙警察』×地球ふるさと便</p>
 <h1 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.3; text-shadow: 0 2px 12px rgba(10,14,50,0.6)">地球の素敵な皆様、<br>宇宙へご招待</h1>
 <p style="font-size: 16px; line-height: 1.8; text-shadow: 0 1px 8px rgba(10,14,50,0.7)">抽選で1名様を、3泊4日の宇宙旅行にご招待！ アニメ『宇宙警察』のPVで発表中の合言葉を入力して、ご応募ください。</p>
