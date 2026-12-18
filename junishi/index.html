@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十二支協会 監査室 回答窓口</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#17110f);--card:light-dark(#fff,#221a17);--ink:light-dark(#1d1a17,#f1e9dd);--sub:light-dark(#6b6159,#b9ab9b);--red:light-dark(#b3262e,#e0545a);--gold:#c9a23a;--line:light-dark(#e6dccd,#3a2e28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",sans-serif;overflow-x:clip}
+.top{background:#a5222a;color:#fff;padding:28px max(5vw,16px) 26px;border-bottom:6px solid var(--gold);display:flex;gap:18px;align-items:center}
+.top h1{font:800 clamp(26px,6vw,40px)/1.1 "Shippori Mincho B1",serif;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;opacity:.9;font-size:14px}
+.seal{flex:none;width:clamp(86px,22vw,120px)}
+main{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+.intro{font-size:15px;color:var(--sub);margin:0 0 16px}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 22px}
+.st{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:50%;display:grid;place-items:center;font:600 13px "Shippori Mincho B1",serif;color:var(--sub)}
+.st.done{border:2.5px solid var(--red);color:var(--red);transform:rotate(-8deg)}
+.st.now{border-color:var(--gold);border-style:solid;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin-bottom:14px;position:relative}
+.card.lock{display:none}
+.env{display:inline-block;font-size:13px;background:var(--red);color:#fff;border-radius:20px;padding:1px 10px}
+.card h2{font:800 22px/1.25 "Shippori Mincho B1",serif;margin:8px 0 4px}
+.q{margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 160px;min-height:46px}
+input.num{flex:0 0 64px;text-align:center}
+input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--sub);border:1.5px solid var(--line);font-weight:400}
+.msg{min-height:1.4em;margin:10px 0 0;font-size:15px}
+.msg.ng{color:var(--red)}
+.hints{margin-top:8px;font-size:14px;color:var(--sub)}
+.hints p{margin:6px 0;padding:6px 10px;border-left:3px solid var(--gold);background:light-dark(#fbf5e6,#2a221b)}
+.ok{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.done .ok{display:block}.done .form{display:none}
+.say{margin:6px 0;padding:6px 10px;background:light-dark(#f6f1ea,#2b221e);border-radius:6px}
+.next{margin:12px 0 0;font-weight:700;color:var(--red);font-size:17px}
+.mark{position:absolute;right:14px;top:12px;width:58px;height:58px;border:3px solid var(--red);border-radius:50%;color:var(--red);font:800 26px/52px "Shippori Mincho B1",serif;text-align:center;transform:rotate(-12deg);display:none}
+.done .mark{display:block;animation:stamp .35s ease-out}
+@keyframes stamp{from{transform:scale(1.8) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-12deg);opacity:1}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.done .mark,.shake{animation:none}}
+.final{display:none;text-align:center;padding:26px 18px;border:2px solid var(--gold)}
+.final.show{display:block}
+.final h2{font-size:28px}
+.reset{margin-top:28px;text-align:center;font-size:13px;color:var(--sub)}
+.reset button{min-height:40px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="5"/><circle cx="60" cy="60" r="45" fill="none" stroke="#fff" stroke-width="1.5"/><text x="60" y="56" fill="#fff" font-size="30" font-family="Shippori Mincho B1,serif" font-weight="800" text-anchor="middle">監査</text><text x="60" y="86" fill="#fff" font-size="15" font-family="Shippori Mincho B1,serif" text-anchor="middle">十二支協会</text></svg>
+  <div><h1>監査室 回答窓口</h1><p>監査人さま専用。答えを入力すると、次の指示をお伝えします。</p></div>
+</header>
+<main>
+  <p class="intro">「年末会議における告発事案の監査について」を読んでから始めてください。ひらがな・カタカナ・漢字、どれで入力してもかまいません。</p>
+  <div class="stamps" id="stamps"></div>
+  <div id="cards"></div>
+  <section class="card final" id="final">
+    <h2>監査完了</h2>
+    <p>2027年は、猫年です。<br>おつかれさまでした、監査人さま。</p>
+    <p class="next">最終資料を開いて、最後までよく見てください。</p>
+  </section>
+  <div class="reset"><button class="ghost" id="reset">最初からやり直す</button></div>
+</main>
+<script>
+{
+const S=[
+ {id:'s1',env:'外の封筒',t:'謎1　告発の照合',q:'告発リストのうち、規約に本当に違反しているのは誰？',ph:'違反者',
+  h:['規約の7つの条文と、告発を1つずつ照らし合わせましょう。','第七条は「ほかの干支」の悪口。猫は干支でしょうか？'],
+  ok:['猫「ほら見ろにゃ！ 未は規約違反にゃ！ 猫と交代するにゃ！」','未「ちょ、ちょっと待って……」'],next:'羊のマークの封筒を開けてください。',
+  a:['084700c83146761cf759f77400b2f485aa580e189e060c187abe2a121358b429','254a5f69320a8a8ae301d65b0753e2289d9bc651813b474395d6b4f6f1bcf38c','58f7764311f430bbd0cdc1ea494eca4c09c0befdb3c6a302bc9a31ec59223405']},
+ {id:'s2',env:'羊の封筒',t:'謎2　書きかえられた条文',q:'今の規約で、書きかえられた条文はどれ？',two:1,
+  h:['受理証は第何条にもとづいていますか？今の規約のその条文と見くらべましょう。','目次の条文の数と、今の規約の条文の数をくらべましょう。'],
+  ok:['監査室「規約が書きかえられている……！規約は協会のPCで管理しています」'],next:'同じ封筒の「更新ログ」と「協会IDのきまり」を調べてください。',
+  a:['0023da9f058c39d77f61fbeade1571bc0e9b7dee3f4698bd0143771c4698e0a7']},
+ {id:'s3',env:'羊の封筒',t:'謎3　IDの持ち主',q:'条文を書きかえたIDの持ち主は誰？',ph:'持ち主',
+  h:['時計の数字と干支の位置を見ましょう。子の刻は何時から何時？','0103 → 01時〜03時の刻です。'],
+  ok:['ID 0103 は丑の刻（1時〜3時）。つまり……丑！？'],next:'牛のマークの封筒を開けてください。',
+  a:['025de7b314cf32b90bf285c523a514139d0beae784576481eef4d006ca9b44a4','d4aa67c4ab35a0c14150d2519eeb3ab0f1761c538dc62725fe2953e22779c222','a7bee35f18c1c7824622061bd4943898b3a418ea2f386dd83590aad2531cb056']},
+ {id:'s5',env:'牛の封筒',t:'謎4　その場にいた証拠',q:'その場にいた証拠がないのは誰？',ph:'書きかえた者',
+  h:['物証AのUSER IDは、「協会IDのきまり」で干支に読みかえられます。','物証Cの声は口ぐせで聞き分けます（ぴょん＝卯など）。A・B・Cと、ライブ会場の丑・戌に印をつけると、残るのは？'],
+  ok:['3つの記録とライブのアリバイで、11匹の居場所がわかった。どこにもいないのは……子！ 丑のPCで規約を書きかえたのは、子だった！'],next:'ネズミのマークの封筒を開けてください。',
+  a:['a6b71dae843e3e0aadbc071a6b8ef9bbe8f29615422b55d46fd323b41d1205db','9e228bcc5ed49ae30ec7fac37d7fceb6bb6a4d048ce689d48bd42de211fb3fd1','c40db84d4e34b0d3f08a8206b2d9faafe6ee570f6907304bc628aade47bbc3a5','15a35bf6beabcf2ac628e7b74dc13dfcb7b0b0ce36aa92e0faab8d0621b68752']},
+ {id:'s6',env:'ネズミの封筒',t:'謎5　初版の切れ端',q:'第八条によれば、猫が勝負しなければならない相手は誰？',ph:'勝負の相手',
+  h:['切れ端7枚を目次の見出しと結びつけ、第一条を一番上にして、上から縦に並べましょう。そのまま左右に裏返します。','裏に現れるのは消された第八条。「次の年の担当干支」とは、2027年の担当のことです。'],
+  ok:['「次の年の担当干支と、勝負すべし」。2027年の担当は未。猫の相手は未だ！'],next:'猫のマークの封筒を開けてください。',
+  a:['084700c83146761cf759f77400b2f485aa580e189e060c187abe2a121358b429','254a5f69320a8a8ae301d65b0753e2289d9bc651813b474395d6b4f6f1bcf38c','58f7764311f430bbd0cdc1ea494eca4c09c0befdb3c6a302bc9a31ec59223405']},
+ {id:'s7',env:'猫の封筒',t:'大謎　入れ替え戦',q:'神様の御殿（ごてん）にたどり着けるのは誰？',ph:'勝者',
+  h:['「ごてん」のとなりで、「ご」で終わる言葉はどれでしょう？ ゴールから逆にたどると楽です。','ひつじの道は、どこへ進んでも「ん」で終わるか、行き止まりになります。'],
+  ok:['猫「……着いたにゃ。千年越しのゴールにゃ！」','未「負けちゃった。でも、これでサンタの仕事に集中できるよ」'],next:'猫の封筒に入っている「最終資料」を開けてください。',
+  a:['a810bf845a307382118e6e6aef21a79f6a26b1b3ad2225fe97b7ee4c125e3380','2d35a5a9753e27d92d5916a0392282a91b24594a1bc62dd2823e8cefbbc66794']}
+];
+const LBL=['一','二','三','四','五','大'];
+const KEY='eto-kansa-v2';
+let solved=[];try{solved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(solved))}catch(e){}};
 
+// SHA-256（外部ライブラリなし）
+const sha=(str)=>{const K=[],H=[];let n=2;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i==0)return 0;return 1};
+ for(let c=0;c<64;n++)if(isP(n)){if(c<8)H[c]=(Math.pow(n,1/2)*2**32)|0;K[c++]=(Math.pow(n,1/3)*2**32)|0}
+ const b=[...new TextEncoder().encode(str)],l=b.length*8;b.push(128);while(b.length%64!=56)b.push(0);
+ for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
+ const r=(x,y)=>(x>>>y)|(x<<(32-y));
+ for(let j=0;j<b.length;j+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[j+4*i]<<24)|(b[j+4*i+1]<<16)|(b[j+4*i+2]<<8)|b[j+4*i+3];
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+  let[a,bb,c,d,e,f,g,h]=H;
+  for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  [a,bb,c,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)|0)}
+ return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')};
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s・、。,.「」『』!！?？ー〜~]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const kd={'四':'4','八':'8','４':'4','８':'8'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+const cardHTML=(s,i)=>`<section class="card" id="${s.id}">
+ <div class="mark">済</div><span class="env">${esc(s.env)}</span><h2>${esc(s.t)}</h2><p class="q">${esc(s.q)}</p>
+ <div class="form">${s.two?`<form class="row">第<input class="num" inputmode="numeric" aria-label="1つめの条" maxlength="2">条と 第<input class="num" inputmode="numeric" aria-label="2つめの条" maxlength="2">条<button>回答する</button></form>`
+  :`<form class="row"><input aria-label="${esc(s.ph)}" placeholder="${esc(s.ph)}" autocomplete="off"><button>回答する</button></form>`}
+  <p class="msg" aria-live="polite"></p>
+  <div class="row"><button class="ghost hb" type="button">ヒントを見る（1/2）</button></div><div class="hints"></div></div>
+ <div class="ok">${s.ok.map(t=>`<p class="say">${esc(t)}</p>`).join('')}<p class="next">${esc(s.next)}</p></div></section>`;
+document.getElementById('cards').innerHTML=S.map(cardHTML).join('');
+
+const render=()=>{
+ const cur=S.findIndex(s=>!solved.includes(s.id));
+ S.forEach((s,i)=>{const el=document.getElementById(s.id);el.classList.toggle('done',solved.includes(s.id));el.classList.toggle('lock',cur!==-1&&i>cur)});
+ document.getElementById('stamps').innerHTML=S.map((s,i)=>`<div class="st ${solved.includes(s.id)?'done':i===cur?'now':''}" title="${esc(s.t)}">${solved.includes(s.id)?'済':LBL[i]}</div>`).join('');
+ document.getElementById('final').classList.toggle('show',cur===-1);
+};
+const win=(s,el)=>{solved.push(s.id);save();render();el.scrollIntoView({behavior:'smooth',block:'start'})};
+const miss=(el,t)=>{const m=el.querySelector('.msg');m.textContent=t||'監査室「……その答えではないようです」';m.className='msg ng';const f=el.querySelector('.form');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')};
+
+S.forEach(s=>{
+ const el=document.getElementById(s.id);let hn=0;
+ el.querySelector('.hb').addEventListener('click',e=>{if(hn<2){const p=document.createElement('p');p.textContent='ヒント'+(hn+1)+'：'+s.h[hn];el.querySelector('.hints').append(p);hn++}
+  e.currentTarget.textContent=hn<2?'ヒントを見る（2/2）':'ヒントはここまで';if(hn>=2)e.currentTarget.disabled=true});
+ el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+  const ins=[...el.querySelectorAll('input')];let v;
+  if(s.two){const n=ins.map(x=>norm(x.value).replace(/[四八４８]/g,c=>kd[c]).replace(/^0+/,''));if(n.some(x=>!x))return miss(el,'条の番号を2つ入力してください');v=n.sort().join(',')}
+  else{v=norm(ins[0].value);if(!v)return miss(el,'答えを入力してください')}
+  s.a.includes(sha(v))?win(s,el):miss(el)});
+});
+let armed=false;const rb=document.getElementById('reset');
+rb.addEventListener('click',()=>{if(!armed){armed=true;rb.textContent='本当にやり直す？（もう一度押す）';setTimeout(()=>{armed=false;rb.textContent='最初からやり直す'},4000);return}
+ solved=[];save();location.reload()});
+render();
+}
+</script>
+</body>
+</html>
