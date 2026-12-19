@@ -29,7 +29,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #2f5bd3;outline-offse
 <p style="font-size: 12px; color: #5d6680">株式会社ウサミ｜宇宙旅行ご招待キャンペーン 当選者さま連絡窓口</p>
 </div>
 </header>
-<main aria-live="polite" style="flex: 1 1 auto; overflow-y: auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px">
+<main id="chat" aria-live="polite" style="flex: 1 1 auto; overflow-y: auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px">
 <p style="align-self: center; font-size: 12px; color: #5d6680; background: #dfe4ef; padding: 4px 12px; border-radius: 999px">このチャットは担当者のみが確認しています</p>
 <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
 <div style="display: flex; justify-content: {{m.justify}}">
@@ -77,12 +77,25 @@ const wrongs = [
 'その方だと、会社の人に知られてしまうかもしれません……。'
 ];
 const norm = (t) => (t || '').normalize('NFKC').replace(/[\s、。！？!?.,「」『』・ー〜~]/g, '').replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const has = (t, words) => words.some((w) => t.includes(w));
+const kaeri = (t) => has(t, ['かえり', '帰り', '帰']);
+const bin = (t) => has(t, ['びん', '便']);
+const kirishima = (t) => has(t, ['きりしま', '霧島']);
+const kanata = (t) => has(t, ['奏多', 'かなた', 'そうた']);
+// 惜しい答えのときの聞き返し（null なら通常の不正解メッセージ）
+const follow = [
+() => null,
+(t) => kaeri(t) && !bin(t) ? '帰りの……何でしょう？\nもう少し詳しく教えていただけますか？' : null,
+() => null,
+() => null,
+(t) => kirishima(t) ? '霧島さん……ですか。\n霧島、何さんでしょう？ フルネームで教えてください。' : (kanata(t) ? 'すみません、フルネームで教えていただけますか？' : null)
+];
 const ok = [
 (t) => t.includes('おみやげ') || t.includes('お土産') || t.includes('土産'),
-(t) => (t.includes('かえり') || t.includes('帰り') || t.includes('帰')) && (t.includes('びん') || t.includes('便')),
+(t) => kaeri(t) && bin(t),
 (t) => t.includes('あずき') || t.includes('小豆'),
 (t) => t.includes('にげて') || t.includes('逃げて') || t.includes('にげろ') || t.includes('逃げろ'),
-(t) => t.includes('きりしま') || t.includes('霧島')
+(t) => kirishima(t) && kanata(t)
 ];
 let log = s.log;
 if (!log) log = steps[0].slice();
@@ -92,7 +105,9 @@ if (!raw || stage >= 5) return;
 const t = norm(raw);
 const next = log.concat([U(raw)]);
 if (ok[stage](t)) this.setState({ stage: stage + 1, log: next.concat(steps[stage + 1]), msg: '' });
-else this.setState({ log: next.concat([I(wrongs[stage])]), msg: '' });
+else this.setState({ log: next.concat([I(follow[stage](t) || wrongs[stage])]), msg: '' });
+// 送信したら、新しい返事が見えるところまで下にスクロール
+setTimeout(() => { const m = document.getElementById('chat'); if (m) m.scrollTo({ top: m.scrollHeight, behavior: 'smooth' }); }, 0);
 };
 const phs = ['基礎テストの答えを入力', '気になるところを入力', '写真の持ち主の名前', 'あずきさんが伝えたかったこと', '連絡する相手の名前', 'やり取りは終了しました'];
 return {

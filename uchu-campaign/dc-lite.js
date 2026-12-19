@@ -73,10 +73,21 @@
     const ae = document.activeElement;
     let fk = null, ss = null, se = null;
     if (ae && root.contains(ae)) { fk = ae.getAttribute('data-dck'); try { ss = ae.selectionStart; se = ae.selectionEnd; } catch (e) {} }
+    // 再描画で中身を作り直すとスクロール位置が先頭に戻るので、覚えておいて戻す
+    const scrolls = [];
+    root.querySelectorAll('[data-dck]').forEach((el) => {
+      if (el.scrollTop || el.scrollLeft) scrolls.push([el.getAttribute('data-dck'), el.scrollTop, el.scrollLeft]);
+    });
+    const wx = window.scrollX, wy = window.scrollY;
     const vals = comp.renderVals() || {};
     const frag = document.createDocumentFragment();
     renderNodes(tpl.content.childNodes, vals, frag, 'r');
     root.replaceChildren(frag);
+    for (const [k, top, left] of scrolls) {
+      const el = root.querySelector('[data-dck="' + k + '"]');
+      if (el) { el.scrollTop = top; el.scrollLeft = left; }
+    }
+    window.scrollTo(wx, wy);
     if (window.DC_PERSIST) { try { localStorage.setItem(window.DC_PERSIST, JSON.stringify(comp.state)); } catch (e) {} }
     if (fk) {
       const t = root.querySelector('[data-dck="' + fk + '"]');
