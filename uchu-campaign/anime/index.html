@@ -18,6 +18,19 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
   .hero-grad { display: none; }
   .hero-text { width: 100% !important; min-width: 0 !important; height: auto !important; padding: 28px 20px 36px !important; }
 }
+
+/* WEB漫画：ページをめくる演出（右開き） */
+.mg-stage { perspective: 1800px; }
+.mg-next { animation: mgNext .5s cubic-bezier(.2,.7,.3,1); transform-origin: right center; }
+.mg-prev { animation: mgPrev .5s cubic-bezier(.2,.7,.3,1); transform-origin: left center; }
+@keyframes mgNext { from { transform: rotateY(70deg); filter: brightness(.55); } to { transform: none; filter: none; } }
+@keyframes mgPrev { from { transform: rotateY(-70deg); filter: brightness(.55); } to { transform: none; filter: none; } }
+.mg-tap { position: absolute; top: 0; bottom: 0; width: 50%; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mg-tap:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
+.mg-btn { background: #ffd23f; color: #0a0b1e; border: 0; border-radius: 4px; font-family: inherit; font-weight: 900; font-size: 15px; padding: 0 18px; min-height: 44px; cursor: pointer; }
+.mg-btn.mg-off { background: #2f3473; color: #6b6fa3; cursor: default; }
+.mg-sub { background: none; border: 1px solid #5a5e86; color: #d6d8f2; border-radius: 4px; font-family: inherit; font-size: 13px; padding: 0 14px; min-height: 44px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .mg-next, .mg-prev { animation: none; } }
 </style>
 <script src="../dc-lite.js"></script>
 </head>
@@ -28,7 +41,7 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 <header style="max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="height: 40px; width: auto; display: block">
 <nav style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 700">
-<a href="#chara">キャラクター</a><a href="#campaign">キャンペーン</a><a href="#news">お知らせ</a>
+<a href="#chara">キャラクター</a><a href="#manga">WEB漫画</a><a href="#campaign">キャンペーン</a><a href="#news">お知らせ</a>
 </nav>
 </header>
 
@@ -76,6 +89,55 @@ a{color:#ffd23f}a:hover{color:#ffe68a}
 </div>
 </sc-for>
 </div>
+</div>
+</div>
+</section>
+<section id="manga" style="background: #10123a; border-top: 1px solid #2f3473; border-bottom: 1px solid #2f3473">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #ffd23f">WEB MANGA</p>
+<h2 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 36px">WEB漫画</h2>
+<p style="font-size: 22px; font-weight: 900; line-height: 1.4">第1話<br>ようこそ、窓際へ</p>
+<p style="font-size: 15px; line-height: 1.8; color: #d6d8f2">張り切って地球支部に着任した新人捜査官・星宮レイ。ところがそこは、宇宙警察でいちばん暇な“窓際部署”だった――。そんな配属初日の夜、ブラックカーゴの「地球まるごと密輸計画」が動き出す！</p>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 13px; line-height: 1.6; color: #d6d8f2; border-top: 1px solid #2f3473; padding-top: 12px">
+<span style="color: #a9acd6">ページ数</span><span>表紙＋20ページ</span>
+<span style="color: #a9acd6">読み方</span><span>右開き（左へめくって読みます）</span>
+<span style="color: #a9acd6">料金</span><span>無料</span>
+</div>
+<p style="font-size: 13px; line-height: 1.8; color: #a9acd6">ページの左側をタップするか、右へスワイプすると次のページへ進みます。右側をタップすると前のページに戻ります。キーボードでは ← で次、→ で前のページです。</p>
+</div>
+<div tabindex="0" role="region" aria-label="WEB漫画 第1話 ようこそ、窓際へ" aria-roledescription="漫画ビューア" onKeyDown="{{mg.onKey}}" onTouchStart="{{mg.touchStart}}" onTouchEnd="{{mg.touchEnd}}" style="flex: 1 1 440px; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; outline: none">
+<div class="mg-stage" style="position: relative; aspect-ratio: 2 / 3; width: 100%; background: #05061a; border-radius: 4px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.45)">
+<sc-if value="{{mg.isPage}}" hint-placeholder-val="{{ true }}">
+<img class="{{mg.anim}}" src="{{mg.src}}" alt="{{mg.alt}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #ffffff">
+<button type="button" class="mg-tap" aria-label="次のページへ" onClick="{{mg.next}}" style="left: 0"></button>
+<button type="button" class="mg-tap" aria-label="前のページへ" onClick="{{mg.prev}}" style="right: 0"></button>
+</sc-if>
+<sc-if value="{{mg.isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="{{mg.anim}}" style="position: absolute; inset: 0; background: #0a0b1e; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center">
+<img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="width: min(260px, 70%); height: auto; display: block">
+<p style="font-size: 22px; font-weight: 900">第1話　おわり</p>
+<p style="font-size: 14px; line-height: 1.8; color: #d6d8f2">最後まで読んでいただき、ありがとうございました！</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<button type="button" class="mg-sub" onClick="{{mg.prev}}">前のページへ戻る</button>
+<button type="button" class="mg-btn" onClick="{{mg.restart}}">最初から読む</button>
+</div>
+</div>
+</sc-if>
+</div>
+<div style="height: 4px; background: #2f3473; border-radius: 2px; overflow: hidden; display: flex; justify-content: flex-end" aria-hidden="true">
+<div style="width: {{mg.pct}}%; background: #ffd23f; transition: width .3s"></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<button type="button" class="mg-btn {{mg.nextOff}}" onClick="{{mg.next}}" aria-disabled="{{mg.atEnd}}" aria-label="次のページへ">◀ 次へ</button>
+<p aria-live="polite" style="font-size: 14px; font-weight: 700; color: #d6d8f2; text-align: center">{{mg.label}}</p>
+<button type="button" class="mg-btn {{mg.prevOff}}" onClick="{{mg.prev}}" aria-disabled="{{mg.atStart}}" aria-label="前のページへ">前へ ▶</button>
+</div>
+<sc-if value="{{mg.showRestart}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="mg-sub" onClick="{{mg.restart}}" style="align-self: center">表紙に戻る</button>
+</sc-if>
+<img src="{{mg.preNext}}" alt="" aria-hidden="true" style="display: none">
+<img src="{{mg.prePrev}}" alt="" aria-hidden="true" style="display: none">
 </div>
 </div>
 </section>
@@ -215,6 +277,51 @@ const T = { date: '2027.02.13', title: '【特別映像】捜査協力のお礼'
 const viaHash = (typeof location !== 'undefined') && /thanks/.test((location.hash || '') + (location.search || ''));
 const thanksMode = !s.thanksClosed && (s.forceThanks || viaHash) ? true : false;
 if (thanksMode && !this._thxScrolled && typeof document !== 'undefined') { this._thxScrolled = true; setTimeout(() => { const el = document.getElementById('news'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); }
+// WEB漫画 第1話（0 = 表紙、1〜20 = 本編、21 = おわり）
+const MG = ['b051ce6a4fd158a4e28e1a06b33cb067', 'a331db3d618a99801ef8137bc73f09e3', 'eb563839f3a761f9dd6c68562cc4c33c', '05faae5c58182e5b68543c7e2ce9ada5', 'f38ac15112d315d7c4c2a10d079e3e95', '620d5ecd8d79a0ef4f0fd484ea3cf0f2', '6f42c64bd9cdac6c17efde59c040e9b8', '8648ce2d30c4c0dfe4ef075ff1420c8d', 'dc17e51e1dc7e2d7cad406198df8cb51', 'be5ab9685198b8fc7a2a5a756c076a31', '056af6fe940825a55f4811549c48b5a4', 'a32d3734ec3883d1e64a74f07b76d5af', '66dfdbc4e8fd6f234bcce7b8d15cbfd6', '75db8c21a431c9cb90e6d4b3e553d78d', 'b1f66346ce592839653515b86499b1ad', '1a4197630465a5a7b0bfd4ab41f0c8a6', '5bf0abd637befe73c57b0dbe425351a1', '6f5086eb294c2c6ff57cb826de130db8', 'db6e60a55b8afe066d27cbddd1584c83', 'ee96cfca890376e4451cbfa4f8a28924', '9286de247d55cb8b2a6fc73760d00974'].map((h) => '../assets/' + h + '.jpg');
+const mgLast = MG.length; // おわりの画面
+const pg = Math.min(Math.max(s.mgPage || 0, 0), mgLast);
+const anim = (s.mgSeq && s.mgSeq !== this._mgSeen) ? (s.mgDir > 0 ? 'mg-next' : 'mg-prev') : '';
+this._mgSeen = s.mgSeq;
+const mgGo = (to) => {
+  const t = Math.min(Math.max(to, 0), mgLast);
+  if (t === pg) return;
+  this.setState({ mgPage: t, mgDir: t > pg ? 1 : -1, mgSeq: (s.mgSeq || 0) + 1 });
+};
+const mgTapOk = () => !(this._mgSwiped && Date.now() - this._mgSwiped < 500);
+const mg = {
+  isPage: pg < mgLast,
+  isEnd: pg === mgLast,
+  src: MG[Math.min(pg, MG.length - 1)],
+  alt: pg === 0 ? '宇宙警察 WEB漫画 第1話「ようこそ、窓際へ」表紙' : '宇宙警察 WEB漫画 第1話 ' + pg + 'ページ',
+  anim: anim,
+  label: pg === 0 ? '表紙' : (pg === mgLast ? 'おわり' : pg + ' / ' + (MG.length - 1)),
+  pct: Math.round(pg / mgLast * 100),
+  atStart: pg === 0 ? 'true' : 'false',
+  atEnd: pg === mgLast ? 'true' : 'false',
+  prevOff: pg === 0 ? 'mg-off' : '',
+  nextOff: pg === mgLast ? 'mg-off' : '',
+  showRestart: pg > 0 && pg < mgLast,
+  preNext: MG[Math.min(pg + 1, MG.length - 1)],
+  prePrev: MG[Math.max(pg - 1, 0)],
+  next: () => { if (mgTapOk()) mgGo(pg + 1); },
+  prev: () => { if (mgTapOk()) mgGo(pg - 1); },
+  restart: () => mgGo(0),
+  onKey: (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); mgGo(pg + 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); mgGo(pg - 1); }
+  },
+  touchStart: (e) => { const t = e.changedTouches && e.changedTouches[0]; this._mgTouch = t ? { x: t.clientX, y: t.clientY } : null; },
+  touchEnd: (e) => {
+    const a = this._mgTouch, t = e.changedTouches && e.changedTouches[0];
+    this._mgTouch = null;
+    if (!a || !t) return;
+    const dx = t.clientX - a.x, dy = t.clientY - a.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    this._mgSwiped = Date.now();
+    mgGo(dx > 0 ? pg + 1 : pg - 1); // 右開きなので、右へスワイプで次のページ
+  }
+};
 const cur = thanksMode ? Object.assign({ hasGallery: false, gallery: [], ratio: '16 / 9', imgMax: '760px', hasScenes: false, scenes: [] }, T) : ((typeof s.open === 'number') ? Object.assign({ hasGallery: false, gallery: [], hasImg: true, hasVideo: false, isGame: false, url: '#', ratio: '16 / 9', imgMax: '760px', hasScenes: false, scenes: [] }, N[s.open]) : null);
 return {
 chars: [
@@ -229,6 +336,7 @@ villains: [
 ],
 news: N.map((n, i) => Object.assign({}, n, { open: () => { this.setState({ open: i }); setTimeout(() => { const el = document.getElementById('news'); if (el) el.scrollIntoView({ block: 'start' }); }, 0); } })),
 cur: cur,
+mg: mg,
 listMode: cur === null ? true : false,
 detailMode: cur === null ? false : true,
 previewThanks: () => { this._thxScrolled = false; this.setState({ forceThanks: true, thanksClosed: false, open: null }); },
