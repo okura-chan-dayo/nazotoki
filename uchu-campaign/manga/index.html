@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>宇宙警察 WEB漫画</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0b1e;color:#f2f3ff;font-family:'Zen Kaku Gothic New',sans-serif}
+p{margin:0}
+a{color:#ffd23f}a:hover{color:#ffe68a}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header .wrap{padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
+.notice{background:#161940;border:1px solid #2f3473;border-left:4px solid #ffd23f;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;color:#ffd23f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,45%),1fr));gap:18px}
+.card{background:#161940;border:0;padding:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;border-radius:4px;overflow:hidden}
+.card:hover,.card:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#fff}
+.card div{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.card .no{font-size:12px;font-weight:700;color:#ffd23f}
+.card .tt{font-size:16px;font-weight:900;line-height:1.4}
+.card .pg{font-size:12px;color:#a9acd6}
+/* ビューア */
+#viewer{display:none;background:#10123a;border-top:1px solid #2f3473;border-bottom:1px solid #2f3473}
+#viewer.on{display:block}
+.vin{max-width:620px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:14px;outline:none}
+.stage{position:relative;aspect-ratio:2/3;width:100%;background:#05061a;border-radius:4px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45);perspective:1800px}
+.stage>img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.mg-next{animation:mgNext .5s cubic-bezier(.2,.7,.3,1);transform-origin:right center}
+.mg-prev{animation:mgPrev .5s cubic-bezier(.2,.7,.3,1);transform-origin:left center}
+@keyframes mgNext{from{transform:rotateY(70deg);filter:brightness(.55)}to{transform:none;filter:none}}
+@keyframes mgPrev{from{transform:rotateY(-70deg);filter:brightness(.55)}to{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.mg-next,.mg-prev{animation:none}}
+.tap{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
+.end{position:absolute;inset:0;background:#0a0b1e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.btn{background:#ffd23f;color:#0a0b1e;border:0;border-radius:4px;font-family:inherit;font-weight:900;font-size:15px;padding:0 18px;min-height:44px;cursor:pointer}
+.btn[aria-disabled=true]{background:#2f3473;color:#6b6fa3;cursor:default}
+.sub{background:none;border:1px solid #5a5e86;color:#d6d8f2;border-radius:4px;font-family:inherit;font-size:13px;padding:0 14px;min-height:44px;cursor:pointer}
+.bar{height:4px;background:#2f3473;border-radius:2px;overflow:hidden;display:flex;justify-content:flex-end}
+.bar div{background:#ffd23f;transition:width .3s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a href="../anime/"><img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="height:40px;width:auto;display:block"></a>
+<nav style="display:flex;flex-wrap:wrap;gap:20px;font-size:14px;font-weight:700"><a href="#list">話の一覧</a><a href="../anime/">アニメ公式サイトへ</a></nav>
+</div>
+</header>
+
+<section class="wrap" style="padding-top:28px;padding-bottom:12px;display:flex;flex-direction:column;gap:16px">
+<p class="eyebrow">WEB MANGA</p>
+<h1 style="font-size:40px;line-height:1.2">宇宙警察 WEB漫画</h1>
+<p style="font-size:16px;line-height:1.8;color:#d6d8f2;max-width:680px">窓際部署「地球支部」に配属された新人捜査官・星宮レイ。地球を、そして宇宙を守る物語を、第1部 全16話と番外編で公開しています。</p>
+<div class="notice">
+<p style="font-size:15px;font-weight:900">ご注意</p>
+<p style="font-size:14px;line-height:1.8;color:#d6d8f2">この漫画は、謎解きには関係ありません。謎を解くために読む必要はありませんので、気軽にお楽しみください。</p>
+</div>
+</section>
+
+<section id="viewer" aria-label="漫画ビューア">
+<div class="vin" id="vin" tabindex="0">
+<div class="row" style="align-items:baseline;flex-wrap:wrap">
+<p id="vtitle" style="font-size:20px;font-weight:900;line-height:1.4"></p>
+<button type="button" class="sub" id="vclose">一覧に戻る</button>
+</div>
+<div class="stage" id="stage"></div>
+<div class="bar" aria-hidden="true"><div id="vbar" style="width:0%"></div></div>
+<div class="row">
+<button type="button" class="btn" id="vnext" aria-label="次のページへ">◀ 次へ</button>
+<p id="vlabel" aria-live="polite" style="font-size:14px;font-weight:700;color:#d6d8f2;text-align:center"></p>
+<button type="button" class="btn" id="vprev" aria-label="前のページへ">前へ ▶</button>
+</div>
+<p style="font-size:12px;line-height:1.8;color:#a9acd6;text-align:center">右開きです。ページの左側をタップするか、右へスワイプすると次のページへ進みます。キーボードでは ← で次、→ で前のページです。</p>
+</div>
+</section>
+
+<main id="list" class="wrap" style="padding-top:28px;padding-bottom:56px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:30px">第1部</h2>
+<div class="grid" id="g1"></div>
+<h2 style="font-size:30px;margin-top:20px">番外編</h2>
+<div class="grid" id="g2"></div>
+</main>
+
+<footer style="border-top:1px solid #2f3473;padding:24px;text-align:center;font-size:13px;color:#a9acd6">© 宇宙警察製作委員会</footer>
+
+<script>
+(function(){
+var EP1 = ['b051ce6a4fd158a4e28e1a06b33cb067','a331db3d618a99801ef8137bc73f09e3','eb563839f3a761f9dd6c68562cc4c33c','05faae5c58182e5b68543c7e2ce9ada5','f38ac15112d315d7c4c2a10d079e3e95','620d5ecd8d79a0ef4f0fd484ea3cf0f2','6f42c64bd9cdac6c17efde59c040e9b8','8648ce2d30c4c0dfe4ef075ff1420c8d','dc17e51e1dc7e2d7cad406198df8cb51','be5ab9685198b8fc7a2a5a756c076a31','056af6fe940825a55f4811549c48b5a4','a32d3734ec3883d1e64a74f07b76d5af','66dfdbc4e8fd6f234bcce7b8d15cbfd6','75db8c21a431c9cb90e6d4b3e553d78d','b1f66346ce592839653515b86499b1ad','1a4197630465a5a7b0bfd4ab41f0c8a6','5bf0abd637befe73c57b0dbe425351a1','6f5086eb294c2c6ff57cb826de130db8','db6e60a55b8afe066d27cbddd1584c83','ee96cfca890376e4451cbfa4f8a28924','9286de247d55cb8b2a6fc73760d00974'].map(function(h){return '../assets/'+h+'.jpg';});
+function pages(dir,n){var a=[];for(var i=1;i<=n;i++)a.push('img/'+dir+'/'+(i<10?'0':'')+i+'.jpg');return a;}
+var EPS = [
+ {id:'1',no:'第1話',title:'ようこそ、窓際へ',p:EP1},
+ {id:'2',no:'第2話',title:'本部は木星',p:pages('ep02',20)},
+ {id:'3',no:'第3話',title:'火星の特訓',p:pages('ep03',20)},
+ {id:'4',no:'第4話',title:'海王星の監獄',p:pages('ep04',20)},
+ {id:'5',no:'第5話',title:'金星の霧',p:pages('ep05',24)},
+ {id:'6',no:'第6話',title:'抜き打ち視察',p:pages('ep06',20)},
+ {id:'7',no:'第7話',title:'監獄破り',p:pages('ep07',24)},
+ {id:'8',no:'第8話',title:'飛ばされた日',p:pages('ep08',24)},
+ {id:'9',no:'第9話',title:'兄と弟',p:pages('ep09',24)},
+ {id:'10',no:'第10話',title:'凍る東京',p:pages('ep10',24)},
+ {id:'11',no:'第11話',title:'駆けつける仲間',p:pages('ep11',24)},
+ {id:'12',no:'第12話',title:'約束の星',p:pages('ep12',20)},
+ {id:'13',no:'第13話',title:'地球の冬休み',p:pages('ep13',20)},
+ {id:'14',no:'第14話',title:'海王星に集う',p:pages('ep14',32)},
+ {id:'15',no:'第15話',title:'星の時計',p:pages('ep15',24)},
+ {id:'16',no:'第16話（最終話）',title:'地球のルール',p:pages('ep16',48),last:true},
+ {id:'sp',no:'番外編',title:'テヘ置いてけぼり',p:pages('epsp',25),extra:true}
+];
+var $=function(id){return document.getElementById(id);};
+EPS.forEach(function(e,i){
+  var b=document.createElement('button');b.type='button';b.className='card';
+  b.innerHTML='<img loading="lazy" alt="" src="'+e.p[0]+'"><div><p class="no"></p><p class="tt"></p><p class="pg"></p></div>';
+  b.querySelector('.no').textContent=e.no;b.querySelector('.tt').textContent=e.title;b.querySelector('.pg').textContent=e.p.length+'ページ';
+  b.setAttribute('aria-label',e.no+' '+e.title+'を読む');
+  b.onclick=function(){open(i,0);};
+  (e.extra?$('g2'):$('g1')).appendChild(b);
+});
+var cur=-1,pg=0,swiped=0,touch=null;
+function endIdx(){return EPS[cur].p.length;}
+function render(dir){
+  var e=EPS[cur],L=endIdx(),st=$('stage'),anim=dir>0?'mg-next':(dir<0?'mg-prev':'');
+  $('vtitle').textContent=e.no+'　'+e.title;
+  st.innerHTML='';
+  if(pg<L){
+    var im=new Image();im.src=e.p[pg];im.alt='宇宙警察 WEB漫画 '+e.no+'「'+e.title+'」'+(pg===0?'表紙':(pg+1)+'ページ');if(anim)im.className=anim;st.appendChild(im);
+    var tn=document.createElement('button');tn.type='button';tn.className='tap';tn.style.left='0';tn.setAttribute('aria-label','次のページへ');tn.onclick=function(){if(ok())go(pg+1);};
+    var tp=document.createElement('button');tp.type='button';tp.className='tap';tp.style.right='0';tp.setAttribute('aria-label','前のページへ');tp.onclick=function(){if(ok())go(pg-1);};
+    st.appendChild(tn);st.appendChild(tp);
+    [pg+1,pg-1].forEach(function(k){if(k>=0&&k<L){var p=new Image();p.src=e.p[k];}});
+  }else{
+    var d=document.createElement('div');d.className='end'+(anim?' '+anim:'');
+    var nx=EPS[cur+1];
+    d.innerHTML='<img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="width:min(260px,70%);height:auto;display:block"><p style="font-size:22px;font-weight:900"></p><p style="font-size:14px;line-height:1.8;color:#d6d8f2">最後まで読んでいただき、ありがとうございました！</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px"></div>';
+    d.querySelector('p').textContent=e.no.replace('（最終話）','')+'　'+(e.last?'第1部 完':'おわり');
+    var box=d.querySelector('div');
+    var b1=document.createElement('button');b1.type='button';b1.className='sub';b1.textContent='前のページへ戻る';b1.onclick=function(){go(pg-1);};box.appendChild(b1);
+    if(nx){var b2=document.createElement('button');b2.type='button';b2.className='btn';b2.textContent=(nx.extra?'番外編':nx.no.replace('（最終話）',''))+'を読む';b2.onclick=function(){open(cur+1,0);};box.appendChild(b2);}
+    else{var b3=document.createElement('button');b3.type='button';b3.className='btn';b3.textContent='一覧に戻る';b3.onclick=close;box.appendChild(b3);}
+    st.appendChild(d);
+  }
+  $('vlabel').textContent=pg===0?'表紙':(pg>=L?'おわり':(pg+1)+' / '+L);
+  $('vbar').style.width=Math.round(pg/L*100)+'%';
+  $('vprev').setAttribute('aria-disabled',pg===0?'true':'false');
+  $('vnext').setAttribute('aria-disabled',pg>=L?'true':'false');
+}
+function ok(){return !(swiped&&Date.now()-swiped<500);}
+function go(t){t=Math.max(0,Math.min(t,endIdx()));if(t===pg)return;var dir=t>pg?1:-1;pg=t;render(dir);}
+function open(i,p){
+  cur=i;pg=p||0;$('viewer').className='on';render(0);
+  try{history.replaceState(null,'','#ep'+EPS[i].id);}catch(e){}
+  $('viewer').scrollIntoView({behavior:'smooth',block:'start'});$('vin').focus({preventScroll:true});
+}
+function close(){
+  $('viewer').className='';cur=-1;
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  $('list').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('vnext').onclick=function(){go(pg+1);};
+$('vprev').onclick=function(){go(pg-1);};
+$('vclose').onclick=close;
+$('vin').addEventListener('keydown',function(e){
+  if(cur<0)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();go(pg+1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(pg-1);}
+});
+$('stage').addEventListener('touchstart',function(e){var t=e.changedTouches&&e.changedTouches[0];touch=t?{x:t.clientX,y:t.clientY}:null;},{passive:true});
+$('stage').addEventListener('touchend',function(e){
+  var a=touch,t=e.changedTouches&&e.changedTouches[0];touch=null;if(!a||!t)return;
+  var dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy))return;
+  swiped=Date.now();go(dx>0?pg+1:pg-1);
+});
+var m=/#ep(\w+)/.exec(location.hash||'');
+if(m){for(var i=0;i<EPS.length;i++)if(EPS[i].id===m[1]){open(i,0);break;}}
+})();
+</script>
+</body>
+</html>
