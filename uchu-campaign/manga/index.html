@@ -58,7 +58,7 @@ h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
 <section class="wrap" style="padding-top:28px;padding-bottom:12px;display:flex;flex-direction:column;gap:16px">
 <p class="eyebrow">WEB MANGA</p>
 <h1 style="font-size:40px;line-height:1.2">宇宙警察 WEB漫画</h1>
-<p style="font-size:16px;line-height:1.8;color:#d6d8f2;max-width:680px">窓際部署「地球支部」に配属された新人捜査官・星宮レイ。地球を、そして宇宙を守る物語を、第1部 全16話と番外編で公開しています。</p>
+<p style="font-size:16px;line-height:1.8;color:#d6d8f2;max-width:680px">窓際部署「地球支部」に配属された新人捜査官・星宮レイ。地球を、そして宇宙を守る物語を、第1部 全16話と番外編で公開しています。5年後を描く新シリーズ<a href="#shin">『新 宇宙警察』</a>も始まりました。</p>
 <div class="notice">
 <p style="font-size:15px;font-weight:900">ご注意</p>
 <p style="font-size:14px;line-height:1.8;color:#d6d8f2">この漫画は、謎解きには関係ありません。謎を解くために読む必要はありませんので、気軽にお楽しみください。</p>
@@ -85,6 +85,8 @@ h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
 <main id="list" class="wrap" style="padding-top:28px;padding-bottom:56px;display:flex;flex-direction:column;gap:20px">
 <h2 style="font-size:30px">第1部</h2>
 <div class="grid" id="g1"></div>
+<h2 id="shin" style="font-size:30px;margin-top:20px">新 宇宙警察</h2>
+<div class="grid" id="g3"></div>
 <h2 style="font-size:30px;margin-top:20px">番外編</h2>
 <div class="grid" id="g2"></div>
 </main>
@@ -112,6 +114,7 @@ var EPS = [
  {id:'14',no:'第14話',title:'海王星に集う',p:pages('ep14',32)},
  {id:'15',no:'第15話',title:'星の時計',p:pages('ep15',24)},
  {id:'16',no:'第16話（最終話）',title:'地球のルール',p:pages('ep16',48),last:true},
+ {id:'n1',no:'新 宇宙警察 第1話',title:'こわれもの',p:pages('n01',25),shin:true},
  {id:'sp',no:'番外編',title:'テヘ置いてけぼり',p:pages('epsp',25),extra:true},
  {id:'sp2',no:'番外編',title:'ガニメの手帳',p:pages('epsp2',12),extra:true},
  {id:'sp3',no:'番外編',title:'長官、ぬいぐるみになる',p:pages('epsp3',12),extra:true},
@@ -137,7 +140,7 @@ EPS.forEach(function(e,i){
   b.querySelector('.no').textContent=e.no;b.querySelector('.tt').textContent=e.title;b.querySelector('.pg').textContent=e.p.length+'ページ';
   b.setAttribute('aria-label',e.no+' '+e.title+'を読む');
   b.onclick=function(){open(i,0);};
-  (e.extra?$('g2'):$('g1')).appendChild(b);
+  $(e.extra?'g2':e.shin?'g3':'g1').appendChild(b);
 });
 var cur=-1,pg=0,swiped=0,touch=null;
 function endIdx(){return EPS[cur].p.length;}
