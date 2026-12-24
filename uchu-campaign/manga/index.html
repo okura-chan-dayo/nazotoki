@@ -58,7 +58,7 @@ h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
 <section class="wrap" style="padding-top:28px;padding-bottom:12px;display:flex;flex-direction:column;gap:16px">
 <p class="eyebrow">WEB MANGA</p>
 <h1 style="font-size:40px;line-height:1.2">宇宙警察 WEB漫画</h1>
-<p style="font-size:16px;line-height:1.8;color:#d6d8f2;max-width:680px">窓際部署「地球支部」に配属された新人捜査官・星宮レイ。地球を、そして宇宙を守る物語を、第1部 全16話と<a href="#extra">番外編</a>で公開しています。5年後を描く新シリーズ<a href="#shin">『新 宇宙警察』</a>も始まりました。</p>
+<p style="font-size:16px;line-height:1.8;color:#d6d8f2;max-width:680px">窓際部署「地球支部」に配属された新人捜査官・星宮レイ。地球を、そして宇宙を守る物語を、第1部 全16話と<a href="#extra">『宇宙警察 番外編』</a>で公開しています。5年後を描く新シリーズ<a href="#shin">『新 宇宙警察』</a>も始まりました。</p>
 <div class="notice">
 <p style="font-size:15px;font-weight:900">ご注意</p>
 <p style="font-size:14px;line-height:1.8;color:#d6d8f2">この漫画は、謎解きには関係ありません。謎を解くために読む必要はありませんので、気軽にお楽しみください。</p>
@@ -87,8 +87,13 @@ h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
 <div class="grid" id="g1"></div>
 <h2 id="shin" style="font-size:30px;margin-top:20px">新 宇宙警察</h2>
 <div class="grid" id="g3"></div>
-<h2 id="extra" style="font-size:30px;margin-top:20px">番外編</h2>
+<h2 id="extra" style="font-size:30px;margin-top:20px">宇宙警察 番外編</h2>
 <div class="grid" id="g2"></div>
+<!-- 「新 宇宙警察 番外編」は shin:true と extra:true の両方を付けた話を EPS の最後に足すと表示される -->
+<div id="shin-extra" style="display:none;flex-direction:column;gap:20px">
+<h2 style="font-size:30px;margin-top:20px">新 宇宙警察 番外編</h2>
+<div class="grid" id="g4"></div>
+</div>
 </main>
 
 <footer style="border-top:1px solid #2f3473;padding:24px;text-align:center;font-size:13px;color:#a9acd6">© 宇宙警察製作委員会</footer>
@@ -117,23 +122,23 @@ var EPS = [
  {id:'n1',no:'新 宇宙警察 第1話',title:'こわれもの',p:pages('n01',25),shin:true},
  {id:'n2',no:'新 宇宙警察 第2話',title:'レイなら、いい',p:pages('n02',24),shin:true},
  {id:'n3',no:'新 宇宙警察 第3話',title:'あて先不明',p:pages('n03',24),shin:true},
- {id:'sp',no:'番外編',title:'テヘ置いてけぼり',p:pages('epsp',25),extra:true},
- {id:'sp2',no:'番外編',title:'ガニメの手帳',p:pages('epsp2',12),extra:true},
- {id:'sp3',no:'番外編',title:'長官、ぬいぐるみになる',p:pages('epsp3',12),extra:true},
- {id:'sp4',no:'番外編',title:'プルプが起きた日',p:pages('epsp4',8),extra:true},
- {id:'sp5',no:'番外編',title:'ドーザの小さな鉢',p:pages('epsp5',8),extra:true},
- {id:'sp6',no:'番外編',title:'のんびりしすぎた日',p:pages('epsp6',16),extra:true},
- {id:'sp7',no:'番外編',title:'歌わない日',p:pages('epsp7',16),extra:true},
- {id:'sp8',no:'番外編',title:'もしも人間になったら',p:pages('epsp8',8),extra:true},
- {id:'sp9',no:'番外編',title:'キャンディ禁止の日',p:pages('epsp9',8),extra:true},
- {id:'sp10',no:'番外編',title:'包帯がほどけた！',p:pages('epsp10',8),extra:true},
- {id:'sp11',no:'番外編',title:'ムスは見た',p:pages('epsp11',8),extra:true},
- {id:'sp12',no:'番外編',title:'いたずらが効かない',p:pages('epsp12',12),extra:true},
- {id:'sp13',no:'番外編',title:'異動命令、もう一枚',p:pages('epsp13',20),extra:true},
- {id:'sp14',no:'番外編',title:'ガニメ、充電切れ',p:pages('epsp14',8),extra:true},
- {id:'sp15',no:'番外編',title:'ニクスのお手伝い',p:pages('epsp15',8),extra:true},
- {id:'sp16',no:'番外編',title:'だれ？',p:pages('epsp16',8),extra:true},
-{id:'sp17',no:'番外編',title:'長官のひみつ調査隊',p:pages('epsp17',8),extra:true}
+ {id:'sp',no:'宇宙警察 番外編',title:'テヘ置いてけぼり',p:pages('epsp',25),extra:true},
+ {id:'sp2',no:'宇宙警察 番外編',title:'ガニメの手帳',p:pages('epsp2',12),extra:true},
+ {id:'sp3',no:'宇宙警察 番外編',title:'長官、ぬいぐるみになる',p:pages('epsp3',12),extra:true},
+ {id:'sp4',no:'宇宙警察 番外編',title:'プルプが起きた日',p:pages('epsp4',8),extra:true},
+ {id:'sp5',no:'宇宙警察 番外編',title:'ドーザの小さな鉢',p:pages('epsp5',8),extra:true},
+ {id:'sp6',no:'宇宙警察 番外編',title:'のんびりしすぎた日',p:pages('epsp6',16),extra:true},
+ {id:'sp7',no:'宇宙警察 番外編',title:'歌わない日',p:pages('epsp7',16),extra:true},
+ {id:'sp8',no:'宇宙警察 番外編',title:'もしも人間になったら',p:pages('epsp8',8),extra:true},
+ {id:'sp9',no:'宇宙警察 番外編',title:'キャンディ禁止の日',p:pages('epsp9',8),extra:true},
+ {id:'sp10',no:'宇宙警察 番外編',title:'包帯がほどけた！',p:pages('epsp10',8),extra:true},
+ {id:'sp11',no:'宇宙警察 番外編',title:'ムスは見た',p:pages('epsp11',8),extra:true},
+ {id:'sp12',no:'宇宙警察 番外編',title:'いたずらが効かない',p:pages('epsp12',12),extra:true},
+ {id:'sp13',no:'宇宙警察 番外編',title:'異動命令、もう一枚',p:pages('epsp13',20),extra:true},
+ {id:'sp14',no:'宇宙警察 番外編',title:'ガニメ、充電切れ',p:pages('epsp14',8),extra:true},
+ {id:'sp15',no:'宇宙警察 番外編',title:'ニクスのお手伝い',p:pages('epsp15',8),extra:true},
+ {id:'sp16',no:'宇宙警察 番外編',title:'だれ？',p:pages('epsp16',8),extra:true},
+{id:'sp17',no:'宇宙警察 番外編',title:'長官のひみつ調査隊',p:pages('epsp17',8),extra:true}
 ];
 var $=function(id){return document.getElementById(id);};
 EPS.forEach(function(e,i){
@@ -142,7 +147,8 @@ EPS.forEach(function(e,i){
   b.querySelector('.no').textContent=e.no;b.querySelector('.tt').textContent=e.title;b.querySelector('.pg').textContent=e.p.length+'ページ';
   b.setAttribute('aria-label',e.no+' '+e.title+'を読む');
   b.onclick=function(){open(i,0);};
-  $(e.extra?'g2':e.shin?'g3':'g1').appendChild(b);
+  if(e.shin&&e.extra)$('shin-extra').style.display='flex';
+  $(e.extra?(e.shin?'g4':'g2'):e.shin?'g3':'g1').appendChild(b);
 });
 var cur=-1,pg=0,swiped=0,touch=null;
 function endIdx(){return EPS[cur].p.length;}
@@ -163,7 +169,7 @@ function render(dir){
     d.querySelector('p').textContent=e.no.replace('（最終話）','')+'　'+(e.last?'第1部 完':'おわり');
     var box=d.querySelector('div');
     var b1=document.createElement('button');b1.type='button';b1.className='sub';b1.textContent='前のページへ戻る';b1.onclick=function(){go(pg-1);};box.appendChild(b1);
-    if(nx){var b2=document.createElement('button');b2.type='button';b2.className='btn';b2.textContent=(nx.extra?'番外編':nx.no.replace('（最終話）',''))+'を読む';b2.onclick=function(){open(cur+1,0);};box.appendChild(b2);}
+    if(nx){var b2=document.createElement('button');b2.type='button';b2.className='btn';b2.textContent=nx.no.replace('（最終話）','')+'を読む';b2.onclick=function(){open(cur+1,0);};box.appendChild(b2);}
     else{var b3=document.createElement('button');b3.type='button';b3.className='btn';b3.textContent='一覧に戻る';b3.onclick=close;box.appendChild(b3);}
     st.appendChild(d);
   }
