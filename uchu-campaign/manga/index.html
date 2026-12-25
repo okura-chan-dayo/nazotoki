@@ -25,6 +25,8 @@ h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
 .card .no{font-size:12px;font-weight:700;color:#ffd23f}
 .card .tt{font-size:16px;font-weight:900;line-height:1.4}
 .card .pg{font-size:12px;color:#a9acd6}
+/* 上の説明文: 幅の広い画面では、1文ごとに改行し、.b のまとまりの途中では改行しない */
+@media (min-width:600px){.lead .s{display:block}.lead .b{display:inline-block}}
 /* ビューア */
 #viewer{display:none;background:#10123a;border-top:1px solid #2f3473;border-bottom:1px solid #2f3473}
 #viewer.on{display:block}
@@ -57,11 +59,11 @@ h1,h2{margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400}
 
 <section class="wrap" style="padding-top:28px;padding-bottom:12px;display:flex;flex-direction:column;gap:16px">
 <p class="eyebrow">WEB MANGA</p>
-<h1 style="font-size:40px;line-height:1.2">宇宙警察 WEB漫画</h1>
-<p style="font-size:16px;line-height:1.8;color:#d6d8f2;max-width:680px">窓際部署「地球支部」に配属された新人捜査官・星宮レイ。地球を、そして宇宙を守る物語を、第1部 全16話と<a href="#extra">『宇宙警察 番外編』</a>で公開しています。5年後を描く新シリーズ<a href="#shin">『新 宇宙警察』</a>も始まりました。</p>
+<h1 style="font-size:min(40px,9.4vw);line-height:1.2">宇宙警察 WEB漫画</h1>
+<p class="lead" style="font-size:16px;line-height:1.8;color:#d6d8f2"><span class="s"><span class="b">窓際部署「地球支部」に配属された</span><span class="b">新人捜査官・星宮レイ。</span></span><span class="s"><span class="b">地球を、そして宇宙を守る物語を、</span><span class="b">第1部 全16話と<a href="#extra">『宇宙警察 番外編』</a>で</span><span class="b">公開しています。</span></span><span class="s"><span class="b">5年後を描く新シリーズ</span><span class="b"><a href="#shin">『新 宇宙警察』</a>も始まりました。</span></span></p>
 <div class="notice">
 <p style="font-size:15px;font-weight:900">ご注意</p>
-<p style="font-size:14px;line-height:1.8;color:#d6d8f2">この漫画は、謎解きには関係ありません。謎を解くために読む必要はありませんので、気軽にお楽しみください。</p>
+<p class="lead" style="font-size:14px;line-height:1.8;color:#d6d8f2"><span class="s"><span class="b">この漫画は、謎解きには関係ありません。</span></span><span class="s"><span class="b">謎を解くために読む必要はありませんので、</span><span class="b">気軽にお楽しみください。</span></span></p>
 </div>
 </section>
 
