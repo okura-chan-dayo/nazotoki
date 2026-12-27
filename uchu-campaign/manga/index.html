@@ -138,6 +138,7 @@ var EPS = [
  {id:'n15',no:'新 宇宙警察 第15話',title:'お届け物',p:pages('n15',24),shin:true},
  {id:'n16',no:'新 宇宙警察 第16話',title:'お茶にしよう',p:pages('n16',24),shin:true},
  {id:'n17',no:'新 宇宙警察 第17話',title:'聞こえない声',p:pages('n17',28),shin:true},
+ {id:'n18',no:'新 宇宙警察 第18話（最終話）',title:'ただいま',p:pages('n18',48),shin:true,last:true},
  {id:'sp',no:'宇宙警察 番外編',title:'テヘ置いてけぼり',p:pages('epsp',25),extra:true},
  {id:'sp2',no:'宇宙警察 番外編',title:'ガニメの手帳',p:pages('epsp2',12),extra:true},
  {id:'sp3',no:'宇宙警察 番外編',title:'長官、ぬいぐるみになる',p:pages('epsp3',12),extra:true},
@@ -182,7 +183,7 @@ function render(dir){
     var d=document.createElement('div');d.className='end'+(anim?' '+anim:'');
     var nx=EPS[cur+1];
     d.innerHTML='<img src="../assets/16822a8de678a1e53f16187845d4dbb3.png" alt="宇宙警察" style="width:min(260px,70%);height:auto;display:block"><p style="font-size:22px;font-weight:900"></p><p style="font-size:14px;line-height:1.8;color:#d6d8f2">最後まで読んでいただき、ありがとうございました！</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px"></div>';
-    d.querySelector('p').textContent=e.no.replace('（最終話）','')+'　'+(e.last?'第1部 完':'おわり');
+    d.querySelector('p').textContent=e.no.replace('（最終話）','')+'　'+(e.last?(e.shin?'完':'第1部 完'):'おわり');
     var box=d.querySelector('div');
     var b1=document.createElement('button');b1.type='button';b1.className='sub';b1.textContent='前のページへ戻る';b1.onclick=function(){go(pg-1);};box.appendChild(b1);
     if(nx){var b2=document.createElement('button');b2.type='button';b2.className='btn';b2.textContent=nx.no.replace('（最終話）','')+'を読む';b2.onclick=function(){open(cur+1,0);};box.appendChild(b2);}
