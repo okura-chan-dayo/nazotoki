@@ -1020,8 +1020,9 @@ RT.render = () => {
   for (const c of out) wrap.appendChild(c);
   app.replaceChildren(wrap);
 };
+const PARAM = () => new URLSearchParams(location.search).get('p') || '';
 function go() {
-  let r = (location.hash || '').replace('#', '');
+  let r = (location.hash || '').replace('#', '') || PARAM();
   if (!PAGES[r]) r = 'usami';
   const changed = RT.route !== r;
   RT.route = r;
@@ -1036,6 +1037,9 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', go);
 go();
+// QRのURLは # の後ろしか違わず、開いているタブが使い回されて上書きされる。
+// 開いた直後にページごとの別URL（?p=…）へ書きかえて、次のQRが別のタブで開くようにする。
+if (!PARAM()) { try { history.replaceState(null, '', location.pathname + '?p=' + RT.route); } catch (e) {} }
 }
 </script>
 </body>
