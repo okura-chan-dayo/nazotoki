@@ -54,15 +54,16 @@ const HANTEI = [
   s => s === '消す' ? yes : no('', ''),
   (s, g) => { // 「鍵を拾いました」と「A403」を、2回に分けて書いてもよい
     const kagi = has(s, '鍵', 'かぎ') && has(s, '拾', 'ひろ', '見つけ', 'みつけ'), ban = (s.match(/[a-z]\d{3}/g) || []);
-    if (ban.length > 1) return no('suzuki', 'どの部屋の鍵か、1つだけ書いてください。');
+    if (ban.length > 1) return no('suzuki', '落とした鍵は、1つだけです。');
     if (kagi) g.kagi = true;
     if (ban[0] === 'a403') { if (g.kagi) return yes; g.a403 = true; }
     if (kagi && !ban.length && g.a403) return yes;
     if (ban[0] === 'a403') return no('suzuki', 'A403が、どうかなさいましたか。');
-    if (ban[0] === 'a401' || ban[0] === 'a402') return no('suzuki', 'おかしいですね。その部屋の鍵は、こちらにあります。');
+    if (ban[0] === 'a402') return no('suzuki', 'それは、A402の鍵ですね。そちらは、そのままお持ちください。とても快適です。');
+    if (ban[0] === 'a401') return no('suzuki', 'おかしいですね。その部屋の鍵は、こちらにあります。');
     if (ban[0]) return no('suzuki', 'おかしいですね。そのような部屋は、ございません。');
     if (has(s, '魚', 'さかな')) return no('suzuki', '魚は、お好きですか。とても快適です。');
-    return kagi ? no('suzuki', 'ありがとうございます。どの部屋の鍵でしょうか。') : no('suzuki', 'どうかなさいましたか。とても快適です。');
+    return kagi ? no('suzuki', 'それは、A402の鍵ですね。そちらは、そのままお持ちください。とても快適です。') : no('suzuki', 'どうかなさいましたか。とても快適です。');
   },
 ];
 // 見ないと、次の書きこみ場所が出ない物
