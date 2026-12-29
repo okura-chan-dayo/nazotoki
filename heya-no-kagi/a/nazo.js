@@ -66,7 +66,7 @@ const HANTEI = [
   },
 ];
 // 見ないと、次の書きこみ場所が出ない物
-const SAKINI = {4: 'camera-a402', 11: 'camera-a401'};
+const SAKINI = {4: 'camera-a402'};
 function hiraku(g, page) { // ページを開く
   if (!(page in PAGE) || g.dan < PAGE[page]) return false;
   if (!g.mita.includes(page)) g.mita.push(page); return true;
