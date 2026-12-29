@@ -1,0 +1,80 @@
+// 「とある部屋の鍵」の進み方と、答えの判定。4つのサイトが、同じ1つの記録を使う
+const DAN = ['拾う', '廊下', '内見の日', '封筒A', 'ID', 'タスケテ', 'なおき', '住む', '契約', '裏表紙', '明かり', '最後の鍵', 'おわり'];
+// ページと、そのページが開く段。段が足りない時は「このページは、まだ見られません」を出す
+const PAGE = {
+  top: 0, otoshimono: 0, oheya: 0, 'oheya-mae': 0, keshiki: 0, tenki: 0, zatsudan: 0, osusume: 0, uchu: 0, toshi: 0,
+  site: 0, suizokukan: 0, map: 0, okyakusama: 0, 'suizokukan-camera': 0, hint: 0,
+  moushikomi: 2, mypage: 3, 'camera-a402': 4, kako: 5, 'id-search': 5, keiyaku: 8, 'keiyaku-2': 9, heya: 10, 'camera-a401': 11, kagi2: 11, dare: 12, news: 12,
+};
+const start = () => ({dan: 0, mita: []});
+const nara = s => String(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s、。,.!?「」『』・:ー~-]/g, '');
+const has = (s, ...w) => w.some(x => s.includes(x));
+const no = (who, reply) => ({ok: false, who, reply}), yes = {ok: true};
+
+const HANTEI = [
+  s => has(s, '鍵', 'かぎ', 'カギ') && has(s, '拾', 'ひろ', '見つけ', 'みつけ') ? yes : no('', '拾った物を、書きこんでください。'),
+  s => has(s, '廊下', 'ろうか', '通路') ? yes : has(s, '窓', 'まど') ? no('ishii', '窓、わたしも気になりました。外は、どうなってます？') : has(s, '家賃', 'やちん') ? no('ishii', '家賃は、調べたけどふつうでした。') : has(s, '海', 'うみ') ? no('sato', '海、きれいですよね。でも、どの窓から見えるんだろう。') : has(s, 'トイレ', 'といれ', '風呂', 'ふろ', '浴室', '台所') ? no('matsuda', 'お風呂もトイレも台所も、ちゃんとありますね。') : has(s, '玄関', 'げんかん', 'どあ', '入口') ? no('kobayashi', '玄関は、ふつうに見えます。玄関の外は、どこにつながるんでしょう。') : no('tanaka', 'うーん、そこはふつうかも。部屋の中は、見ました？'),
+  (s, g) => { // 日にちは4つしかない。はずしたら、水族館のサイトを見るまで送れない
+    if (g.matsu && !g.mita.includes('suizokukan')) return no('site', '水族館のサイトで、休館日をたしかめてください。');
+    if (s === '16') return yes;
+    g.matsu = true; g.mita = g.mita.filter(x => x !== 'suizokukan');
+    return no('site', 'その日は、休館日です。水族館のサイトで休館日をたしかめてから、もう一度お選びください。');
+  },
+  (s, g) => { // 紙には「4階ぶん下ります」とあるので、建物の名前も書いてもらう。「なんの建物の？」に「水族館」とだけ返してもよい
+    const doko = has(s, '水族館', 'すいぞくかん'), nankai = /地下(4|四)|ちか(4|よん)|b4/.test(s), hoka = has(s, '病院', 'びょういん', '駅', 'すーぱー', '学校', 'まんしょん', 'めぞん');
+    if (hoka && !doko) return no('sato', 'そこに、そんな部屋ありましたっけ。もう一度、行き方を地図でたどってみてください。');
+    if (doko && /地下(1|2|3|一|二|三)|b[123]/.test(s)) return no('sato', '地下3階までは、行ったことあります。A402は、なかったです。');
+    if (doko) g.doko = true; if (nankai) g.nankai = true;
+    if (g.doko && g.nankai && (doko || nankai)) return yes;
+    if (nankai) return no('ishii', '地下4階って、なんの建物の？');
+    if (doko) return no('matsuda', has(s, '4階', '四階') ? '水族館の4階？ 上ですか、下ですか。' : '水族館の、何階ですか？');
+    if (/(4|四)階/.test(s)) return no('ishii', '4階って、なんの建物の？ あと、上ですか、下ですか。');
+    return has(s, 'a402') ? no('tanaka', 'A402は、部屋の番号ですよね。その部屋、どの建物の何階なんでしょう。') : no('ishii', 'その行き方、どこに着くんでしょう。建物と階を知りたいです。');
+  },
+  s => has(s, 'r7mk') ? yes : has(s, 'kobayashi', 'こばやし', '小林', 'suzuki', 'すずき') ? no('tanaka', '名前じゃなくて、IDでお願いします。') : /[a-z]\d[a-z]{2}/.test(s) ? no('tanaka', 'その人は、部屋の中のことは書いていませんでした。') : no('tanaka', '名前の横にある、4文字のIDです。'),
+  (s, g) => {
+    const ok = has(s, 'たすけて', '助けて');
+    if (ok && !g.mita.includes('kako')) return no('ishii', 'それ、どこに書いてありました？ 過去の映像、見ました？');
+    return ok ? yes : [...'たすけて'].every(c => s.includes(c)) ? no('sato', '字は合ってそうです。日にちの古い順だと、どうなりますか。') : /^[たすけて]{2,3}$/.test(s) ? no('matsuda', 'まだ、足りない字がありませんか。') : has(s, 'help', 'sos', 'にげて', '逃げて') ? no('sato', 'そう読めました？ 休館日の映像の字を、1つずつ見てみてください。') : no('ishii', 'ふつうの日は、本を読んだりしてるだけですね。水族館が休みの日は、どうなんでしょう。');
+  },
+  (s, g) => { // 写真の名前は4つだけ。IDでさがすまでは、当たっても進まない
+    if (has(s, 'なおき')) return g.mita.includes('sagasu-q5vn') ? yes : no('tanaka', 'どうして、その名前なんですか？ 11月に引っこした人のIDで、さがしてみてください。');
+    return has(s, 'やまぐち', 'yamaguchi', '山口') ? no('tanaka', 'それは、名字ですよね。下の名前が知りたいです。') : has(s, 'suzuki', 'すずき') ? no('tanaka', 'suzukiさんは、部屋を案内する人ですよね。前に住んでいた人の名前です。') : has(s, 'ゆい', 'けんた', 'さちこ') ? no('matsuda', 'その人の写真の魚、こっちを見てますか？') : no('tanaka', 'ちがうみたいです。yamaguchiさんは、水族館で写真をとっていませんか。');
+  },
+  s => s === '住む' || s === 'すむ' ? yes : no('mypage', 'またのお越しをお待ちしております。'),
+  s => s === '7350' ? yes : no('mypage', '契約書の右上にある、4けたの番号を入れてください。'),
+  s => s === '自分から' || s === 'じぶんから' ? yes : no('mypage', 'パンフレットの、いちばんうしろのページをご確認ください。'),
+  s => s === '消す' ? yes : no('', ''),
+  (s, g) => { // 「鍵を拾いました」と「A403」を、2回に分けて書いてもよい
+    const kagi = has(s, '鍵', 'かぎ') && has(s, '拾', 'ひろ', '見つけ', 'みつけ'), ban = (s.match(/[a-z]\d{3}/g) || []);
+    if (ban.length > 1) return no('suzuki', 'どの部屋の鍵か、1つだけ書いてください。');
+    if (kagi) g.kagi = true;
+    if (ban[0] === 'a403') { if (g.kagi) return yes; g.a403 = true; }
+    if (kagi && !ban.length && g.a403) return yes;
+    if (ban[0] === 'a403') return no('suzuki', 'A403が、どうかなさいましたか。');
+    if (ban[0] === 'a401' || ban[0] === 'a402') return no('suzuki', 'おかしいですね。その部屋の鍵は、こちらにあります。');
+    if (ban[0]) return no('suzuki', 'おかしいですね。そのような部屋は、ございません。');
+    if (has(s, '魚', 'さかな')) return no('suzuki', '魚は、お好きですか。とても快適です。');
+    return kagi ? no('suzuki', 'ありがとうございます。どの部屋の鍵でしょうか。') : no('suzuki', 'どうかなさいましたか。とても快適です。');
+  },
+];
+// 見ないと、次の書きこみ場所が出ない物
+const SAKINI = {4: 'camera-a402', 11: 'camera-a401'};
+function hiraku(g, page) { // ページを開く
+  if (!(page in PAGE) || g.dan < PAGE[page]) return false;
+  if (!g.mita.includes(page)) g.mita.push(page); return true;
+}
+function sagasu(g, id) { if (g.dan < PAGE['id-search']) return false; const k = 'sagasu-' + nara(id).replace(/^id/, ''); if (!g.mita.includes(k)) g.mita.push(k); return true; }
+function kaku(g, text) { // 書きこむ
+  if (!HANTEI[g.dan]) return no('', '');
+  if (SAKINI[g.dan] && !g.mita.includes(SAKINI[g.dan])) return no('tanaka', 'カメラ、もう見ました？');
+  if (!nara(text)) return no('site', '何か書いてから、送ってください。');
+  const r = HANTEI[g.dan](nara(text), g);
+  if (r.ok) { g.dan++; g.miss = 0; return r; }
+  g.miss = (g.miss || 0) + 1; // 3回まちがえるごとに、ヒントの場所を教える（suzukiが見ている最後の鍵では出さない）
+  if ([1, 3, 4, 5, 6].includes(g.dan) && g.miss % 3 === 0) r.tsugi = {who: 'kawamoto', reply: '分からない時は、掲示板のトップの下にある「困ったときは」に、ヒントがありますよ。'};
+  return r;
+}
+// 記録：こわれた記録や、ありえない記録は、最初からにする
+const yomu = str => { try { const g = JSON.parse(str); return Number.isInteger(g.dan) && g.dan >= 0 && g.dan <= 12 && Array.isArray(g.mita) ? g : start(); } catch { return start(); } };
+if (typeof module !== 'undefined') module.exports = {DAN, PAGE, start, hiraku, sagasu, kaku, yomu, nara};
