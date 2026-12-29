@@ -57,7 +57,7 @@ function tops() { // トップの返事の数と、新着の印（1回読んだ�
   $('[data-row]').forEach(li => { if (g.yonda[li.dataset.row] === mark()) li.querySelector('[data-new]')?.remove(); });
   if (page === 'toshi' || page === 'otoshimono') { unread = g.yonda[page] !== mark(); g.yonda[page] = mark(); }
 }
-const mark = () => [g.dan, !!g.no, g.mita.includes('camera-a402'), g.mita.includes('camera-a401'), g.mita.includes('dare')].join();
+const mark = () => [g.dan, !!g.no, g.mita.includes('camera-a402'), g.mita.includes('dare')].join();
 
 function search() { // IDでさがす
   const box = $('[data-found]')[0]; if (!box) return;
@@ -123,7 +123,7 @@ app.addEventListener('click', e => {
 });
 function fresh() { g = yomu(store.get()); g.log ||= {}; g.say ||= {}; g.yonda ||= {}; }
 // ほかのタブで話が進んでいたら、もどってきた時に新しくする。変わっていなければ、書きかけの文字を消さない
-const sugata = x => JSON.stringify([x.dan, !!x.no, x.name || '', ['camera-a402', 'camera-a401', 'dare'].map(k => x.mita.includes(k)), Object.values(x.log || {}).map(l => l.length), page === 'top' && x.yonda]);
+const sugata = x => JSON.stringify([x.dan, !!x.no, x.name || '', ['camera-a402', 'dare'].map(k => x.mita.includes(k)), Object.values(x.log || {}).map(l => l.length), page === 'top' && x.yonda]);
 const modotta = () => { if (document.visibilityState === 'visible' && sugata(yomu(store.get())) !== sugata(g)) location.reload(); };
 document.addEventListener('visibilitychange', modotta); addEventListener('focus', modotta); addEventListener('pageshow', e => { if (e.persisted) modotta(); });
 draw();
