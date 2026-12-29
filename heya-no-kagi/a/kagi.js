@@ -77,7 +77,7 @@ function note(near, text) {
 }
 const look = e => { if (!e) return; e.tabIndex = -1; e.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); e.focus({preventScroll: true}); };
 function send(text, near) { // 書きこむ、送る
-  g = Object.assign(yomu(store.get()), {}); g.log ||= {}; g.say ||= {}; g.yonda ||= {}; // ほかのタブで進んでいても、新しい記録から
+  fresh(); // ほかのタブで進んでいても、新しい記録から
   const d = g.dan, r = kaku(g, text), onThread = page === TH[d] && (page === 'toshi' || page === 'otoshimono');
   if (r.ok) {
     if (onThread) g.say[d] = text.trim();
@@ -106,10 +106,10 @@ app.addEventListener('keydown', e => { // フォームの外の入力らんで�
 });
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const row = b.parentElement;
-  const put = f => { f(); store.set(g); draw(); scrollTo(0, 0); };
+  const put = f => { fresh(); f(); store.set(g); draw(); scrollTo(0, 0); };
   const act = {
     kaku: () => send(b.dataset.in ? document.getElementById(b.dataset.in).value : b.dataset.v, row),
-    no: () => put(() => { g.no = true; }), modoru: () => { g.no = false; store.set(g); location.href = ROOT + 'mypage/'; },
+    no: () => put(() => { g.no = true; }), modoru: () => { fresh(); g.no = false; store.set(g); window.open(ROOT + 'mypage/', '_blank'); },
     sumanai: () => { g.dan = 7; g.no = g.kagi = g.a403 = false; g.mita = g.mita.filter(x => x !== 'dare' && x !== 'camera-a401'); delete g.log[11]; store.set(g); location.href = ROOT + 'mypage/'; },
     saisho: () => { if (b.dataset.kakunin && !b.dataset.yes) { b.dataset.yes = 1; b.textContent = b.dataset.kakunin; return; } g = Object.assign(start(), {log: {}, say: {}, yonda: {}}); store.set(g); location.href = ROOT; },
     naiken: () => {
@@ -121,7 +121,11 @@ app.addEventListener('click', e => {
   };
   act[b.dataset.act](); 
 });
-addEventListener('pageshow', e => { if (e.persisted) { g = yomu(store.get()); g.log ||= {}; g.say ||= {}; g.yonda ||= {}; draw(); } });
+function fresh() { g = yomu(store.get()); g.log ||= {}; g.say ||= {}; g.yonda ||= {}; }
+// ほかのタブで話が進んでいたら、もどってきた時に新しくする。変わっていなければ、書きかけの文字を消さない
+const sugata = x => JSON.stringify([x.dan, !!x.no, x.name || '', ['camera-a402', 'camera-a401', 'dare'].map(k => x.mita.includes(k)), Object.values(x.log || {}).map(l => l.length), page === 'top' && x.yonda]);
+const modotta = () => { if (document.visibilityState === 'visible' && sugata(yomu(store.get())) !== sugata(g)) location.reload(); };
+document.addEventListener('visibilitychange', modotta); addEventListener('focus', modotta); addEventListener('pageshow', e => { if (e.persisted) modotta(); });
 draw();
 { // 長いスレッドは、新しい書きこみの所から開く。上には、いつでも下へ行けるリンクを出す
   const arts = $('article'), hit = $('[data-new]')[0]?.closest('article') || arts[arts.length - 1];
