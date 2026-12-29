@@ -101,7 +101,7 @@ function bubbles(c2, t, W, H) {
 // 魚の影：たてに細く切って、しっぽほど大きくゆらす。1度べつの紙に描いてから、うすくして重ねる
 const tmp = document.createElement('canvas'), ct = tmp.getContext('2d');
 function fish(c2, img, x, y, w, right, t, speed, tilt, alpha) {
-  w = Math.round(w); const h = w * img.height / img.width, q = img.width / w;
+  w = Math.round(w); if (w < 2) return; const h = w * img.height / img.width, q = img.width / w;
   tmp.width = Math.ceil(w) + 4; tmp.height = Math.ceil(h * 1.4);
   for (let i = 0; i < w; i += 2) { // 画面の2ピクセルずつ切る。重ねないので、つぎ目が出ない
     const a = i / w, dy = Math.sin(t * speed - a * 4) * a * a * h * .13, n = Math.min(2, w - i);

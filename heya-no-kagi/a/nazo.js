@@ -22,14 +22,19 @@ const HANTEI = [
   },
   (s, g) => { // 紙には「4階ぶん下ります」とあるので、建物の名前も書いてもらう。「なんの建物の？」に「水族館」とだけ返してもよい
     const doko = has(s, '水族館', 'すいぞくかん'), nankai = /地下(4|四)|ちか(4|よん)|b4/.test(s), hoka = has(s, '病院', 'びょういん', '駅', 'すーぱー', '学校', 'まんしょん', 'めぞん');
+    const mou = g.doko; // もう「水族館」と書いた人には、階だけを聞く
     if (hoka && !doko) return no('sato', 'そこに、そんな部屋ありましたっけ。もう一度、行き方を地図でたどってみてください。');
-    if (doko && /地下(1|2|3|一|二|三)|b[123]/.test(s)) return no('sato', '地下3階までは、行ったことあります。A402は、なかったです。');
+    if ((doko || mou) && /地下(1|2|3|一|二|三)|b[123]/.test(s)) return no('sato', '地下3階までは、行ったことあります。A402は、なかったです。');
     if (doko) g.doko = true; if (nankai) g.nankai = true;
     if (g.doko && g.nankai && (doko || nankai)) return yes;
+    const yon = /(4|四|よん)(階|かい)|^(4|四)$/.test(s);
+    if (g.doko && g.yon && has(s, '下', 'した', 'ちか')) return yes;
+    if (g.doko && yon) { g.yon = true; return no('matsuda', '水族館の4階？ 上ですか、下ですか。'); }
     if (nankai) return no('ishii', '地下4階って、なんの建物の？');
-    if (doko) return no('matsuda', has(s, '4階', '四階') ? '水族館の4階？ 上ですか、下ですか。' : '水族館の、何階ですか？');
-    if (/(4|四)階/.test(s)) return no('ishii', '4階って、なんの建物の？ あと、上ですか、下ですか。');
-    return has(s, 'a402') ? no('tanaka', 'A402は、部屋の番号ですよね。その部屋、どの建物の何階なんでしょう。') : no('ishii', 'その行き方、どこに着くんでしょう。建物と階を知りたいです。');
+    if (doko) return {...no('matsuda', '水族館の、何階ですか？'), han: true};
+    if (mou) return no('matsuda', '水族館の、何階に着きますか？');
+    if (yon) return no('ishii', '4階って、なんの建物の？');
+    return has(s, 'a402') ? no('tanaka', 'A402は、部屋の番号ですよね。その部屋、どの建物にあるんでしょう。') : no('ishii', 'その行き方、どこに着くんでしょう。どの建物ですか。');
   },
   s => has(s, 'r7mk') ? yes : has(s, 'kobayashi', 'こばやし', '小林', 'suzuki', 'すずき') ? no('tanaka', '名前じゃなくて、IDでお願いします。') : /[a-z]\d[a-z]{2}/.test(s) ? no('tanaka', 'その人は、部屋の中のことは書いていませんでした。') : no('tanaka', '名前の横にある、4文字のIDです。'),
   (s, g) => {
@@ -67,10 +72,11 @@ function hiraku(g, page) { // ページを開く
 function sagasu(g, id) { if (g.dan < PAGE['id-search']) return false; const k = 'sagasu-' + nara(id).replace(/^id/, ''); if (!g.mita.includes(k)) g.mita.push(k); return true; }
 function kaku(g, text) { // 書きこむ
   if (!HANTEI[g.dan]) return no('', '');
-  if (SAKINI[g.dan] && !g.mita.includes(SAKINI[g.dan])) return no('tanaka', 'カメラ、もう見ました？');
+  if (SAKINI[g.dan] && !g.mita.includes(SAKINI[g.dan])) return no('tanaka', 'A402、もう見ました？');
   if (!nara(text)) return no('site', '何か書いてから、送ってください。');
   const r = HANTEI[g.dan](nara(text), g);
   if (r.ok) { g.dan++; g.miss = 0; return r; }
+  if (r.han) return r; // 半分だけ正しい書きこみは、まちがいに数えない
   g.miss = (g.miss || 0) + 1; // 3回まちがえるごとに、ヒントの場所を教える（suzukiが見ている最後の鍵では出さない）
   if ([1, 3, 4, 5, 6].includes(g.dan) && g.miss % 3 === 0) r.tsugi = {who: 'kawamoto', reply: '分からない時は、掲示板のトップの下にある「困ったときは」に、ヒントがありますよ。'};
   return r;
