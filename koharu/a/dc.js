@@ -4,10 +4,18 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
   window.K = {
     get g() { return load(); },
-    set: function (o) { var g = Object.assign(load(), o); mem = g; try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} },
+    set: function (o) { var g = Object.assign(load(), o); mem = g; if (seen) for (var k in o) if (k in seen) seen[k] = JSON.stringify(g[k]); try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} },
     clear: function () { mem = {}; try { localStorage.removeItem(KEY); } catch (e) {} }
   };
   window.DCLogic = class { constructor() { this.state = {}; } setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); queue(this); } };
+  // 別のタブで話が進んだら、このタブを見たときに読み直す（別のサイトは新しいタブで開くため）
+  var seen = null;
+  function watch() {
+    var p = location.pathname, g = K.g; seen = {};
+    (/\/furima\//.test(p) ? ['owner', 'listed', 'freed', 'seen'].concat(/torihiki/.test(p) ? ['trade'] : []) : /\/support\//.test(p) ? ['owner', 'freed'] : /\/mimamori\//.test(p) ? ['app'] : []).forEach(function (k) { seen[k] = JSON.stringify(g[k]); });
+    function check() { if (document.hidden) return; var g = K.g; for (var k in seen) if (seen[k] !== JSON.stringify(g[k])) { location.reload(); return; } }
+    window.addEventListener('storage', check); document.addEventListener('visibilitychange', check); window.addEventListener('focus', check);
+  }
   var comp, root, tree, cfg, waiting = false;
   function get(v, p) { return p.split('.').reduce(function (a, b) { return a == null ? a : a[b]; }, v); }
   function val(s, v) { var m = /^\{\{ (.*?) \}\}$/.exec(s); return m ? get(v, m[1]) : s.replace(/\{\{ (.*?) \}\}/g, function (_, k) { var x = get(v, k); return x == null ? '' : x; }); }
@@ -69,7 +77,7 @@
     cfg = config || {}; var g = K.g;
     if (cfg.need && !cfg.need(g)) { location.replace(cfg.go); return; }
     var p = variants[cfg.pick ? cfg.pick(g) : 0];
-    root = document.getElementById('app'); tree = p.tree; var c = new (p.make())();
+    watch(); root = document.getElementById('app'); tree = p.tree; var c = new (p.make())();
     if (cfg.init) cfg.init(c, g); comp = c; draw(false);
     if (cfg.back) window.addEventListener('popstate', function (e) { if (!e.state) return; Object.assign(comp.state, e.state); last = JSON.stringify(snap()); draw(true); });
     // 戻るボタンで前の画面に戻ったとき、進みぐあいを反映する
