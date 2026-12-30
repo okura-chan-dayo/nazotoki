@@ -12,7 +12,7 @@
   var seen = null;
   function watch() {
     var p = location.pathname, g = K.g; seen = {};
-    (/\/furima\//.test(p) ? ['owner', 'listed', 'freed', 'seen'].concat(/torihiki/.test(p) ? ['trade'] : []) : /\/support\//.test(p) ? ['owner', 'freed'] : /\/mimamori\//.test(p) ? ['app'] : []).forEach(function (k) { seen[k] = JSON.stringify(g[k]); });
+    (/\/furima\//.test(p) ? ['owner', 'listed', 'freed', 'seen', 'rated'].concat(/torihiki/.test(p) ? ['trade'] : []) : /\/support\//.test(p) ? ['owner', 'freed'] : /\/mimamori\//.test(p) ? ['app'] : []).forEach(function (k) { seen[k] = JSON.stringify(g[k]); });
     function check() { if (document.hidden) return; var g = K.g; for (var k in seen) if (seen[k] !== JSON.stringify(g[k])) { location.reload(); return; } }
     window.addEventListener('storage', check); document.addEventListener('visibilitychange', check); window.addEventListener('focus', check);
   }
@@ -75,7 +75,7 @@
   }
   window.dcStart = function (variants, config) {
     cfg = config || {}; var g = K.g;
-    if (cfg.need && !cfg.need(g)) { location.replace(cfg.go); return; }
+    if (cfg.need && !cfg.need(g)) { location.replace(typeof cfg.go === 'function' ? cfg.go(g) : cfg.go); return; }
     var p = variants[cfg.pick ? cfg.pick(g) : 0];
     watch(); root = document.getElementById('app'); tree = p.tree; var c = new (p.make())();
     if (cfg.init) cfg.init(c, g); comp = c; draw(false);
