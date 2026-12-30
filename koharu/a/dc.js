@@ -1,11 +1,37 @@
 /* 画面を動かす小さな仕組み。同じ部品は作り直さずに使い回す（入力中の文字やスクロールの位置を保つため） */
 (function () {
-  var KEY = 'nazotoki-koharu', mem = {};
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
+  // 進みぐあいの記録。項目ごとに時刻つきで残し、ブラウザの保存場所とクッキーの新しいほうを使う。
+  // （1つにまとめて保存すると、スマホの別タブが古い記録で上書きすることがあるため）
+  var OLD = 'nazotoki-koharu', PRE = 'nk.', BIG = { trade: 1, hint: 1 }, mem = {};
+  var PATH = (document.currentScript && document.currentScript.src ? new URL('..', document.currentScript.src).pathname : '/');
+  function take(all, k, e) { if (e && typeof e === 'object' && e.t && (!all[k] || e.t > all[k].t)) all[k] = e; }
+  function read() {
+    var all = {}, k;
+    try { var o = JSON.parse(localStorage.getItem(OLD)) || {}; for (k in o) take(all, k, { v: o[k], t: 1 }); } catch (e) {}
+    try { for (var i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k.indexOf(PRE) === 0) take(all, k.slice(PRE.length), JSON.parse(localStorage.getItem(k))); } } catch (e) {}
+    try { document.cookie.split('; ').forEach(function (c) { if (c.indexOf(PRE) === 0) { var n = c.indexOf('='); take(all, c.slice(PRE.length, n), JSON.parse(decodeURIComponent(c.slice(n + 1)))); } }); } catch (e) {}
+    for (k in mem) take(all, k, mem[k]);
+    return all;
+  }
+  function load() { var all = read(), cut = all._clr ? all._clr.t : 0, g = {}; for (var k in all) if (k !== '_clr' && all[k].t > cut) g[k] = all[k].v; return g; }
+  function write(k, e) {
+    mem[k] = e; var s = JSON.stringify(e);
+    try { localStorage.setItem(PRE + k, s); } catch (x) {}
+    if (!BIG[k]) try { document.cookie = PRE + k + '=' + encodeURIComponent(s) + '; path=' + PATH + '; max-age=31536000; SameSite=Lax'; } catch (x) {}
+  }
+  function now() { var all = read(), t = Date.now(); for (var k in all) if (all[k].t >= t) t = all[k].t + 1; return t; }
+  var chan = null; try { chan = new BroadcastChannel(OLD); } catch (e) {}
   window.K = {
     get g() { return load(); },
-    set: function (o) { var g = Object.assign(load(), o); mem = g; if (seen) for (var k in o) if (k in seen) seen[k] = JSON.stringify(g[k]); try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} if (window.onK) window.onK(); },
-    clear: function () { mem = {}; try { localStorage.removeItem(KEY); } catch (e) {} }
+    set: function (o) {
+      var t = now(), sent = {};
+      for (var k in o) { var e = { v: o[k], t: t }; write(k, e); sent[k] = e; if (seen && k in seen) seen[k] = JSON.stringify(o[k]); }
+      if (chan) try { chan.postMessage(sent); } catch (x) {}
+      if (window.onK) window.onK();
+    },
+    clear: function () { var e = { v: 1, t: now() }; write('_clr', e); if (chan) try { chan.postMessage({ _clr: e }); } catch (x) {} },
+    // 片方にしか残っていない記録を、両方にそろえる
+    sync: function () { var all = read(); for (var k in all) if (all[k].t > 1 || !BIG[k]) write(k, all[k]); }
   };
   window.DCLogic = class { constructor() { this.state = {}; } setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); queue(this); } };
   // 別のタブで話が進んだら、このタブを見たときに読み直す（別のサイトは新しいタブで開くため）
@@ -14,6 +40,8 @@
     var p = location.pathname, g = K.g; seen = {};
     (/\/furima\//.test(p) ? ['owner', 'listed', 'freed', 'seen', 'rated'].concat(/torihiki/.test(p) ? ['trade'] : []) : /\/support\//.test(p) ? ['owner', 'freed'] : /\/mimamori\//.test(p) ? ['app'] : []).forEach(function (k) { seen[k] = JSON.stringify(g[k]); });
     function check() { if (document.hidden) return; var g = K.g; for (var k in seen) if (seen[k] !== JSON.stringify(g[k])) { location.reload(); return; } }
+    if (chan) chan.onmessage = function (m) { for (var k in m.data) { var e = m.data[k]; if (!mem[k] || e.t > mem[k].t) mem[k] = e; } check(); };
+    setInterval(check, 2000); window.addEventListener('pageshow', check);
     window.addEventListener('storage', check); document.addEventListener('visibilitychange', check); window.addEventListener('focus', check);
   }
   var comp, root, tree, cfg, waiting = false;
@@ -74,7 +102,12 @@
     if (comp.componentDidUpdate) comp.componentDidUpdate();
   }
   window.dcStart = function (variants, config) {
-    cfg = config || {}; var g = K.g;
+    cfg = config || {}; K.sync();
+    // 持ち主変更の知らせから来たとき
+    if (location.hash === '#m') { if (!K.g.owner) K.set({ win: true, owner: true }); history.replaceState(null, '', location.pathname + location.search); }
+    // 廃棄のお届けの知らせから来たとき
+    if (location.hash === '#f') { if (!K.g.freed) K.set({ win: true, owner: true, listed: true, freed: true }); history.replaceState(null, '', location.pathname + location.search); }
+    var g = K.g;
     if (cfg.need && !cfg.need(g)) { location.replace(typeof cfg.go === 'function' ? cfg.go(g) : cfg.go); return; }
     var p = variants[cfg.pick ? cfg.pick(g) : 0];
     watch(); root = document.getElementById('app'); tree = p.tree; var c = new (p.make())();
