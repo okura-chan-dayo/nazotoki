@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no, address=no">
+<title>取引画面 - なんでもフリマ</title>
+<link rel="icon" href="../../a/icon-furima.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
+input::-webkit-date-and-time-value{text-align:left}
+a{color:#1b6148}a:hover{color:#0f4230}
+html{background:#e8ebee;-webkit-text-size-adjust:100%}#app{max-width:480px;margin:0 auto}button,a,input{-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding: 24px 16px">このページを見るには、JavaScriptをオンにしてください。</p></noscript>
+<script src="../../a/dc.js?f568541a"></script>
+<script>
+
+function tradeInit(c, g) {
+  const t = g.trade; if (t) { Object.assign(c.state, t); c.state.msgs = t.msgs.concat(t.wait || []); c.state.wait = []; }
+  c.state.q = ''; c.state.typing = false;
+  c.post = function (text) {
+    const t = text.trim(); if (!t || c.state.typing) return;
+    const wait = c.reply(t).map((l) => ({ k: 'them', t: l.t || l, item: !!l.item, at: 'たった今' }));
+    c.setState({ q: '', typing: true, wait, msgs: c.state.msgs.concat({ k: 'me', t, at: '既読' }) });
+    wait.forEach((m, i) => c.timers.push(setTimeout(() => c.setState({ typing: i < wait.length - 1, wait: c.state.wait.slice(1), msgs: c.state.msgs.concat(m) }), 1300 + i * 1900)));
+  };
+}
+function tradeAfter(c) {
+  const s = c.state, key = s.msgs.length + '/' + (s.wait || []).length; if (c.saved === key) return; c.saved = key;
+  K.set({ trade: { msgs: s.msgs, wait: s.wait || [], n: s.n, miss: s.miss, hinted: s.hinted, listed: s.listed, topic: s.topic }, listed: !!(K.g.listed || s.listed) });
+}
+dcStart([{ tree: [["div",{"style":"width: 100%; height: 100vh; height: 100dvh; box-sizing: border-box; background: #ffffff; color: #23282a; font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.65; display: flex; flex-direction: column; overflow: hidden"},[["header",{"style":"flex: none; height: 54px; box-sizing: border-box; padding: 0 16px 0 4px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e4e8e6"},[["a",{"href":"../../furima/","aria-label":"商品ページに戻る","style":"width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"},[["svg",{"width":"22","height":"22","viewBox":"0 0 24 24","fill":"none","stroke":"#23282a","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M15 5l-7 7 7 7"},[]]]]]],["h1",{"style":"margin: 0; font-size: 16px; font-weight: 700"},["取引画面"]]]],["section",{"style":"flex: none; padding: 10px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e4e8e6"},[["img",{"src":"../../a/db3bb3a6e0.jpg","alt":"赤木小春の取扱説明書の表紙","style":"flex: none; width: 52px; height: 52px; border-radius: 6px; display: block; object-fit: cover"},[]],["div",{"style":"flex: 1; min-width: 0; line-height: 1.45"},[["div",{"style":"font-weight: 700"},["赤木小春　取扱説明書"]],["div",{"style":"font-size: 13px; color: #59635f"},["¥300　送料込み"]]]],["span",{"style":"padding: 2px 10px; border-radius: 12px; background: #fbe9a9; font-size: 12px; font-weight: 700"},["評価待ち"]]]],["div",{"ref":"{{ boxRef }}","tabindex":"0","role":"log","aria-label":"取引メッセージ","style":"flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 18px; background: #f1f4f2; display: flex; flex-direction: column; gap: 12px"},[["sc-for",{"list":"{{ msgs }}","as":"m"},[["sc-if",{"value":"{{ m.sys }}"},[["div",{"style":"align-self: center; padding: 3px 14px; border-radius: 12px; background: #dde4e0; font-size: 12px"},["{{ m.t }}"]]]],["sc-if",{"value":"{{ m.them }}"},[["div",{"style":"display: flex; align-items: flex-start; gap: 8px"},[["img",{"src":"../../a/8deabbb93f.jpg","alt":"","style":"flex: none; width: 36px; height: 36px; border-radius: 50%; display: block; object-fit: cover"},[]],["div",{"style":"max-width: 262px"},[["div",{"style":"padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: #ffffff"},["{{ m.t }}",["sc-if",{"value":"{{ m.item }}"},[["a",{"href":"../../furima/shuppinsha/","style":"margin-top: 8px; padding: 8px; border: 1px solid #b9c4bf; border-radius: 8px; display: flex; align-items: center; gap: 10px; color: #23282a; text-decoration: none; line-height: 1.5"},[["img",{"src":"../../a/c909ebdf7b.jpg","alt":"黄色い花の刺しゅうブローチ","style":"flex: none; width: 52px; height: 52px; border-radius: 6px; display: block; object-fit: cover"},[]],["span",{},[["span",{"style":"display: block; font-size: 12px; color: #1b6148; font-weight: 700"},["新しい出品"]],["span",{"style":"display: block; font-size: 14px; font-weight: 700"},["刺しゅうブローチ"]]]]]]]],["sc-if",{"value":"{{ m.link }}"},[["a",{"href":"../../shitsumon/","style":"margin-top: 8px; padding: 10px 12px; border: 1px solid #b9c4bf; border-radius: 8px; display: block; color: #23282a; text-decoration: none; line-height: 1.5"},[["span",{"style":"display: block; font-size: 14px; font-weight: 700; color: #1a4fb5; text-decoration: underline"},["「赤木小春」の質問一覧"]],["span",{"style":"display: block; font-size: 12px; color: #59635f"},["おしえて質問箱"]]]]]]]],["div",{"style":"margin-top: 2px; font-size: 11px; color: #59635f"},["{{ m.at }}"]]]]]]]],["sc-if",{"value":"{{ m.me }}"},[["div",{"style":"align-self: flex-end; max-width: 270px; display: flex; flex-direction: column; align-items: flex-end"},[["div",{"style":"padding: 9px 13px; border-radius: 14px 4px 14px 14px; background: #1b6148; color: #ffffff; overflow-wrap: anywhere"},["{{ m.t }}"]],["div",{"style":"margin-top: 2px; font-size: 11px; color: #59635f"},["{{ m.at }}"]]]]]]]],["sc-if",{"value":"{{ typing }}"},[["div",{"style":"display: flex; align-items: center; gap: 8px"},[["img",{"src":"../../a/8deabbb93f.jpg","alt":"","style":"flex: none; width: 36px; height: 36px; border-radius: 50%; display: block; object-fit: cover"},[]],["div",{"style":"padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: #ffffff; font-size: 13px; color: #59635f"},["入力しています…"]]]]]]]],["div",{"style":"flex: none; padding: 10px 0 12px; border-top: 1px solid #e4e8e6; background: #ffffff"},[["div",{"aria-label":"よく使う文","style":"padding: 0 12px 10px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none"},[["sc-for",{"list":"{{ chips }}","as":"c"},[["button",{"type":"button","onClick":"{{ c.pick }}","style":"flex: none; min-height: 44px; padding: 0 14px; border: 1px solid #1b6148; border-radius: 22px; background: #ffffff; color: #1b6148; font: inherit; font-size: 13px; cursor: pointer"},["{{ c.t }}"]]]]]],["form",{"onSubmit":"{{ send }}","style":"margin: 0; padding: 0 12px; display: flex; gap: 8px"},[["input",{"type":"text","autocomplete":"off","aria-label":"メッセージ","placeholder":"取引メッセージを入力","value":"{{ q }}","onChange":"{{ onQ }}","style":"flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #87938e; border-radius: 23px; background: #ffffff; color: #23282a; font: inherit; font-size: 16px"},[]],["button",{"type":"submit","style":"flex: none; width: 66px; height: 46px; border: 0; border-radius: 23px; background: #1b6148; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer"},["送信"]]]]]]]]], make: () => class Component extends DCLogic {
+  state = { q: '', topic: '', listed: false, typing: false, n: 0, miss: 0, hinted: false, msgs: [
+    { k: 'sys', t: '6月3日　商品が購入されました' },
+    { k: 'them', t: 'ご購入ありがとうございます。明日、発送いたします。', at: '6/3 21:14' },
+    { k: 'me', t: 'よろしくお願いします。', at: '6/3 21:20　既読' },
+    { k: 'them', t: '本日発送しました。古い物ですが、ご了承ください。', at: '6/4 9:02' },
+    { k: 'sys', t: '6月6日　商品が届きました' },
+    { k: 'them', t: '無事に届きましたでしょうか。お手すきのときに、受け取り評価をお願いいたします。', at: '6/6 20:31' }
+  ] };
+  rules = [
+    [/^[\s。、.,!！?？…ー〜~・wｗ笑草]+$/, ['……。']],
+    [/質問箱|人違い|さば缶|知恵袋/, ['何のことでしょうか。']],
+    [/望月|もちづき|徹|てつさん|とおるさん/, ['……どうして、その名前を。', '説明書のことだけ、お答えします。']],
+    [/しおり|シオリ|栞|水沢/, ['……その名前、どこで知りましたか。', '小春から、連絡があったんですか。']],
+    [/はなうた|鼻歌の庭|花唄/, ['聞いたことがありません。']],
+    [/死ね|殺す|くたばれ|ばか|バカ|馬鹿|アホ|あほ|最低|クズ|くず|きもい|キモい|キモ|変態|サイコ/, ['そういう言葉は、小春には聞かせられませんね。']],
+    [/殺し|死ん|亡くな|遺体|埋め/, ['いいえ、元気でした。返事をしなくなっただけです。']],
+    [/警察|通報|犯罪|誘拐|監禁|訴え|逮捕|弁護士/, ['説明書のことで、ですか？']],
+    [/ヒント|答え|正解|謎|なぞ|クリア|ネタバレ|次は何|詰ん/, ['何の話でしょうか。']],
+    [/ai|人工知能|ロボット|アンドロイド|機械|ボット|自動返信/, ['いいえ。小春も、私も、ちがいます。']],
+    [/あなたは(だれ|誰|何者)|何者|自己紹介/, ['ただの出品者です。']],
+    [/(あなた|まんげつ(さん)?|出品者|(前の)?持ち主|登録した?)(さん|様)?の?(お)?名前|登録名|名字|苗字|お名前/, ['すみません、名前はお伝えできません。']],
+    [/電話|line|ライン|メールアド|sns|会えま|会って|会いましょう|直接/, ['やりとりは、このメッセージだけでお願いします。']],
+    [/qr|サイト|リンク|url/, ['会社のページだと思います。']],
+    [/(アプリ|ログイン).*(入れ|入り|はいれ|できない|できませ|わから)/, ['私はもう使っていませんので、わかりません。']],
+    [/持ち主は?(だれ|誰|どなた)/, ['私です。']],
+    [/(小春|しおり|本体|本人)?.*(見つけ(た|まし)|見つかりました|連絡が(あ|き|来)|メッセージが(き|来)|会いました)/, ['どこでですか。', '今、どこにいるんですか。']],
+    [/本体を(売|ゆず|譲|くだ)|小春(さん)?を(売|ゆず|譲)/, ['本体は、もう手元にありません。あれば、手放したりしません。']],
+    [/保証|修理/, ['保証は、4月に切れてしまいました。']],
+    [/まんげつ|満月|お月/, ['きれいな名前でしょう。気に入っています。']],
+    [/合言葉|合い言葉|パスワード|暗証/, ['設定が終わった日に、登録したはずです。']],
+    [/個体番号|製造番号|番号|手首/, ['番号は、本体の左手首に書いてありました。本体がないので、もうわかりません。']],
+    [/購入日|保証書|シミ|しみ|汚れ|いつ買|いつ購入|コーヒー/, ['すみません、保証書にコーヒーをこぼしてしまいまして。買ったときのレシートも、一緒に入れてあります。']],
+    [/レシート|領収書/, ['入っていませんでしたか。封筒の中を、もう一度見てみてください。']],
+    [/書き込|メモ|落書き|塗りつぶ|黒く|消して/, ['すみません。読むのに支障はないと思います。']],
+    [/ハンコ|はんこ|印鑑|受領印/, ['荷物を受け取るときの、いつもの物です。']],
+    [/廃棄|捨て(た|まし)|処分/, ['……小春を、ですか。']],
+    [/紛失|捜索|届け出|届出/, ['紛失届を出すと、会社の方が探してくれるそうです。出してくれたら、うれしいです。']],
+    [/前の持ち主|持ち主変更|名義|手続き/, ['手続きは、サポート窓口でできますよ。', 'もしかして、本体が見つかったんですか？']],
+    [/洗脳|会社|製造元|ひとづくり|メーカー|サポート|窓口/, ['とても親切な会社ですよ。預けて7日で、別の人みたいになって帰ってきました。']],
+    [/ブラウス|切り取|丸く|シャツ/, ['ブラウスは、もともと6枚ありました。1枚はだめになったので、捨てました。']],
+    [/刺しゅう|刺繍|ししゅう|刺しゅ|縫|ぬいもの|裁縫|手芸|針|糸/, ['縫い物はさせていません。説明書で止められていますので。']],
+    [/ブローチ|黄色い花|ミモザ|お皿|小皿|アイコン/, ['アイコンに写っている物ですか。小春が最初から持っていた物です。']],
+    [/最初から|はじめから|初めから|もともと|元々|持ち物|所持品|持っていた|持ってきた|預か|形見|遺品|残っている物|残っているもの/, ['1つだけ残してあります。見せるほどの物ではありませんよ。']],
+    [/本当の名前|本名|(以前|前|昔|元)の名前|別の名前|旧姓|名前/, ['小春は小春ですよ。前の名前は、もう忘れました。持ち物も、ほとんど処分しましたし。']],
+    [/補助錠|鍵|カギ|ネジ|ねじ|施錠|外に出|抜け出|どうやって(出|逃)|脱出/, ['補助錠は、毎晩掛けていました。朝見たら、ネジが内側から外されていたんです。']],
+    [/センサー|リストバンド|時計|バンド/, ['もう付ける相手がいませんので。']],
+    [/ばんそうこう|絆創膏|けが|怪我|指/, ['お皿で切ったと言っていました。そそっかしいところも、かわいかったです。']],
+    [/マグ|カップ|ペア|ハート/, ['2人で使うために買いました。もう1個は、私が毎日使っています。']],
+    [/ワンピース|ドレス/, ['いつか2人で出かけるときに、と思っていました。']],
+    [/コート|リュック|靴|カード|買い物|明細|量販店|お金/, ['身に覚えのない買い物が、いくつかありました。カードはもう止めました。']],
+    [/夜中|深夜|夜|寝て|睡眠|眠/, ['夜は、いつもぐっすり眠っていたはずです。']],
+    [/アプリ|体温|みまもり|見守り|記録/, ['アプリでは、最後の日も、ずっと寝ていたことになっています。故障だと思います。']],
+    [/カメラ|盗撮|監視/, ['見守りです。家族なら、普通のことですよ。']],
+    [/鼻歌|歌/, ['教えていない歌を、うたうようになりました。注意すると、やめてくれました。']],
+    [/左手|左利き|右利き|利き手/, ['何度直しても、すぐ左手を使おうとするんです。']],
+    [/ただいま|おかえり/, ['いい言葉ですね。毎日、聞いていました。']],
+    [/人間|本物の人|実在|人です|人なん|人じゃ|人でしょ|生きて|生身/, ['小春ですよ。']],
+    [/誰|だれ|どんな人|どんな子|どういう人|性格/, ['小春は、おだやかで、よく気がつく、いい子でした。']],
+    [/猫|ねこ|ネコ|犬|ペット|動物/, ['飼っていません。小春がいましたので。']],
+    [/花|植物|庭/, ['花の名前には、くわしくありません。']],
+    [/かわい|可愛|きれい|美人|写真|見た目|顔/, ['ええ、とてもかわいかったです。みんな同じ顔に見えると言う人もいますが、うちの小春は特別です。']],
+    [/好き(です|だ|でし)|愛し|恋人|彼女|妻|結婚|付き合/, ['もちろん、大切にしていました。']],
+    [/出会|知り合|どこで(買|見つ|出)|きっかけ|連れて/, ['会社に、お願いしたんです。それからは、ずっと一緒でした。']],
+    [/元気(でし|だっ)|健康|病気/, ['ええ、元気でした。家事も、休まずしてくれました。']],
+    [/傷|きず|状態|動作/, ['写真のとおりです。気になる所は、ありませんよ。']],
+    [/作って|作った|つくって|手作り|内職/, ['家事のほかには、何もさせていません。']],
+    [/会ったこと|覚えて(い)?ますか/, ['さあ、どうでしょう。']],
+    [/5月|最後の日|最後に|あの日/, ['いつもどおりの1日でした。おやすみを言って、それきりです。']],
+    [/幸せ|楽し|しあわせ/, ['幸せでしたよ。小春も、毎日ありがとうと言ってくれました。']],
+    [/泣|悲し|つら|辛|かわいそう|可哀想|苦し|嫌が|いやが/, ['泣くこともありましたが、理由は聞かないようにしていました。']],
+    [/寂し|さみし|さびし|会いたい/, ['ええ。家が静かになりました。']],
+    [/反省|後悔|謝|悪いと思|罪/, ['何か、悪いことをしましたか？']],
+    [/返して|解放|自由|家に帰|帰して|帰りたい/, ['帰る家は、ここだけですよ。']],
+    [/見つけ|見つか|居場所|探し|さがし|連絡先/, ['見つけたら、必ず私に教えてください。お礼はします。']],
+    [/逃げ|家出|いなくな|消え|失踪/, ['逃げたのではありません。道に迷っているだけだと思います。']],
+    [/壊れ|故障|こわれ|症状|調子/, ['鼻歌をうたうようになって、最後は返事もしなくなりました。保証も切れていたので、あきらめました。']],
+    [/新しい|2人目|２人目|次の|もう一人|買い替え|また買/, ['まだ考えていません。うちの小春は、1人だけですので。']],
+    [/住んで|すんで|お住まい|近く|住所|最寄|近所|発送元|どこから|家はどこ/, ['近くですよ。']],
+    [/年齢|何歳|いくつ|おいくつ|仕事|職業|何をしてい(ます|る人)|男性|女性ですか|独身/, ['私のことは、どうでもいいじゃないですか。']],
+    [/家族|両親|親は|兄弟|友だち|友達/, ['家族は、小春だけでした。']],
+    [/ごはん|ご飯|料理|食べ|夕食|朝食|好物/, ['料理が上手でした。卵焼きは、少し甘いのが好きです。私が。']],
+    [/髪|かみの毛|身長|体重|サイズ/, ['標準どおりです。説明書に書いてあります。']],
+    [/記憶|思い出|忘れ|覚えて/, ['忘れてしまうほうが、幸せなこともありますよ。']],
+    [/趣味|好きな(もの|物|こと)/, ['小春と過ごすことでした。']],
+    [/天気|暑い|寒い|雨|元気ですか|調子はどう/, ['おかげさまで。小春がいたころのほうが、よかったですけどね。']],
+    [/なぜ|どうして|なんで|何で|理由/, ['もう必要なくなったからです。']],
+    [/説明書|取説|トリセツ|使い(かた|方)|読め|読みにく|ページ/, ['書いてあるとおりにすれば、だいじょうぶです。私は、そうしました。']],
+    [/返品|返金|キャンセル|いらない|要らない/, ['返品はご遠慮くださいと、書いておいたはずです。']],
+    [/値下げ|安く|値段|高い|円|送料|まとめ買い|売って|ゆずって|譲って|購入したい|買いたい|買います/, ['出品している物でしたら、そのままご購入ください。']],
+    [/出品|片付け|整理|ほかに(も|は)|他に(も|は)/, ['まだ片付けの途中です。']],
+    [/評価|レビュー/, ['ありがとうございます。良い評価を、お願いいたします。']],
+    [/遅い|早く|返事|返信|既読|無視/, ['すみません。小春のことを考えていました。']],
+    [/発送|配送|追跡|梱包|封筒|いつ届/, ['もうお届けが済んでいるはずです。']],
+    [/怖|こわ|恐|ホラー|気持ち悪|気味|やば|異常|おかしい|変です|変だ|狂/, ['何がでしょうか。']],
+    [/うそ|嘘|ウソ|だまし|騙|本当ですか|ほんとですか|本当に/, ['うそは、ついていません。']],
+    [/秘密|隠し|かくし|言えない/, ['隠していることは、何もありませんよ。']],
+    [/助けて|たすけて|やめて|許し/, ['小春も、最初はそう言っていました。']],
+    [/おやすみ/, ['おやすみなさい。戸締まりは、忘れずに。']],
+    [/ありがとう|感謝|届き|届いた|受け取|助かり/, ['よかったです。大切にしてあげてください。']],
+    [/ごめん|すみません|申し訳|失礼/, ['いえ、お気になさらず。']],
+    [/こんにちは|こんばんは|おはよう|はじめまして|初めまして|よろしく|もしもし|やあ|ハロー|hello|hi$/, ['こちらこそ、よろしくお願いいたします。']],
+    [/さようなら|さよなら|バイバイ|またね|もういい$|終わります|終わりです/, ['またいつでも、小春のことを聞いてください。']],
+    [/^(はい|うん|ええ|そうです|了解|わかりました|分かりました|なるほど|ok|okay|おけ)/, ['はい。']],
+    [/^(いいえ|いや|ちがい|違い|いえ|ううん)/, ['そうですか。']],
+    [/本体|小春はどこ|どこに|小春さん|小春/, ['本体は、もう手元にありません。5月の終わりに、朝起きたらいなくなっていました。']],
+    [/^[a-z0-9 .,!?'-]+$/, ['すみません、日本語でお願いします。']]
+  ];
+  others = ["すみません、もう少しくわしく教えていただけますか。", "そういうことは、聞かれたことがありませんでした。", "小春のことなら、お答えできるんですが。", "……すみません、小春のことを考えていました。", "それは、私にはわかりかねます。", "説明書のことでしょうか。", "小春なら、なんと答えたでしょうね。", "すみません、うまく読み取れませんでした。"];
+  timers = [];
+  box = null;
+  boxRef = (el) => { this.box = el; };
+  componentDidUpdate() { if (this.box) this.box.scrollTop = this.box.scrollHeight; }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  reply(text) {
+    const x = text.normalize('NFKC').trim().toLowerCase();
+    const s = this.state, n = s.n + 1;
+    let out, hit = null, topic = '';
+    // 「1つだけ残してあります」のすぐあとに、それが何かを聞かれたとき
+    if (s.topic === 'keep' && /何|なに|どんな|それ|見せ|見たい|みたい|教え|気にな|もの|物|ほしい|欲しい|ください|譲|売/.test(x) && !/名前|番号|ブローチ/.test(x)) out = ['古いブローチですよ。'];
+    else {
+      hit = this.rules.find(([re]) => re.test(x));
+      out = hit ? hit[1].slice() : [this.others[s.miss % this.others.length]];
+      if (out[0].startsWith('1つだけ残して')) topic = 'keep';
+      if (out.some((l) => l.item)) { if (s.listed) out = ['先ほど出品しましたよ。']; else this.setState({ listed: true }); }
+    }
+    const extra = n >= 4 && !s.hinted;
+    if (extra) out.push('そういえば、お届け先を拝見しました。うちから歩いて行ける距離なんですね。');
+    this.setState({ n, topic, miss: s.miss + (hit || topic || out[0] === '古いブローチですよ。' ? 0 : 1), hinted: s.hinted || extra });
+    return out;
+  }
+  post(text) {
+    const t = text.trim();
+    if (!t || this.state.typing) return;
+    const out = this.reply(t);
+    this.setState({ q: '', typing: true, msgs: [...this.state.msgs, { k: 'me', t, at: '既読' }] });
+    out.forEach((line, i) => {
+      this.timers.push(setTimeout(() => {
+        this.setState({ typing: i < out.length - 1, msgs: [...this.state.msgs, { k: 'them', t: line.t || line, item: !!line.item, at: 'たった今' }] });
+      }, 1300 + i * 1900));
+    });
+  }
+  renderVals() { const { q, msgs, typing } = this.state;
+    return { q, typing, boxRef: this.boxRef,
+      msgs: msgs.map((m) => ({ t: m.t, at: m.at || '', link: !!m.link, item: !!m.item, sys: m.k === 'sys', them: m.k === 'them', me: m.k === 'me' })),
+      chips: ['本体はどこにありますか？', '個体番号がわかりません', '購入日が読めません', '小春さんは人間ですか？'].map((t) => ({ t, pick: () => this.post(t) })),
+      onQ: (e) => this.setState({ q: e.target.value }),
+      send: (e) => { e.preventDefault(); this.post(q); } }; }
+} },
+{ tree: [["div",{"style":"width: 100%; height: 100vh; height: 100dvh; box-sizing: border-box; background: #ffffff; color: #23282a; font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.65; display: flex; flex-direction: column; overflow: hidden"},[["header",{"style":"flex: none; height: 54px; box-sizing: border-box; padding: 0 16px 0 4px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e4e8e6"},[["a",{"href":"../../furima/","aria-label":"商品ページに戻る","style":"width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"},[["svg",{"width":"22","height":"22","viewBox":"0 0 24 24","fill":"none","stroke":"#23282a","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M15 5l-7 7 7 7"},[]]]]]],["h1",{"style":"margin: 0; font-size: 16px; font-weight: 700"},["取引画面"]]]],["section",{"style":"flex: none; padding: 10px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e4e8e6"},[["img",{"src":"../../a/db3bb3a6e0.jpg","alt":"赤木小春の取扱説明書の表紙","style":"flex: none; width: 52px; height: 52px; border-radius: 6px; display: block; object-fit: cover"},[]],["div",{"style":"flex: 1; min-width: 0; line-height: 1.45"},[["div",{"style":"font-weight: 700"},["赤木小春　取扱説明書"]],["div",{"style":"font-size: 13px; color: #59635f"},["¥300　送料込み"]]]],["span",{"style":"padding: 2px 10px; border-radius: 12px; background: #fbe9a9; font-size: 12px; font-weight: 700"},["評価待ち"]]]],["div",{"ref":"{{ boxRef }}","tabindex":"0","role":"log","aria-label":"取引メッセージ","style":"flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 18px; background: #f1f4f2; display: flex; flex-direction: column; gap: 12px"},[["sc-for",{"list":"{{ msgs }}","as":"m"},[["sc-if",{"value":"{{ m.sys }}"},[["div",{"style":"align-self: center; padding: 3px 14px; border-radius: 12px; background: #dde4e0; font-size: 12px"},["{{ m.t }}"]]]],["sc-if",{"value":"{{ m.them }}"},[["div",{"style":"display: flex; align-items: flex-start; gap: 8px"},[["img",{"src":"../../a/8deabbb93f.jpg","alt":"","style":"flex: none; width: 36px; height: 36px; border-radius: 50%; display: block; object-fit: cover"},[]],["div",{"style":"max-width: 262px"},[["div",{"style":"padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: #ffffff"},["{{ m.t }}",["sc-if",{"value":"{{ m.item }}"},[["a",{"href":"../../furima/shuppinsha/","style":"margin-top: 8px; padding: 8px; border: 1px solid #b9c4bf; border-radius: 8px; display: flex; align-items: center; gap: 10px; color: #23282a; text-decoration: none; line-height: 1.5"},[["img",{"src":"../../a/c909ebdf7b.jpg","alt":"黄色い花の刺しゅうブローチ","style":"flex: none; width: 52px; height: 52px; border-radius: 6px; display: block; object-fit: cover"},[]],["span",{},[["span",{"style":"display: block; font-size: 12px; color: #1b6148; font-weight: 700"},["新しい出品"]],["span",{"style":"display: block; font-size: 14px; font-weight: 700"},["刺しゅうブローチ"]]]]]]]],["sc-if",{"value":"{{ m.link }}"},[["a",{"href":"../../shitsumon/","style":"margin-top: 8px; padding: 10px 12px; border: 1px solid #b9c4bf; border-radius: 8px; display: block; color: #23282a; text-decoration: none; line-height: 1.5"},[["span",{"style":"display: block; font-size: 14px; font-weight: 700; color: #1a4fb5; text-decoration: underline"},["「赤木小春」の質問一覧"]],["span",{"style":"display: block; font-size: 12px; color: #59635f"},["おしえて質問箱"]]]]]]]],["div",{"style":"margin-top: 2px; font-size: 11px; color: #59635f"},["{{ m.at }}"]]]]]]]],["sc-if",{"value":"{{ m.me }}"},[["div",{"style":"align-self: flex-end; max-width: 270px; display: flex; flex-direction: column; align-items: flex-end"},[["div",{"style":"padding: 9px 13px; border-radius: 14px 4px 14px 14px; background: #1b6148; color: #ffffff; overflow-wrap: anywhere"},["{{ m.t }}"]],["div",{"style":"margin-top: 2px; font-size: 11px; color: #59635f"},["{{ m.at }}"]]]]]]]],["sc-if",{"value":"{{ typing }}"},[["div",{"style":"display: flex; align-items: center; gap: 8px"},[["img",{"src":"../../a/8deabbb93f.jpg","alt":"","style":"flex: none; width: 36px; height: 36px; border-radius: 50%; display: block; object-fit: cover"},[]],["div",{"style":"padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: #ffffff; font-size: 13px; color: #59635f"},["入力しています…"]]]]]]]],["div",{"style":"flex: none; padding: 10px 0 12px; border-top: 1px solid #e4e8e6; background: #ffffff"},[["div",{"aria-label":"よく使う文","style":"padding: 0 12px 10px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none"},[["sc-for",{"list":"{{ chips }}","as":"c"},[["button",{"type":"button","onClick":"{{ c.pick }}","style":"flex: none; min-height: 44px; padding: 0 14px; border: 1px solid #1b6148; border-radius: 22px; background: #ffffff; color: #1b6148; font: inherit; font-size: 13px; cursor: pointer"},["{{ c.t }}"]]]]]],["form",{"onSubmit":"{{ send }}","style":"margin: 0; padding: 0 12px; display: flex; gap: 8px"},[["input",{"type":"text","autocomplete":"off","aria-label":"メッセージ","placeholder":"取引メッセージを入力","value":"{{ q }}","onChange":"{{ onQ }}","style":"flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #87938e; border-radius: 23px; background: #ffffff; color: #23282a; font: inherit; font-size: 16px"},[]],["button",{"type":"submit","style":"flex: none; width: 66px; height: 46px; border: 0; border-radius: 23px; background: #1b6148; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer"},["送信"]]]]]]]]], make: () => class Component extends DCLogic {
+  state = { q: '', topic: '', listed: false, typing: false, n: 0, miss: 0, hinted: false, msgs: [
+    { k: 'sys', t: '6月3日　商品が購入されました' },
+    { k: 'them', t: 'ご購入ありがとうございます。明日、発送いたします。', at: '6/3 21:14' },
+    { k: 'me', t: 'よろしくお願いします。', at: '6/3 21:20　既読' },
+    { k: 'them', t: '本日発送しました。古い物ですが、ご了承ください。', at: '6/4 9:02' },
+    { k: 'sys', t: '6月6日　商品が届きました' },
+    { k: 'them', t: '無事に届きましたでしょうか。お手すきのときに、受け取り評価をお願いいたします。', at: '6/6 20:31' }
+  ] };
+  rules = [
+    [/^[\s。、.,!！?？…ー〜~・wｗ笑草]+$/, ['……。']],
+    [/質問箱|人違い|さば缶|知恵袋/, ['何のことでしょうか。']],
+    [/望月|もちづき|徹|てつさん|とおるさん/, ['……どうして、その名前を。', '説明書のことだけ、お答えします。']],
+    [/しおり|シオリ|栞|水沢/, ['……その名前、どこで知りましたか。', '小春から、連絡があったんですか。']],
+    [/はなうた|鼻歌の庭|花唄/, ['聞いたことがありません。']],
+    [/死ね|殺す|くたばれ|ばか|バカ|馬鹿|アホ|あほ|最低|クズ|くず|きもい|キモい|キモ|変態|サイコ/, ['そういう言葉は、小春には聞かせられませんね。']],
+    [/殺し|死ん|亡くな|遺体|埋め/, ['いいえ、元気でした。返事をしなくなっただけです。']],
+    [/警察|通報|犯罪|誘拐|監禁|訴え|逮捕|弁護士/, ['説明書のことで、ですか？']],
+    [/ヒント|答え|正解|謎|なぞ|クリア|ネタバレ|次は何|詰ん/, ['何の話でしょうか。']],
+    [/ai|人工知能|ロボット|アンドロイド|機械|ボット|自動返信/, ['いいえ。小春も、私も、ちがいます。']],
+    [/あなたは(だれ|誰|何者)|何者|自己紹介/, ['ただの出品者です。']],
+    [/(あなた|まんげつ(さん)?|出品者|(前の)?持ち主|登録した?)(さん|様)?の?(お)?名前|登録名|名字|苗字|お名前/, ['すみません、名前はお伝えできません。']],
+    [/電話|line|ライン|メールアド|sns|会えま|会って|会いましょう|直接/, ['やりとりは、このメッセージだけでお願いします。']],
+    [/qr|サイト|リンク|url/, ['会社のページだと思います。']],
+    [/(アプリ|ログイン).*(入れ|入り|はいれ|できない|できませ|わから)/, ['私はもう使っていませんので、わかりません。']],
+    [/持ち主は?(だれ|誰|どなた)/, ['私です。']],
+    [/(小春|しおり|本体|本人)?.*(見つけ(た|まし)|見つかりました|連絡が(あ|き|来)|メッセージが(き|来)|会いました)/, ['どこでですか。', '今、どこにいるんですか。']],
+    [/本体を(売|ゆず|譲|くだ)|小春(さん)?を(売|ゆず|譲)/, ['本体は、もう手元にありません。あれば、手放したりしません。']],
+    [/保証|修理/, ['保証は、4月に切れてしまいました。']],
+    [/まんげつ|満月|お月/, ['きれいな名前でしょう。気に入っています。']],
+    [/合言葉|合い言葉|パスワード|暗証/, ['設定が終わった日に、登録したはずです。']],
+    [/個体番号|製造番号|番号|手首/, ['番号は、本体の左手首に書いてありました。本体がないので、もうわかりません。']],
+    [/購入日|保証書|シミ|しみ|汚れ|いつ買|いつ購入|コーヒー/, ['すみません、保証書にコーヒーをこぼしてしまいまして。買ったときのレシートも、一緒に入れてあります。']],
+    [/レシート|領収書/, ['入っていませんでしたか。封筒の中を、もう一度見てみてください。']],
+    [/書き込|メモ|落書き|塗りつぶ|黒く|消して/, ['すみません。読むのに支障はないと思います。']],
+    [/ハンコ|はんこ|印鑑|受領印/, ['荷物を受け取るときの、いつもの物です。']],
+    [/廃棄|捨て(た|まし)|処分/, ['……小春を、ですか。']],
+    [/紛失|捜索|届け出|届出/, ['紛失届を出すと、会社の方が探してくれるそうです。出してくれたら、うれしいです。']],
+    [/前の持ち主|持ち主変更|名義|手続き/, ['手続きは、サポート窓口でできますよ。', 'もしかして、本体が見つかったんですか？']],
+    [/洗脳|会社|製造元|ひとづくり|メーカー|サポート|窓口/, ['とても親切な会社ですよ。預けて7日で、別の人みたいになって帰ってきました。']],
+    [/ブラウス|切り取|丸く|シャツ/, ['ブラウスは、もともと6枚ありました。1枚はだめになったので、捨てました。']],
+    [/刺しゅう|刺繍|ししゅう|刺しゅ|縫|ぬいもの|裁縫|手芸|針|糸/, ['刺しゅうなんて、教えていませんが……。', 'そういえば、最初から持っていたブローチが、刺しゅうでした。', '取り上げると暴れるので、見える所に置いていました。もう必要ないので、出品しておきますね。', { t: '出品しました。よろしければどうぞ。', item: true }]],
+    [/ブローチ|黄色い花|ミモザ|お皿|小皿|アイコン/, ['アイコンに写っている物ですか。小春が最初から持っていた物です。', '取り上げると暴れるので、見える所に置いていました。もう必要ないので、出品しておきますね。', { t: '出品しました。よろしければどうぞ。', item: true }]],
+    [/最初から|はじめから|初めから|もともと|元々|持ち物|所持品|持っていた|持ってきた|預か|形見|遺品|残っている物|残っているもの/, ['1つだけ残してあります。見せるほどの物ではありませんよ。']],
+    [/本当の名前|本名|(以前|前|昔|元)の名前|別の名前|旧姓|名前/, ['小春は小春ですよ。前の名前は、もう忘れました。持ち物も、ほとんど処分しましたし。']],
+    [/補助錠|鍵|カギ|ネジ|ねじ|施錠|外に出|抜け出|どうやって(出|逃)|脱出/, ['補助錠は、毎晩掛けていました。朝見たら、ネジが内側から外されていたんです。']],
+    [/センサー|リストバンド|時計|バンド/, ['もう付ける相手がいませんので。']],
+    [/ばんそうこう|絆創膏|けが|怪我|指/, ['お皿で切ったと言っていました。そそっかしいところも、かわいかったです。']],
+    [/マグ|カップ|ペア|ハート/, ['2人で使うために買いました。もう1個は、私が毎日使っています。']],
+    [/ワンピース|ドレス/, ['いつか2人で出かけるときに、と思っていました。']],
+    [/コート|リュック|靴|カード|買い物|明細|量販店|お金/, ['身に覚えのない買い物が、いくつかありました。カードはもう止めました。']],
+    [/夜中|深夜|夜|寝て|睡眠|眠/, ['夜は、いつもぐっすり眠っていたはずです。']],
+    [/アプリ|体温|みまもり|見守り|記録/, ['アプリでは、最後の日も、ずっと寝ていたことになっています。故障だと思います。']],
+    [/カメラ|盗撮|監視/, ['見守りです。家族なら、普通のことですよ。']],
+    [/鼻歌|歌/, ['教えていない歌を、うたうようになりました。注意すると、やめてくれました。']],
+    [/左手|左利き|右利き|利き手/, ['何度直しても、すぐ左手を使おうとするんです。']],
+    [/ただいま|おかえり/, ['いい言葉ですね。毎日、聞いていました。']],
+    [/人間|本物の人|実在|人です|人なん|人じゃ|人でしょ|生きて|生身/, ['小春ですよ。']],
+    [/誰|だれ|どんな人|どんな子|どういう人|性格/, ['小春は、おだやかで、よく気がつく、いい子でした。']],
+    [/猫|ねこ|ネコ|犬|ペット|動物/, ['飼っていません。小春がいましたので。']],
+    [/花|植物|庭/, ['花の名前には、くわしくありません。']],
+    [/かわい|可愛|きれい|美人|写真|見た目|顔/, ['ええ、とてもかわいかったです。みんな同じ顔に見えると言う人もいますが、うちの小春は特別です。']],
+    [/好き(です|だ|でし)|愛し|恋人|彼女|妻|結婚|付き合/, ['もちろん、大切にしていました。']],
+    [/出会|知り合|どこで(買|見つ|出)|きっかけ|連れて/, ['会社に、お願いしたんです。それからは、ずっと一緒でした。']],
+    [/元気(でし|だっ)|健康|病気/, ['ええ、元気でした。家事も、休まずしてくれました。']],
+    [/傷|きず|状態|動作/, ['写真のとおりです。気になる所は、ありませんよ。']],
+    [/作って|作った|つくって|手作り|内職/, ['家事のほかには、何もさせていません。']],
+    [/会ったこと|覚えて(い)?ますか/, ['さあ、どうでしょう。']],
+    [/5月|最後の日|最後に|あの日/, ['いつもどおりの1日でした。おやすみを言って、それきりです。']],
+    [/幸せ|楽し|しあわせ/, ['幸せでしたよ。小春も、毎日ありがとうと言ってくれました。']],
+    [/泣|悲し|つら|辛|かわいそう|可哀想|苦し|嫌が|いやが/, ['泣くこともありましたが、理由は聞かないようにしていました。']],
+    [/寂し|さみし|さびし|会いたい/, ['ええ。家が静かになりました。']],
+    [/反省|後悔|謝|悪いと思|罪/, ['何か、悪いことをしましたか？']],
+    [/返して|解放|自由|家に帰|帰して|帰りたい/, ['帰る家は、ここだけですよ。']],
+    [/見つけ|見つか|居場所|探し|さがし|連絡先/, ['見つけたら、必ず私に教えてください。お礼はします。']],
+    [/逃げ|家出|いなくな|消え|失踪/, ['逃げたのではありません。道に迷っているだけだと思います。']],
+    [/壊れ|故障|こわれ|症状|調子/, ['鼻歌をうたうようになって、最後は返事もしなくなりました。保証も切れていたので、あきらめました。']],
+    [/新しい|2人目|２人目|次の|もう一人|買い替え|また買/, ['まだ考えていません。うちの小春は、1人だけですので。']],
+    [/住んで|すんで|お住まい|近く|住所|最寄|近所|発送元|どこから|家はどこ/, ['近くですよ。']],
+    [/年齢|何歳|いくつ|おいくつ|仕事|職業|何をしてい(ます|る人)|男性|女性ですか|独身/, ['私のことは、どうでもいいじゃないですか。']],
+    [/家族|両親|親は|兄弟|友だち|友達/, ['家族は、小春だけでした。']],
+    [/ごはん|ご飯|料理|食べ|夕食|朝食|好物/, ['料理が上手でした。卵焼きは、少し甘いのが好きです。私が。']],
+    [/髪|かみの毛|身長|体重|サイズ/, ['標準どおりです。説明書に書いてあります。']],
+    [/記憶|思い出|忘れ|覚えて/, ['忘れてしまうほうが、幸せなこともありますよ。']],
+    [/趣味|好きな(もの|物|こと)/, ['小春と過ごすことでした。']],
+    [/天気|暑い|寒い|雨|元気ですか|調子はどう/, ['おかげさまで。小春がいたころのほうが、よかったですけどね。']],
+    [/なぜ|どうして|なんで|何で|理由/, ['もう必要なくなったからです。']],
+    [/説明書|取説|トリセツ|使い(かた|方)|読め|読みにく|ページ/, ['書いてあるとおりにすれば、だいじょうぶです。私は、そうしました。']],
+    [/返品|返金|キャンセル|いらない|要らない/, ['返品はご遠慮くださいと、書いておいたはずです。']],
+    [/値下げ|安く|値段|高い|円|送料|まとめ買い|売って|ゆずって|譲って|購入したい|買いたい|買います/, ['出品している物でしたら、そのままご購入ください。']],
+    [/出品|片付け|整理|ほかに(も|は)|他に(も|は)/, ['まだ片付けの途中です。']],
+    [/評価|レビュー/, ['ありがとうございます。良い評価を、お願いいたします。']],
+    [/遅い|早く|返事|返信|既読|無視/, ['すみません。小春のことを考えていました。']],
+    [/発送|配送|追跡|梱包|封筒|いつ届/, ['もうお届けが済んでいるはずです。']],
+    [/怖|こわ|恐|ホラー|気持ち悪|気味|やば|異常|おかしい|変です|変だ|狂/, ['何がでしょうか。']],
+    [/うそ|嘘|ウソ|だまし|騙|本当ですか|ほんとですか|本当に/, ['うそは、ついていません。']],
+    [/秘密|隠し|かくし|言えない/, ['隠していることは、何もありませんよ。']],
+    [/助けて|たすけて|やめて|許し/, ['小春も、最初はそう言っていました。']],
+    [/おやすみ/, ['おやすみなさい。戸締まりは、忘れずに。']],
+    [/ありがとう|感謝|届き|届いた|受け取|助かり/, ['よかったです。大切にしてあげてください。']],
+    [/ごめん|すみません|申し訳|失礼/, ['いえ、お気になさらず。']],
+    [/こんにちは|こんばんは|おはよう|はじめまして|初めまして|よろしく|もしもし|やあ|ハロー|hello|hi$/, ['こちらこそ、よろしくお願いいたします。']],
+    [/さようなら|さよなら|バイバイ|またね|もういい$|終わります|終わりです/, ['またいつでも、小春のことを聞いてください。']],
+    [/^(はい|うん|ええ|そうです|了解|わかりました|分かりました|なるほど|ok|okay|おけ)/, ['はい。']],
+    [/^(いいえ|いや|ちがい|違い|いえ|ううん)/, ['そうですか。']],
+    [/本体|小春はどこ|どこに|小春さん|小春/, ['本体は、もう手元にありません。5月の終わりに、朝起きたらいなくなっていました。']],
+    [/^[a-z0-9 .,!?'-]+$/, ['すみません、日本語でお願いします。']]
+  ];
+  others = ["すみません、もう少しくわしく教えていただけますか。", "そういうことは、聞かれたことがありませんでした。", "小春のことなら、お答えできるんですが。", "……すみません、小春のことを考えていました。", "それは、私にはわかりかねます。", "説明書のことでしょうか。", "小春なら、なんと答えたでしょうね。", "すみません、うまく読み取れませんでした。"];
+  timers = [];
+  box = null;
+  boxRef = (el) => { this.box = el; };
+  componentDidUpdate() { if (this.box) this.box.scrollTop = this.box.scrollHeight; }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  reply(text) {
+    const x = text.normalize('NFKC').trim().toLowerCase();
+    const s = this.state, n = s.n + 1;
+    let out, hit = null, topic = '';
+    // 「1つだけ残してあります」のすぐあとに、それが何かを聞かれたとき
+    if (s.topic === 'keep' && /何|なに|どんな|それ|見せ|見たい|みたい|教え|気にな|もの|物|ほしい|欲しい|ください|譲|売/.test(x) && !/名前|番号|ブローチ/.test(x)) out = ['古いブローチですよ。'];
+    else {
+      hit = this.rules.find(([re]) => re.test(x));
+      out = hit ? hit[1].slice() : [this.others[s.miss % this.others.length]];
+      if (out[0].startsWith('1つだけ残して')) topic = 'keep';
+      if (out.some((l) => l.item)) { if (s.listed) out = ['先ほど出品しましたよ。']; else this.setState({ listed: true }); }
+    }
+    const extra = n >= 4 && !s.hinted;
+    if (extra) out.push('そういえば、お届け先を拝見しました。うちから歩いて行ける距離なんですね。');
+    this.setState({ n, topic, miss: s.miss + (hit || topic || out[0] === '古いブローチですよ。' ? 0 : 1), hinted: s.hinted || extra });
+    return out;
+  }
+  post(text) {
+    const t = text.trim();
+    if (!t || this.state.typing) return;
+    const out = this.reply(t);
+    this.setState({ q: '', typing: true, msgs: [...this.state.msgs, { k: 'me', t, at: '既読' }] });
+    out.forEach((line, i) => {
+      this.timers.push(setTimeout(() => {
+        this.setState({ typing: i < out.length - 1, msgs: [...this.state.msgs, { k: 'them', t: line.t || line, item: !!line.item, at: 'たった今' }] });
+      }, 1300 + i * 1900));
+    });
+  }
+  renderVals() { const { q, msgs, typing } = this.state;
+    return { q, typing, boxRef: this.boxRef,
+      msgs: msgs.map((m) => ({ t: m.t, at: m.at || '', link: !!m.link, item: !!m.item, sys: m.k === 'sys', them: m.k === 'them', me: m.k === 'me' })),
+      chips: ['小春さんは人間ですか？', 'どんな人でしたか？', '返品できますか？'].map((t) => ({ t, pick: () => this.post(t) })),
+      onQ: (e) => this.setState({ q: e.target.value }),
+      send: (e) => { e.preventDefault(); this.post(q); } }; }
+} }], { pick: (g) => g.owner ? 1 : 0, init: tradeInit, after: tradeAfter });
+</script>
+<script>(function(){const g=K.g;if(!g.freed||g.seen)return;document.body.insertAdjacentHTML('beforeend',`<a href="../../furima/hanauta/" style="position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:440px;box-sizing:border-box;top:10px;z-index:9;padding:12px 14px;border-radius:18px;background:#23282a;color:#fff;display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1.5;font-family:'Noto Sans JP',sans-serif"><img src="../../a/icon-furima.svg" alt="" width="38" height="38"><span><span style="display:block;font-size:12px">なんでもフリマ　たった今</span><span style="display:block;font-size:14px;font-weight:700">「はなうたの庭」さんが、新しい商品を出品しました</span></span></a>`)})()</script>
+</body>
+</html>
