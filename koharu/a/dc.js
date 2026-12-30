@@ -4,7 +4,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
   window.K = {
     get g() { return load(); },
-    set: function (o) { var g = Object.assign(load(), o); mem = g; if (seen) for (var k in o) if (k in seen) seen[k] = JSON.stringify(g[k]); try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} },
+    set: function (o) { var g = Object.assign(load(), o); mem = g; if (seen) for (var k in o) if (k in seen) seen[k] = JSON.stringify(g[k]); try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} if (window.onK) window.onK(); },
     clear: function () { mem = {}; try { localStorage.removeItem(KEY); } catch (e) {} }
   };
   window.DCLogic = class { constructor() { this.state = {}; } setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); queue(this); } };

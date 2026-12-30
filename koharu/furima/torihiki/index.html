@@ -19,11 +19,14 @@ html{background:#e8ebee;-webkit-text-size-adjust:100%}#app{max-width:480px;margi
 <body>
 <div id="app"></div>
 <noscript><p style="padding: 24px 16px">このページを見るには、JavaScriptをオンにしてください。</p></noscript>
-<script src="../../a/dc.js?3870c19a"></script>
+<script src="../../a/dc.js?b0fad689"></script>
 <script>
 
 function tradeInit(c, g) {
   const t = g.trade; if (t) { Object.assign(c.state, t); c.state.msgs = t.msgs.concat(t.wait || []); c.state.wait = []; }
+  // 持ち主変更のあと、はじめて開いたときに1通届く
+  if (g.owner && !c.state.msgs.some((m) => m.co)) c.state.msgs = c.state.msgs.concat({ k: 'them', co: true, t: '会社から、小春の持ち主が変わったと連絡がありました。……あなたですか。', at: 'たった今' });
+  if (g.owner && !g.told) K.set({ told: true });
   c.state.q = ''; c.state.typing = false;
   c.post = function (text) {
     const t = text.trim(); if (!t || c.state.typing) return;
@@ -81,7 +84,7 @@ dcStart([{ tree: [["div",{"style":"width: 100%; height: 100vh; height: 100dvh; b
     [/洗脳|会社|製造元|ひとづくり|メーカー|サポート|窓口/, ['とても親切な会社ですよ。預けて7日で、別の人みたいになって帰ってきました。']],
     [/ブラウス|切り取|丸く|シャツ/, ['ブラウスは、もともと6枚ありました。1枚はだめになったので、捨てました。']],
     [/刺しゅう|刺繍|ししゅう|刺しゅ|縫|ぬいもの|裁縫|手芸|針|糸/, ['縫い物はさせていません。説明書で止められていますので。']],
-    [/ブローチ|黄色い花|ミモザ|お皿|小皿|アイコン/, ['アイコンに写っている物ですか。小春が最初から持っていた物です。']],
+    [/ブローチ|黄色い花|ミモザ|お皿|小皿|アイコン/, ['アイコンに写っている物ですか。小春が最初から持っていた物です。', '小春の持ち主でない方には、お譲りできません。']],
     [/最初から|はじめから|初めから|もともと|元々|持ち物|所持品|持っていた|持ってきた|預か|形見|遺品|残っている物|残っているもの/, ['1つだけ残してあります。見せるほどの物ではありませんよ。']],
     [/本当の名前|本名|(以前|前|昔|元)の名前|別の名前|旧姓|名前/, ['小春は小春ですよ。前の名前は、もう忘れました。持ち物も、ほとんど処分しましたし。']],
     [/補助錠|鍵|カギ|ネジ|ねじ|施錠|外に出|抜け出|どうやって(出|逃)|脱出/, ['補助錠は、毎晩掛けていました。朝見たら、ネジが内側から外されていたんです。']],
@@ -162,8 +165,8 @@ dcStart([{ tree: [["div",{"style":"width: 100%; height: 100vh; height: 100dvh; b
     else {
       hit = this.rules.find(([re]) => re.test(x));
       out = hit ? hit[1].slice() : [this.others[s.miss % this.others.length]];
-      if (out[0].startsWith('1つだけ残して')) { if (s.listed) out = ['先ほど出品しましたよ。']; else topic = 'keep'; }
-      if (out.some((l) => l.item)) { if (s.listed) out = ['先ほど出品しましたよ。']; else this.setState({ listed: true }); }
+      if (out[0].startsWith('1つだけ残して')) { if (s.listed) out = [{ t: '先ほど出品しましたよ。', item: true }]; else topic = 'keep'; }
+      if (out.some((l) => l.item)) { if (s.listed) out = [{ t: '先ほど出品しましたよ。', item: true }]; else this.setState({ listed: true }); }
     }
     const extra = n >= 4 && !s.hinted;
     if (extra) out.push('そういえば、お届け先を拝見しました。うちから歩いて行ける距離なんですね。');
@@ -194,7 +197,8 @@ dcStart([{ tree: [["div",{"style":"width: 100%; height: 100vh; height: 100dvh; b
     { k: 'me', t: 'よろしくお願いします。', at: '6/3 21:20　既読' },
     { k: 'them', t: '本日発送しました。古い物ですが、ご了承ください。', at: '6/4 9:02' },
     { k: 'sys', t: '6月6日　商品が届きました' },
-    { k: 'them', t: '無事に届きましたでしょうか。お手すきのときに、受け取り評価をお願いいたします。', at: '6/6 20:31' }
+    { k: 'them', t: '無事に届きましたでしょうか。お手すきのときに、受け取り評価をお願いいたします。', at: '6/6 20:31' },
+    { k: 'them', co: true, t: '会社から、小春の持ち主が変わったと連絡がありました。……あなたですか。', at: 'たった今' }
   ] };
   rules = [
     [/^[\s。、.,!！?？…ー〜~・wｗ笑草]+$/, ['……。']],
@@ -313,8 +317,8 @@ dcStart([{ tree: [["div",{"style":"width: 100%; height: 100vh; height: 100dvh; b
     else {
       hit = this.rules.find(([re]) => re.test(x));
       out = hit ? hit[1].slice() : [this.others[s.miss % this.others.length]];
-      if (out[0].startsWith('1つだけ残して')) { if (s.listed) out = ['先ほど出品しましたよ。']; else topic = 'keep'; }
-      if (out.some((l) => l.item)) { if (s.listed) out = ['先ほど出品しましたよ。']; else this.setState({ listed: true }); }
+      if (out[0].startsWith('1つだけ残して')) { if (s.listed) out = [{ t: '先ほど出品しましたよ。', item: true }]; else topic = 'keep'; }
+      if (out.some((l) => l.item)) { if (s.listed) out = [{ t: '先ほど出品しましたよ。', item: true }]; else this.setState({ listed: true }); }
     }
     const extra = n >= 4 && !s.hinted;
     if (extra) out.push('そういえば、お届け先を拝見しました。うちから歩いて行ける距離なんですね。');
