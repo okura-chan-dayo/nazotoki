@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>えがお教団 公式サイト</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{--r:#c8201a;--c:#fcefcd;--y:#f9d038;--ink:#4a130d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--c);color:var(--ink);font:500 16px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3,.pop{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.4;margin:0}
+main{max-width:560px;margin:auto}[hidden]{display:none!important}img,svg{display:block;width:100%;height:auto}
+button,input{font:700 16px "Zen Maru Gothic",sans-serif;min-height:48px;border-radius:8px;border:2px solid var(--r);color:var(--r);background:#fffaf0;padding:8px 16px}
+input{color:var(--ink)}button{cursor:pointer}:focus-visible{outline:3px solid #1c5fa8;outline-offset:2px}
+.go{display:block;width:100%;background:var(--r);color:#fffaf0}
+.small{font-size:13px;text-align:center;margin:12px 0 0}
+.hint{margin:20px 16px 40px;border:2px dashed var(--r);border-radius:8px;padding:12px 16px}
+.hint ol{margin:0 0 10px;padding-left:1.4em}.hint button{width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.nav{display:flex;background:var(--r)}.nav button{flex:1;border:0;border-radius:0;background:none;color:#fffaf0;padding:8px 2px;font-size:15px}
+.lead{background:var(--y);padding:22px 16px;text-align:center}.lead h1{font-size:clamp(23px,7vw,34px);color:var(--r)}.lead p{margin:8px 0 0}
+.b{padding:30px 16px}.b h2{font-size:26px;color:var(--r);margin-bottom:12px}.b p{margin:0 0 12px}
+.chant{background:var(--r);color:#fffaf0;text-align:center}.chant h2{color:var(--y)}.chant .pop{font-size:40px;letter-spacing:.35em;margin-right:-.35em}
+.act{list-style:none;margin:0;padding:0}.act li{display:flex;gap:14px;padding:10px 0;border-bottom:2px dotted var(--r)}.act b{flex:none;width:5em;color:var(--r)}
+.voice{background:#ffe48a}.voice blockquote{margin:0 0 12px;background:#fffaf0;border-radius:14px;padding:12px 16px}.voice span{display:block;font-size:14px}
+.map{position:relative;border:3px solid var(--r);border-radius:8px;overflow:hidden}
+.map img{pointer-events:none;-webkit-user-select:none;user-select:none}
+#S{position:absolute;left:calc(88.8% - 22px);top:calc(95.4% - 26px);width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:transparent;font:400 18px "Dela Gothic One",sans-serif;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .9s,background .9s,color .9s}#S.on{transform:scale(1.25);background:var(--r);color:#fffaf0}
+.join{background:var(--y);text-align:center}.join .pop{font-size:44px;color:var(--r)}
+.foot{background:var(--ink);color:#fcefcd;text-align:center;padding:16px;margin:0;font-size:14px}
+</style>
+<section id="s1">
+<img src="hero.jpg" alt="えがお教団">
+<nav class="nav"><button data-go="a1">教え</button><button data-go="a2">活動</button><button data-go="a3">アクセス</button><button data-go="a4">入信</button></nav>
+<div class="lead"><h1>笑う日々を、あなたにも。</h1><p>つかれた心と体を、そっとほぐします。</p></div>
+<div class="b chant" id="a1"><h2>朝の唱和</h2><p>一文字ずつ、心をこめて。</p><p class="pop">え が お</p></div>
+<div class="b" id="a2"><h2>活動のご案内</h2><ul class="act"><li><b>毎朝</b><span>公園のそうじ</span></li><li><b>水曜日</b><span>商店街であいさつ運動</span></li><li><b>土曜日</b><span>猫のお世話</span></li><li><b>毎晩</b><span>本部で集会</span></li></ul></div>
+<div class="b voice"><h2>信者の声</h2><blockquote>長年の肩こりが、すっかり軽くなりました。<span>オオカミさん</span></blockquote><blockquote>集会のあとは、毛がふわふわです。<span>しま猫さん</span></blockquote><blockquote>冬でも、体がぽかぽかしています。<span>トナカイさん</span></blockquote></div>
+<div class="b" id="a3"><h2>アクセス</h2><p>本部はひなた沿線にあります。</p>
+<div class="map"><img src="map.jpg" alt="町の案内図。上に駅と線路、中央に公園、左に川、右に商店街、下に小屋。右下に方位記号。"><button id="S" aria-label="S">S</button></div></div>
+<div class="b join" id="a4"><h2>入信のご案内</h2><p>どなたでも歓迎します。</p><p>入信料</p><p class="pop">5円</p></div>
+<p class="foot">えがお教団 本部<br><small>これは謎解きゲームです。登場する団体は架空のものです。</small></p>
+<div class="hint"><ol id="l0"></ol><button id="b0"></button></div></section>
+
+<style>
+#s2{background:var(--ink);color:#fcefcd;min-height:100vh}.hid{padding:32px 16px}.hid h2{font-size:28px;color:var(--y)}.memo{background:#fffaf0;color:var(--ink);padding:16px;border-radius:4px;margin:16px 0 24px}.memo p{margin:0}.memo .pop{font-size:21px;color:var(--r)}
+.pay{border:3px solid var(--y);border-radius:12px;padding:18px 16px}.pay h3{font-size:22px;margin-bottom:12px}
+.pay form,.ask form{display:flex;gap:8px}.pay input,.ask input{flex:1;width:100%}.pay form button,.ask form button{flex:none;width:auto}
+.msg{min-height:58px;margin:10px 0 0}#s2 .hint{border-color:var(--y);margin-bottom:0}
+</style>
+<section id="s2" hidden><div class="hid"><h2>信者専用ページ</h2><p>ここから先は、入信された方だけがご覧になれます。</p>
+<div class="pay"><h3>入信料をお納めください</h3><form id="p"><input id="fee" aria-label="入信料" autocomplete="off" placeholder="入信料を入力"><button class="go">納める</button></form><p class="msg" id="say" aria-live="polite"></p></div></div>
+<div class="hint"><ol id="l1"></ol><button id="b1"></button></div></section>
+
+<style>.ask{padding:28px 16px 0}.ask h2{font-size:26px;color:var(--r);margin-bottom:12px}.ask .memo{margin:0 0 28px;border:2px solid var(--r)}.memo .kake{font-size:26px;text-align:center}</style>
+<section id="s3" hidden>
+<div class="ask"><h2>ようこそ、信者のみなさま</h2><p style="margin-top:0">たしかに受け取りました。本部に入る前に、掟を唱えてください。</p>
+<div class="memo"><p class="pop kake">□に入る前に、<br>身を清めよ</p></div>
+<form id="f"><input id="ans" aria-label="□に入る一文字" autocomplete="off" placeholder="□に入る一文字"><button class="go">唱える</button></form><p class="msg" id="no" aria-live="polite"></p></div>
+<div class="hint"><ol id="l2"></ol><button id="b2"></button></div></section>
+
+<style>.end{padding:22px 16px 48px}.end p{margin:0 0 14px}.end .ad2{font-size:19px;text-align:center;border:solid var(--r);border-width:4px 0;padding:8px 0;margin-bottom:20px}
+.sw{display:inline-grid;color:var(--r)}.sw i{grid-area:1/1;font-style:normal}.sw i:first-child{opacity:0;animation:e 3s}.sw i:last-child{animation:o 3s}@keyframes e{0%,60%{opacity:1}}@keyframes o{0%,60%{opacity:0;transform:translateY(-14px)}80%{opacity:1;transform:none}}
+.five{background:var(--r);color:#fffaf0;border-radius:8px;padding:18px 16px;margin:22px 0 0;border-radius:8px 8px 0 0;text-align:center}.milk{border-radius:0 0 8px 8px;margin-bottom:22px}.five p{margin:0}.end .five .pop{color:var(--y)}
+.end .pop{font-size:26px;color:var(--r)}</style>
+<section id="s4" hidden><img src="onsen.jpg" alt="のれん「えがお湯」の奥の露天風呂。教祖のひつじを囲んで、しま猫、トナカイ、オオカミ、三毛猫が笑ってお湯につかっている。">
+<div class="end"><p class="ad2">本部は<b>ひなた<span class="sw"><i>え</i><i>お</i></span>んせん</b>にあります</p><h2 class="pop" style="margin-bottom:12px">本部は、ひなた温泉でした</h2>
+<p>のれんの向こうでは、信者たちが、みんなでお湯につかって笑っていた。怪しい掟は、ただの温泉のマナーだった。</p>
+<p>教祖のひつじは、この温泉の主人だった。「ティッシュの字、湯気でにじんじゃって。すみませんねえ」</p>
+<p>「昔、店がつぶれかけたとき、たくさんの仲間に助けてもらいまして。だから入信料は、お金ではなく<b>ご恩</b>なんです。次のだれかに返してください」</p>
+<div class="five"><p>最後の掟</p><p class="pop">五、湯から上がり、<br>腰に手をあて<br>牛乳を飲むべし</p></div>
+<img class="milk" src="milk.jpg" alt="湯上がりのオオカミ、ひつじ、しま猫、トナカイ、三毛猫が、腰に手をあてて牛乳を飲んでいる。">
+<p class="pop">こんどはあなたが、だれかを<br>え が お に。</p><button class="go" id="again">最初から遊ぶ</button></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),all=(q,f)=>document.querySelectorAll(q).forEach(f);
+const fresh=()=>({s:1,h:[0,0,0]});let st=fresh();
+// 途中で画面を切りかえても続きから遊べるように、進み具合を残す
+const KEY='egao-kyodan',save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&o.s>=1&&o.s<=4&&Array.isArray(o.h))st=o}catch(e){}
+const H=[['アクセスの地図に、よく見ると気になる文字がある。方位記号を見てみよう。','朝の唱和は「え」「が」「お」。つまり「え」が、「お」。','エス → おす。方位記号のSを、ぐっと長く押そう。'],
+['「5円」と入れても、お金は受け取ってもらえない。Sを見つけたときと同じ読み方をしてみよう。','「5円」をひらがなにすると「ごえん」。','ごえん → ごおん。答えは「ご恩」。'],
+['ティッシュを裏返すと、掟が書いてある。にじんだ字は、四つとも同じ漢字。左の「さんずい」だけが読める。','さんずいの漢字で、中に入れて、泳げるほど広くて、熱いもの。布を入れると怒られる場所でもある。','答えは「湯」。掟は全部、温泉のマナーだった。']];
+function hint(i){const n=st.h[i],l=$('l'+i),b=$('b'+i);l.innerHTML=H[i].slice(0,n).map(t=>`<li>${t}</li>`).join('');l.hidden=!n;b.hidden=n>2;b.textContent=['ヒントを見る','次のヒントを見る','答えを見る'][n]}
+function draw(t){for(let i=1;i<5;i++)$('s'+i).hidden=i!=st.s;H.forEach((_,i)=>hint(i));if(t!=null)scrollTo(0,t);save()}
+const go=s=>{st.s=s;draw(0)};
+all('[data-go]',b=>b.onclick=()=>scrollTo({top:$(b.dataset.go).offsetTop,behavior:'smooth'}));
+// Sは長押し（0.9秒）で隠しサイトへ。短く押しても開かない
+{const b=$('S');let t=0;const off=()=>{clearTimeout(t);t=0;b.classList.remove('on')};
+const on=()=>{if(t)return;b.classList.add('on');t=setTimeout(()=>{off();go(2)},900)};
+b.onpointerdown=on;for(const e of['pointerup','pointerleave','pointercancel','blur'])b.addEventListener(e,off);
+b.oncontextmenu=e=>e.preventDefault();b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();on()}};b.onkeyup=off}
+const norm=i=>$(i).value.normalize('NFKC').replace(/\s/g,'').replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+$('p').onsubmit=e=>{e.preventDefault();const a=norm('fee');
+ if(/^(ご|御)(恩|おん)$/.test(a))go(3);else $('say').textContent=!a?'入信料を入力してください。':/^[¥\\]?(5|五|ご)(円|えん)?$/.test(a)?'「お金はいただいておりません」':'「それは、入信料ではありません」'};
+H.forEach((_,i)=>$('b'+i).onclick=()=>{st.h[i]++;hint(i);save()});
+$('f').onsubmit=e=>{e.preventDefault();const a=norm('ans');
+ if(/^お?(湯|ゆ)$/.test(a))return go(4);
+ const w={滝:'それは、つらいです',海:'しょっぱいです',池:'鯉がおどろきます',沼:'身が清まりません',酒:'集会のあとでどうぞ',川:'流されてしまいます',湖:'広すぎます',水:'かぜをひきます',泉:'もう少し、あたたかいです',温泉:'おしい。一文字です'};
+ $('no').textContent=!a?'一文字を入力してください。':`「${w[a]||'それは、掟とちがいます'}」`};
+$('again').onclick=()=>{st=fresh();$('ans').value=$('fee').value=$('no').textContent=$('say').textContent='';draw(0)};
+draw();
+}</script></body></html>
