@@ -37,7 +37,7 @@ input{color:var(--ink)}button{cursor:pointer}:focus-visible{outline:3px solid #1
 <nav class="nav"><button data-go="a1">教え</button><button data-go="a2">活動</button><button data-go="a3">アクセス</button><button data-go="a4">入信</button></nav>
 <div class="lead"><h1>笑う日々を、あなたにも。</h1><p>つかれた心と体を、そっとほぐします。</p></div>
 <div class="b chant" id="a1"><h2>朝の唱和</h2><p>一文字ずつ、心をこめて。</p><p class="pop">え が お</p></div>
-<div class="b" id="a2"><h2>活動のご案内</h2><ul class="act"><li><b>毎朝</b><span>公園のそうじ</span></li><li><b>水曜日</b><span>商店街であいさつ運動</span></li><li><b>土曜日</b><span>猫のお世話</span></li><li><b>毎晩</b><span>本部で集会</span></li></ul></div>
+<div class="b" id="a2"><h2>活動のご案内</h2><ul class="act"><li><b>毎朝</b><span>公園のそうじ</span></li><li><b>水曜日</b><span>商店街であいさつ運動</span></li><li><b>土曜日</b><span>猫のお世話</span></li><li><b>毎晩</b><span>本部で集会<br>信者専用入口　S</span></li></ul></div>
 <div class="b voice"><h2>信者の声</h2><blockquote>長年の肩こりが、すっかり軽くなりました。<span>オオカミさん</span></blockquote><blockquote>集会のあとは、毛がふわふわです。<span>しま猫さん</span></blockquote><blockquote>冬でも、体がぽかぽかしています。<span>トナカイさん</span></blockquote></div>
 <div class="b" id="a3"><h2>アクセス</h2><p>本部はひなた沿線にあります。</p>
 <div class="map"><img src="map.jpg" alt="町の案内図。上に駅と線路、中央に公園、左に川、右に商店街、下に小屋。右下に方位記号。"><button id="S" aria-label="S">S</button></div></div>
@@ -81,7 +81,7 @@ const fresh=()=>({s:1,h:[0,0,0]});let st=fresh();
 // 途中で画面を切りかえても続きから遊べるように、進み具合を残す
 const KEY='egao-kyodan',save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&o.s>=1&&o.s<=4&&Array.isArray(o.h))st=o}catch(e){}
-const H=[['アクセスの地図に、よく見ると気になる文字がある。方位記号を見てみよう。','朝の唱和は「え」「が」「お」。つまり「え」が、「お」。','エス → おす。方位記号のSを、ぐっと長く押そう。'],
+const H=[['活動のご案内に「信者専用入口　S」とある。Sは、方角のことだけではなさそう。','朝の唱和は「え」「が」「お」。つまり「え」が、「お」。','エス → おす。「信者専用入口　押す」。地図の方位記号のSを、ぐっと長く押そう。'],
 ['「5円」と入れても、お金は受け取ってもらえない。Sを見つけたときと同じ読み方をしてみよう。','「5円」をひらがなにすると「ごえん」。','ごえん → ごおん。答えは「ご恩」。'],
 ['ティッシュを裏返すと、掟が書いてある。にじんだ字は、四つとも同じ漢字。左の「さんずい」だけが読める。','さんずいの漢字で、中に入れて、泳げるほど広くて、熱いもの。布を入れると怒られる場所でもある。','答えは「湯」。掟は全部、温泉のマナーだった。']];
 function hint(i){const n=st.h[i],l=$('l'+i),b=$('b'+i);l.innerHTML=H[i].slice(0,n).map(t=>`<li>${t}</li>`).join('');l.hidden=!n;b.hidden=n>2;b.textContent=['ヒントを見る','次のヒントを見る','答えを見る'][n]}
