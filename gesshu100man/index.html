@@ -421,12 +421,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6b8f
 
     <sc-if value="{{showIsle}}"><div style="border-top: 2px solid #1d1b19; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
       <h2 style="font-size: 20px; font-weight: 900">出発地を報告する</h2>
+      <sc-if value="{{kOpen}}">
+        <div style="background: #ffffff; border: 1px solid #e2ddd6; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+          <p style="font-size: 14px; line-height: 1.8; color: #4a4743">大森「天野のページに、新人の出発地は何と書いてあった？ 書いてあったとおりに教えてくれ」</p>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700"><span>天野のページに書かれていた出発地</span><input type="text" value="{{code}}" onChange="{{onCode}}" style="min-height: 44px; border-radius: 8px; border: 1px solid #cfc9c1; padding: 0 12px; font: inherit; font-weight: 400"></label>
+          <sc-if value="{{kErr}}"><p role="alert" style="font-size: 13px; color: #b3261e; font-weight: 700">大森「天野のページに、本当にそう書いてあったか？ もう一度見てくれる？」</p></sc-if>
+          <sc-if value="{{kEarly}}"><p role="alert" style="font-size: 13px; color: #b3261e; font-weight: 700">大森「その島だっていう証拠はあるのか？ まずは天野のページで裏を取ってくれ。出発地は何と書いてあった？」</p></sc-if>
+          <button type="button" onClick="{{sendCode}}" style="min-height: 48px; border-radius: 8px; border: none; background: #b3261e; color: #ffffff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">報告する</button>
+        </div>
+      </sc-if>
       <sc-if value="{{iOpen}}">
         <div style="background: #ffffff; border: 1px solid #e2ddd6; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-          <p style="font-size: 14px; line-height: 1.8; color: #4a4743">大森「新人が合流する場所の名前を教えてくれ」</p>
+          <p style="font-size: 14px; line-height: 1.8; color: #4a4743">大森「OKR……？　それじゃどこのことか分からないな。OKRって、どこのことなんだ？ 場所の名前を教えてくれ」</p>
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700"><span>場所の名前</span><input type="text" value="{{isle}}" onChange="{{onIsle}}" style="min-height: 44px; border-radius: 8px; border: 1px solid #cfc9c1; padding: 0 12px; font: inherit; font-weight: 400"></label>
           <sc-if value="{{iErr}}"><p role="alert" style="font-size: 13px; color: #b3261e; font-weight: 700">大森「その場所じゃなさそうだ。もう一度調べてくれる？」</p></sc-if>
-          <sc-if value="{{iOkr}}"><p role="alert" style="font-size: 13px; color: #b3261e; font-weight: 700">大森「OKR……？　それじゃどこのことか分からないな。OKRって、どこのことなんだ？」</p></sc-if>
+          <sc-if value="{{iOkr}}"><p role="alert" style="font-size: 13px; color: #b3261e; font-weight: 700">大森「そのOKRが、どこのことなのか知りたいんだ。場所の名前を教えてくれ」</p></sc-if>
           <button type="button" onClick="{{sendIsle}}" style="min-height: 48px; border-radius: 8px; border: none; background: #b3261e; color: #ffffff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">報告する</button>
         </div>
       </sc-if>
@@ -774,7 +783,7 @@ const LOAD = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}');
 const SAVE = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
 const N = (t) => String(t || '').replace(/[\s　]/g, '');
 class Component extends DCLogic {
-  constructor(props) { super(props); const p = LOAD(); this.state = { staff: '', sErr: false, sDone: !!p.a, sent: !!p.c, company: '', cErr: false, truth: '', tErr: false, tDone: false, isle: '', iErr: false, iOkr: false, iDone: !!p.i }; }
+  constructor(props) { super(props); const p = LOAD(); this.state = { staff: '', sErr: false, sDone: !!p.a, sent: !!p.c, company: '', cErr: false, truth: '', tErr: false, tDone: false, isle: '', iErr: false, iOkr: false, iDone: !!p.i, code: '', kErr: false, kEarly: false, kDone: !!p.k }; }
   renderVals() {
     const st = this.state;
     return {
@@ -785,7 +794,11 @@ class Component extends DCLogic {
       onStaff: (e) => this.setState({ staff: e.target.value }),
       sendStaff: () => { const ok = N(st.staff) === '天野五郎丸'; if (ok) { SAVE(Object.assign(LOAD(), { a: 1 })); this.setState({ sDone: true, sErr: false }); } else this.setState({ sErr: true }); },
       showIsle: st.sDone, showTruth: st.iDone,
-      isle: st.isle, iErr: st.iErr, iOkr: st.iOkr, iDone: st.iDone, iOpen: !st.iDone,
+      isle: st.isle, iErr: st.iErr, iOkr: st.iOkr, iDone: st.iDone, iOpen: st.kDone && !st.iDone,
+      // 島の名前は口コミだけでも推測できるので、天野のページにしかない「OKR」を先に答えてもらう
+      code: st.code, kErr: st.kErr, kEarly: st.kEarly, kOpen: !st.kDone && !st.iDone,
+      onCode: (e) => this.setState({ code: e.target.value }),
+      sendCode: () => { const c = N(st.code).normalize('NFKC').toUpperCase().replace(/[「」.・]/g, ''); if (c === 'OKR') { SAVE(Object.assign(LOAD(), { k: 1 })); this.setState({ kDone: true, kErr: false, kEarly: false }); } else if (/島$/.test(c)) this.setState({ kErr: false, kEarly: true }); else this.setState({ kErr: true, kEarly: false }); },
       onIsle: (e) => this.setState({ isle: e.target.value }),
       sendIsle: () => { const ok = N(st.isle) === '大倉島'; const okr = N(st.isle).normalize('NFKC').toUpperCase() === 'OKR'; if (ok) { SAVE(Object.assign(LOAD(), { i: 1 })); this.setState({ iDone: true, iErr: false, iOkr: false }); } else if (okr) this.setState({ iErr: false, iOkr: true }); else this.setState({ iErr: true, iOkr: false }); },
       truth: st.truth, tErr: st.tErr, tDone: st.tDone, tOpen: !st.tDone,
@@ -896,9 +909,14 @@ const DATA = [
     'お店の評判や、そこで働く人の話が読めるサイトがありました。新聞の裏面を見てみましょう。',
     '口コミサイト「カイシャの本音」で「中村食堂」を検索して、常連さんの話を探しましょう。',
     '答え：天野さんがおかわりした「さば味噌定食」' ] },
-  { chapter: '封筒A', title: '出発地「OKR」はどこ？', steps: [
-    '天野さんのお知らせによると、新人は出発地「OKR」に集まるようです。OKRは場所の頭文字のようです。',
-    'お知らせには「島の名物でもてなして」とあります。OKRはどこかの島のようです。',
+  { chapter: '封筒A', title: '新人の出発地は何と書いてある？', steps: [
+    '大森記者は、天野さんのページに書かれていることを、そのまま知りたがっています。場所の名前を推理する必要はまだありません。',
+    '天野さんのアカウントに入って、お知らせを読んでみましょう。',
+    '「1月入社の新人受け入れについて」というお知らせに、出発地が書かれています。',
+    '答え：「OKR」。情報提供フォームの「出発地を報告する」に入力する' ] },
+  { chapter: '封筒A', title: '出発地はどこのこと？', steps: [
+    '天野さんのお知らせに書かれていた出発地は、場所の頭文字のようです。',
+    'お知らせには「島の名物でもてなして」とあります。出発地はどこかの島のようです。',
     '新聞に、島のことを書いた記事がありました。候補は3つあります。ふりがなをローマ字にしてみると、3つとも頭文字が「OKR」になります。',
     'ウサミの社員は、休暇で帰るときにある島に立ち寄っているようです。社員の声が読める場所はどこでしょう？',
     '口コミサイトで「株式会社ウサミ」を検索してみましょう。島で食べる名物について書いている人がいます。',
